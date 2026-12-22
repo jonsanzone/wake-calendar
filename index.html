@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wake calendar 2027</title>
+<meta name="claude:search" content="An events calendar for boat-towed water sports: wakeboard, wake surf, water ski and show ski competitions, boat shows and dealer demo days for 2027. Browse a month calendar or list, filter by region and spot same-weekend clashes, open YouTube livestreams and live scoring, and use an appearances board where athletes, brands and dealers post and reply about event appearances. Black and white luxury look, like a premium sports brand site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#000;--panel:#0a0a0a;--line:#ffffff1a;--line2:#ffffff2e;--ink:#f2f2f0;--mute:#8e8e8a;--steel:#c8c8c4;--red:#c8102e;--redT:#ff4d5e;--live:#e0242f;--disp:Archivo,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-stretch:125%;line-height:1.04;margin:0;font-weight:400}
+a{color:inherit}
+button,select,input{font:inherit;font-size:16px;font-weight:400}
+button{cursor:pointer}
+:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.lbl{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;color:var(--steel)}
+.lbl::before{content:"";width:28px;height:1px;background:var(--red)}
+/* hero */
+header{position:relative;min-height:max(620px,100svh);display:flex;flex-direction:column;background:#000 url(hero.jpg) center 70%/cover no-repeat}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000c 0%,#0000 22%,#0000 55%,#000 100%);pointer-events:none}
+header>*{position:relative;z-index:1;width:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .wm{font-family:var(--disp);font-stretch:125%;font-weight:500;font-size:16px}
+.top nav{display:flex;gap:28px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--steel);padding:12px 0}
+.top nav a:hover{color:#fff}
+.hero{margin-top:auto;padding-bottom:clamp(40px,8vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+header h1{font-size:clamp(46px,8.4vw,118px);font-weight:300;margin-top:22px;letter-spacing:-.01em}
+header p.lead{margin:22px 0 0;color:var(--steel);max-width:46ch;font-size:17px}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;border:1px solid #fff;color:#fff;text-decoration:none;font-size:14px;font-weight:500;background:#0006;transition:background .3s,color .3s}
+.cta:hover{background:#fff;color:#000}
+.cta span{display:inline-block;width:22px;height:1px;background:currentColor;position:relative}
+.cta span::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.top nav{display:none}}
+@media(prefers-reduced-motion:no-preference){header .hero>*{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}header .hero>*:nth-child(2){animation-delay:.25s}@keyframes rise{from{opacity:0;transform:translateY(18px)}}}
+/* spotlight */
+.feat{padding-top:clamp(64px,10vw,120px);padding-bottom:40px}
+.spot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;padding-bottom:clamp(40px,6vw,72px);border-bottom:1px solid var(--line)}
+.spot h2{font-size:clamp(34px,5.2vw,68px);font-weight:300;margin:22px 0 18px}
+.spot .meta{color:var(--steel);font-size:16px}
+.spot .meta b{font-weight:500;color:#fff}
+.cd{text-align:right}
+.cd .num{font-family:var(--disp);font-stretch:125%;font-weight:200;font-size:clamp(80px,13vw,170px);line-height:.9;color:#fff}
+.cd .unit{color:var(--mute);font-size:14px;margin:10px 0 26px}
+.btnw{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;border:0;background:#fff;color:#000;font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.btnw:hover{background:var(--red);color:#fff}
+@media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}.cd{text-align:left}}
+.ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.up{position:relative;background:none;border:0;border-right:1px solid var(--line);color:var(--ink);text-align:left;padding:34px 28px 34px 0;display:grid;gap:10px;align-content:start}
+.up+.up{padding-left:28px}
+.up:last-child{border-right:0}
+.up::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--red);transition:width .4s}
+.up+.up::after{left:28px}
+.up:hover::after{width:calc(100% - 28px)}
+.up b{font-family:var(--disp);font-stretch:112%;font-weight:400;font-size:21px;line-height:1.2}
+.up .d{font-size:13px;font-weight:500;color:var(--redT)}
+.up small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.up,.up+.up{border-right:0;border-bottom:1px solid var(--line);padding:24px 0}.up+.up::after{left:0}}
+.badges{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:400;color:var(--steel);white-space:nowrap}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.tag.lv::before{background:#fff}
+.tag.cl{color:#ff8a95}.tag.cl::before{background:var(--red)}
+.tag.now{color:#fff;font-weight:500}.tag.now::before{background:var(--live);width:7px;height:7px}
+/* sections */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 28px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(28px,3.6vw,44px);font-weight:300;margin-top:16px}
+.sec-h span{color:var(--mute);font-size:14px}
+.soonw{padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
+.soon{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.soon li{border-bottom:1px solid var(--line)}
+.soon button{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:20px;width:100%;padding:22px 0;border:0;background:none;color:var(--ink);text-align:left;align-items:center;transition:padding .3s}
+.soon button:hover{padding-left:12px}
+.soon .d{font-size:14px;font-weight:500;color:var(--steel)}
+.soon b{font-family:var(--disp);font-stretch:112%;font-weight:400;font-size:19px}
+.soon small{color:var(--mute);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:#000e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;padding-top:14px;padding-bottom:14px;align-items:center}
+.bar input[type=search],.bar select{min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:transparent;color:var(--ink)}
+.bar select option{background:#111}
+.bar input[type=search]{flex:1 1 200px}
+.bar select{flex:1 1 140px;max-width:200px}
+.bar input:focus,.bar select:focus{border-bottom-color:#fff;outline:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;color:var(--steel);font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{border:0;background:none;color:var(--steel);min-height:42px;padding:0 18px;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.reset{border:0;background:none;color:var(--mute);min-height:44px;font-size:14px}
+.reset:hover{color:#fff}
+main{padding-top:clamp(48px,6vw,80px);padding-bottom:96px}
+.mh{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.mh h2{font-size:clamp(30px,4.4vw,56px);font-weight:300;flex:1}
+.nav{width:48px;height:48px;border:1px solid var(--line2);border-radius:50%;background:none;color:#fff;font-size:18px;transition:background .3s,color .3s}
+.nav:hover{background:#fff;color:#000}
+.count{color:var(--mute);font-size:14px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line2)}
+.dow{font-size:12.5px;font-weight:500;color:var(--mute);padding:12px 8px;border-bottom:1px solid var(--line)}
+.day{min-height:124px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 6px;display:flex;flex-direction:column;gap:4px}
+.day:nth-child(7n){border-right:0}
+.day.out{opacity:.3}
+.day .n{font-size:13px;font-weight:400;color:var(--mute);border:0;background:none;padding:2px 4px;text-align:left;align-self:flex-start;min-width:26px}
+.day.today .n{color:#fff;font-weight:600;box-shadow:inset 0 -2px var(--red)}
+.ch{display:block;width:100%;border:0;border-left:1px solid var(--line2);text-align:left;font-size:12.5px;line-height:1.3;padding:3px 7px;background:none;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch:hover{color:#fff;border-left-color:#fff}
+.ch.co{background:#fff;color:#000;border-left-color:#fff;font-weight:500}
+.ch.cl{border-left:2px solid var(--red)}
+.ch.co.cl{box-shadow:inset 2px 0 var(--red)}
+.more{border:0;background:none;color:var(--steel);font-size:12.5px;text-align:left;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.legend{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:18px}
+.legend i{display:inline-block;width:18px;height:10px;vertical-align:0;margin-right:10px;border:1px solid var(--line2)}
+.mon h3{font-size:clamp(22px,2.6vw,30px);font-weight:300;margin:56px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.mon:first-child h3{margin-top:0}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;color:var(--ink);text-align:left;transition:padding .3s}
+.row:hover{padding-left:12px}
+.row .dt{font-size:14px;font-weight:500;color:var(--steel)}
+.row .nm{font-family:var(--disp);font-stretch:112%;font-weight:400;font-size:18px}
+.row .mt{color:var(--mute);font-size:14px}
+.row .tg{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.row.isc .dt{color:#ff8a95}
+.cw{color:#ff8a95;font-size:14px}
+@media(max-width:640px){.row,.soon button{grid-template-columns:minmax(0,1fr)}.row .tg{justify-content:flex-start}.day{min-height:64px;padding:3px 2px}.ch{font-size:0;height:6px;padding:0}.more{font-size:11px}.dow{font-size:11px;padding:6px 2px}}
+.empty{padding:36px;text-align:center;color:var(--mute);border:1px solid var(--line)}
+.scope{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0;margin-bottom:32px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.scope b{font-family:var(--disp);font-stretch:112%;font-weight:400;font-size:20px}
+.tba{margin-top:72px}
+.tba h3{font-size:clamp(22px,2.6vw,30px);font-weight:300;margin-bottom:8px}
+/* event page */
+dialog{border:1px solid var(--line2);border-radius:0;padding:0;width:min(780px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:#000;color:var(--ink);box-shadow:0 40px 120px #000}
+dialog.wide{width:min(1200px,calc(100vw - 24px))}
+dialog::backdrop{background:#000e;backdrop-filter:blur(6px)}
+.dh{background:linear-gradient(180deg,#0000 30%,#000 100%),#000 url(hero.jpg) center 75%/cover;padding:clamp(48px,8vw,96px) 72px 30px clamp(22px,4vw,44px);position:relative}
+.dh h2{font-size:clamp(28px,4.6vw,56px);font-weight:300;margin-top:16px}
+.dh p{margin:14px 0 0;color:var(--steel)}
+.dh .badges{margin-top:16px}
+.x{position:absolute;top:16px;right:16px;width:48px;height:48px;border:1px solid var(--line2);border-radius:50%;background:#0008;color:#fff;font-size:20px;transition:background .3s,color .3s}
+.x:hover{background:#fff;color:#000}
+.db{padding:28px clamp(22px,4vw,44px) 40px;display:grid;gap:28px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;margin:0}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.alert{border-top:1px solid var(--red);border-bottom:1px solid var(--line);padding:14px 0;color:var(--steel)}
+.alert b{color:#fff;font-weight:500}
+.alert a{color:#fff}
+.panel{border-top:1px solid var(--line2);padding-top:20px}
+.panel h3{font-size:20px;font-weight:400;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.player{aspect-ratio:16/9;width:100%;background:#000;overflow:hidden;border:1px solid var(--line)}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.offair{aspect-ratio:16/9;width:100%;border:1px solid var(--line);background:linear-gradient(180deg,#000a,#0006),#000 url(hero.jpg) center 85%/cover;display:grid;place-content:center;text-align:center;padding:16px;color:var(--steel)}
+.offair b{font-family:var(--disp);font-stretch:125%;font-weight:300;font-size:24px;color:#fff;margin-bottom:8px}
+.yt-card{display:flex;align-items:center;gap:16px;padding:20px;background:#fff;color:#000;text-decoration:none;font-weight:500}
+.yt-card svg{flex:none}
+.yt-card small{display:block;font-weight:400;color:#444}
+.paste{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.paste input,.addr input{flex:1 1 200px;min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink)}
+.paste input:focus,.addr input:focus{border-bottom-color:#fff;outline:0}
+.btn{min-height:44px;padding:0 22px;border:0;background:#fff;color:#000;font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.btn:hover{background:var(--red);color:#fff}
+.btn.ghost{background:none;color:var(--steel);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:#fff;color:#fff;background:none}
+.msg{font-size:14px;color:var(--mute);margin:10px 0 0}
+.msg.err{color:#ff8a95}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);text-decoration:none;font-size:14px;color:var(--steel);transition:border-color .3s,color .3s}
+.links a:hover{border-color:#fff;color:#fff}
+.lb{width:100%;border-collapse:collapse;font-size:15px}
+.lb th{font-size:12.5px;color:var(--mute);text-align:left;font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line2)}
+.lb td{padding:11px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lb td.r,.lb th.r{text-align:right}
+.lb tr.first td{color:#fff;font-weight:500}
+.lb tr.first .rk{color:var(--redT)}
+.lb .rk{font-family:var(--disp);font-stretch:125%;font-size:18px;font-weight:300;width:40px}
+.lb input{width:66px;min-height:36px;padding:4px 2px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);text-align:right;font-size:16px}
+.lb .del{border:0;background:none;color:var(--mute);width:36px;height:36px;font-size:18px}
+.div{font-family:var(--disp);font-stretch:112%;font-size:15px;font-weight:500;margin:22px 0 4px;color:#fff}
+.div:first-child{margin-top:0}
+.addr{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.addr input.sm{flex:0 1 110px}
+.toggle{margin-left:auto;font-family:Inter;font-stretch:100%;font-size:13px;font-weight:500;border:1px solid var(--line2);background:none;color:var(--steel);min-height:38px;padding:0 14px;transition:background .3s,color .3s}
+.toggle[aria-pressed=true],.toggle:hover{background:#fff;color:#000}
+footer{color:var(--mute);font-size:13px;padding:40px 0 56px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){.tag.now::before{animation:p 1.6s infinite}@keyframes p{50%{opacity:.2}}}
+@media(prefers-reduced-motion:reduce){.up::after,.soon button,.row{transition:none}}
+.ytlive{display:flex;align-items:center;gap:16px;padding:18px 20px;background:#fff;color:#000;text-decoration:none;font-weight:500;margin-bottom:6px;transition:background .3s,color .3s}
+.ytlive:hover{background:var(--red);color:#fff}
+.ytlive small{display:block;font-weight:400;color:inherit;opacity:.7;font-size:13px}
+.ytlive svg{flex:none}
+.ytlive i{margin-left:auto;width:22px;height:1px;background:currentColor;position:relative}
+.ytlive i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.tag.yt{color:#fff}.tag.yt::before{background:var(--red);border-radius:1px;width:8px;height:6px}
+.appsec{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.appsec .intro{color:var(--steel);max-width:60ch;margin:0 0 36px}
+.apptabs{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.chips button{min-height:38px;padding:0 14px;border:1px solid var(--line2);background:none;color:var(--steel);font-size:13px}
+.chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.gigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line)}
+.gigs.sm{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px}
+.gig{position:relative;display:grid;gap:8px;align-content:start;text-align:left;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 22px;color:var(--ink);min-height:180px;transition:background .3s}
+.gig:hover{background:#ffffff08}
+.gig b{font-family:var(--disp);font-stretch:112%;font-weight:400;font-size:19px;line-height:1.25}
+.gig .ev{color:var(--steel);font-size:14px}
+.gig .by{color:var(--mute);font-size:13px}
+.gig .st{position:absolute;top:22px;right:20px;font-size:12px;color:var(--steel)}
+.gig .st.bk{color:#fff}.gig .st.bk::before{content:"● ";color:var(--red)}
+.lbl.w::before{background:#fff}
+.pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;max-width:860px}
+.pform label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.pform .full{grid-column:1/-1}
+.pform input,.pform select,.pform textarea{min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);font-size:16px;font-weight:300;font-family:inherit;resize:vertical}
+.pform select option{background:#111}
+.pform input:focus,.pform select:focus,.pform textarea:focus{border-bottom-color:#fff;outline:0}
+.pform fieldset{grid-column:1/-1;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.pform legend{font-size:13px;color:var(--mute);margin-bottom:6px}
+.pform .chk{font-size:15px;color:var(--ink)}
+@media(max-width:640px){.pform{grid-template-columns:minmax(0,1fr)}}
+.det{white-space:pre-wrap;color:var(--steel);margin:18px 0 0}
+.thread{max-height:46vh;overflow:auto;display:grid;gap:14px;margin-bottom:16px;padding-right:4px}
+.m{border-left:1px solid var(--line2);padding:2px 0 2px 14px}
+.m.me{border-left-color:var(--red)}
+.m .who{font-size:13px;font-weight:500;color:#fff}
+.m .who small{font-weight:400;color:var(--mute);margin-left:6px}
+.m p{margin:4px 0 0;white-space:pre-wrap;color:var(--steel)}
+.compose{display:grid;gap:10px}
+.compose textarea{min-height:80px;padding:10px 2px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.compose textarea:focus{border-bottom-color:#fff;outline:0}
+.compose .btn{justify-self:start}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrap top"><a class="brand" href="#top" aria-label="Wake Calendar"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M12 15l4.8 13.5L22 19l5.2 9.5L32 15" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Wake Calendar</span></a><nav aria-label="Sections"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></nav></div>
+ <div class="wrap hero">
+  <div><div class="lbl">Wakeboard, wake surf and water ski</div><h1>The 2027 season</h1><p class="lead">Every wakeboard, wake surf and water ski competition, boat show and demo day, on one calendar. Clashes flagged. Competitions streamed live with scoring.</p></div>
+  <a class="cta" href="#calendar">View the calendar <span></span></a>
+ </div>
+</header>
+<section class="wrap feat" id="competitions">
+ <div class="spot" id="spot"></div>
+ <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
+ <div class="ups" id="ups"></div>
+</section>
+<section class="wrap soonw" id="next">
+ <div class="sec-h"><div><div class="lbl">All events</div><h2>Coming up next</h2></div><span id="up-note"></span></div>
+ <ul class="soon" id="soon"></ul>
+</section>
+<div id="calendar"></div>
+<div class="bar">
+ <div class="wrap">
+  <input type="search" id="q" placeholder="Search events, cities, organizers" aria-label="Search">
+  <select id="region" aria-label="Region"></select>
+  <select id="type" aria-label="Event type"></select>
+  <select id="sport" aria-label="Sport"></select>
+  <label class="chk"><input type="checkbox" id="clashOnly"> Clashes only</label>
+  <label class="chk"><input type="checkbox" id="ytOnly"> On YouTube</label>
+  <div class="seg" role="group" aria-label="View"><button id="v-cal" aria-pressed="true">Calendar</button><button id="v-list" aria-pressed="false">List</button></div>
+  <button class="reset" id="reset">Clear</button>
+ </div>
+</div>
+<main class="wrap" id="main"></main>
+<section class="wrap appsec" id="appearances">
+ <div class="sec-h" style="margin-bottom:14px"><div><div class="lbl">Appearances</div><h2>Book athletes for your events</h2></div></div>
+ <p class="intro">Brands and dealers post what they need at an event. Athletes post where they can appear. Reply on any post to agree dates, times and terms.</p>
+ <p class="msg demo-note" id="demo-note" hidden>Demo website: profiles and posts you add are saved on this device only, so you can try it out. Shared accounts and private messages come with the full app.</p>
+ <div id="app"><p class="msg">Loading appearances…</p></div>
+</section>
+<footer><div class="wrap"><span>Wake Calendar · 2027 season prototype</span><span style="max-width:70ch">Prototype. 118 events from the 2027 seed list. Dates come from organizer and boat show calendars and can change, so check the event's own link before you book. Livestreams and scores appear on competition pages once an organizer adds them.</span></div></footer>
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+
+<script id="data" type="application/json">[{"id":"wakeboard-qld-round-6","name":"Wakeboard QLD Round 6","type":"Contest","sports":["Wakeboard"],"start":"2026-12-12","end":"2026-12-12","when":null,"city":"Lake Kurwongbah","state":"QLD","country":"Australia","region":"AU QLD","org":"Wakeboard QLD","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"Already happened (Dec 12)","recurring":false,"ch":[]},{"id":"wakeboard-sa-round-3","name":"Wakeboard SA Round 3","type":"Contest","sports":["Wakeboard"],"start":"2026-12-12","end":"2026-12-12","when":null,"city":"Murray Bridge","state":"SA","country":"Australia","region":"AU SA","org":"Wakeboard SA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"Already happened (Dec 12)","recurring":false,"ch":[]},{"id":"wakeboard-sa-come-and-try-sessions-recurring","name":"Wakeboard SA Come and Try sessions (recurring)","type":"Demo day / dealer event","sports":["Wakeboard"],"start":"2026-12-19","end":"2027-05-01","when":null,"city":"Renmark","state":"SA","country":"Australia","region":"AU SA","org":"Wakeboard SA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"Most weekends Dec-May; not used in clash check","recurring":true,"ch":[]},{"id":"atlanta-boat-show","name":"Atlanta Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-07","end":"2027-01-10","when":null,"city":"Atlanta","state":"GA","country":"USA","region":"US Southeast","org":"NMMA","link":"https://atlantaboatshow.com","clash":["Charlotte County Boat Show"],"notes":"","recurring":false},{"id":"charlotte-county-boat-show","name":"Charlotte County Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-07","end":"2027-01-10","when":null,"city":"Port Charlotte","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://goboatingflorida.com/boating-shows/charlotte-county-boat-show/","clash":["Atlanta Boat Show"],"notes":"","recurring":false},{"id":"kc-boat-fishing-show","name":"KC Boat & Fishing Show","type":"Boat show","sports":["General boating"],"start":"2027-01-07","end":"2027-01-10","when":null,"city":"Kansas City","state":"MO","country":"USA","region":"US Midwest","org":"","link":"https://centurionboats.com/events/","clash":[],"notes":"Centurion exhibiting","recurring":false},{"id":"oklahoma-boat-expo","name":"Oklahoma Boat Expo","type":"Boat show","sports":["General boating"],"start":"2027-01-08","end":"2027-01-10","when":null,"city":"Tulsa","state":"OK","country":"USA","region":"US South Central","org":"","link":"https://okboatexpo.com","clash":[],"notes":"","recurring":false},{"id":"portland-boat-show","name":"Portland Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-13","end":"2027-01-17","when":null,"city":"Portland","state":"OR","country":"USA","region":"US West","org":"","link":"https://pdxboatshow.com","clash":[],"notes":"","recurring":false},{"id":"cleveland-boat-show","name":"Cleveland Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-14","end":"2027-01-17","when":null,"city":"Cleveland","state":"OH","country":"USA","region":"US Midwest","org":"","link":"https://clevelandboatshow.com","clash":["Cincinnati Travel, Sports & Boat Show","Milwaukee Boat Show"],"notes":"","recurring":false},{"id":"st-petersburg-power-sailboat-show","name":"St. Petersburg Power & Sailboat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-14","end":"2027-01-17","when":null,"city":"St. Petersburg","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://stpeteboatshow.com","clash":["Daytona Boat Show","Stuart Boat Show","Huntsville Boat Show"],"notes":"","recurring":false},{"id":"cincinnati-travel-sports-boat-show","name":"Cincinnati Travel, Sports & Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-15","end":"2027-01-24","when":null,"city":"Cincinnati","state":"OH","country":"USA","region":"US Midwest","org":"","link":"https://cincysportshow.com","clash":["Cleveland Boat Show","Milwaukee Boat Show","Minneapolis Boat Show"],"notes":"Two weekends: Jan 15-17 & 20-24","recurring":false},{"id":"daytona-boat-show","name":"Daytona Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-15","end":"2027-01-17","when":null,"city":"Daytona Beach","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://daytonaboatshow.com","clash":["St. Petersburg Power & Sailboat Show","Stuart Boat Show","Huntsville Boat Show"],"notes":"","recurring":false},{"id":"huntsville-boat-show","name":"Huntsville Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-15","end":"2027-01-17","when":null,"city":"Huntsville","state":"AL","country":"USA","region":"US Southeast","org":"","link":"https://huntsvilleboatshow.com","clash":["St. Petersburg Power & Sailboat Show","Daytona Boat Show","Stuart Boat Show"],"notes":"","recurring":false},{"id":"milwaukee-boat-show","name":"Milwaukee Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-15","end":"2027-01-24","when":null,"city":"West Allis","state":"WI","country":"USA","region":"US Midwest","org":"ShowSpan","link":"https://showspan.com/mbs/","clash":["Cleveland Boat Show","Cincinnati Travel, Sports & Boat Show","Minneapolis Boat Show"],"notes":"Two weekends: Jan 15-17 & 20-24","recurring":false},{"id":"oklahoma-city-boat-show","name":"Oklahoma City Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-15","end":"2027-01-17","when":null,"city":"Oklahoma City","state":"OK","country":"USA","region":"US South Central","org":"","link":"https://centurionboats.com/events/","clash":[],"notes":"Source page omits year; verify","recurring":false},{"id":"stuart-boat-show","name":"Stuart Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-15","end":"2027-01-17","when":null,"city":"Stuart","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://stuartboatshow.com","clash":["St. Petersburg Power & Sailboat Show","Daytona Boat Show","Huntsville Boat Show"],"notes":"","recurring":false},{"id":"act-wakeboard-round-4","name":"ACT Wakeboard Round 4","type":"Contest","sports":["Wakeboard"],"start":"2027-01-16","end":"2027-01-16","when":null,"city":"Molonglo River, Canberra","state":"ACT","country":"Australia","region":"AU ACT","org":"ACT Wakeboard","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"toronto-international-boat-show","name":"Toronto International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-16","end":"2027-01-24","when":null,"city":"Toronto","state":"ON","country":"Canada","region":"Canada ON","org":"","link":"https://marineindustrynews.co.uk/wp-content/uploads/2026/11/MIN-boatshow-calendar-2027.pdf","clash":[],"notes":"","recurring":false},{"id":"new-york-boat-show","name":"New York Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-20","end":"2027-01-24","when":null,"city":"New York","state":"NY","country":"USA","region":"US Northeast","org":"NMMA","link":"https://nyboatshow.com","clash":[],"notes":"","recurring":false},{"id":"birmingham-sport-and-boat-show","name":"Birmingham Sport and Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-21","end":"2027-01-24","when":null,"city":"Birmingham","state":"AL","country":"USA","region":"US Southeast","org":"","link":"https://centurionboats.com/events/","clash":[],"notes":"","recurring":false},{"id":"minneapolis-boat-show","name":"Minneapolis Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-21","end":"2027-01-24","when":null,"city":"Minneapolis","state":"MN","country":"USA","region":"US Midwest","org":"NMMA","link":"https://minneapolisboatshow.com","clash":["Cincinnati Travel, Sports & Boat Show","Milwaukee Boat Show"],"notes":"","recurring":false},{"id":"boot-d-sseldorf","name":"boot Düsseldorf","type":"Boat show","sports":["General boating"],"start":"2027-01-23","end":"2027-01-31","when":null,"city":"Düsseldorf","state":"","country":"Germany","region":"Germany","org":"Messe Düsseldorf","link":"https://marineindustrynews.co.uk/wp-content/uploads/2026/11/MIN-boatshow-calendar-2027.pdf","clash":[],"notes":"Big wake/watersports hall","recurring":false},{"id":"houston-boat-show","name":"Houston Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-27","end":"2027-01-31","when":null,"city":"Houston","state":"TX","country":"USA","region":"US South Central","org":"","link":"https://houstonboatshows.com","clash":[],"notes":"","recurring":false},{"id":"louisville-boat-rv-sportshow","name":"Louisville Boat, RV & Sportshow","type":"Boat show","sports":["General boating"],"start":"2027-01-27","end":"2027-01-31","when":null,"city":"Louisville","state":"KY","country":"USA","region":"US Southeast","org":"","link":"https://louisvilleboatshow.com","clash":["Charleston Boat Show"],"notes":"","recurring":false},{"id":"vancouver-international-boat-show","name":"Vancouver International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-27","end":"2027-01-31","when":null,"city":"Vancouver","state":"BC","country":"Canada","region":"Canada BC","org":"","link":"https://marineindustrynews.co.uk/wp-content/uploads/2026/11/MIN-boatshow-calendar-2027.pdf","clash":[],"notes":"","recurring":false},{"id":"hartford-boat-show-at-mohegan-sun","name":"Hartford Boat Show at Mohegan Sun","type":"Boat show","sports":["General boating"],"start":"2027-01-28","end":"2027-01-31","when":null,"city":"Uncasville","state":"CT","country":"USA","region":"US Northeast","org":"","link":"https://hartfordboatshow.com","clash":[],"notes":"","recurring":false},{"id":"charleston-boat-show","name":"Charleston Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-29","end":"2027-01-31","when":null,"city":"Charleston","state":"SC","country":"USA","region":"US Southeast","org":"","link":"https://thecharlestonboatshow.com","clash":["Louisville Boat, RV & Sportshow"],"notes":"","recurring":false},{"id":"los-angeles-boat-show","name":"Los Angeles Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-01-29","end":"2027-01-31","when":null,"city":"Long Beach","state":"CA","country":"USA","region":"US West","org":"","link":"https://thelaboatshow.com","clash":[],"notes":"","recurring":false},{"id":"malibu-ride-series-triple-crown-stop-2","name":"Malibu Ride Series - Triple Crown Stop 2","type":"Contest","sports":["Wakeboard"],"start":"2027-01-30","end":"2027-01-31","when":null,"city":"Brisbane or Melbourne (TBC)","state":"QLD/VIC TBC","country":"Australia","region":"AU QLD/VIC","org":"Wakeboard Australia / Malibu","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"Location pending Malibu confirmation","recurring":false,"ch":[{"name":"Malibu Boats Australia","url":"https://www.youtube.com/channel/UCUZmQypF6i78SAs9SOXt_Lg"}]},{"id":"wakeboard-wa-round-4","name":"Wakeboard WA Round 4","type":"Contest","sports":["Wakeboard"],"start":"2027-01-30","end":"2027-01-30","when":null,"city":"Baldivis (Bonneys Ski Park)","state":"WA","country":"Australia","region":"AU WA","org":"Wakeboard WA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"chicago-boat-show","name":"Chicago Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-03","end":"2027-02-07","when":null,"city":"Rosemont","state":"IL","country":"USA","region":"US Midwest","org":"NMMA","link":"https://chicagoboatshow.com","clash":["Detroit Boat Show","Cincy Boat Expo"],"notes":"","recurring":false},{"id":"chattanooga-boat-show","name":"Chattanooga Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-04","end":"2027-02-07","when":null,"city":"Chattanooga","state":"TN","country":"USA","region":"US Southeast","org":"","link":"https://chattanoogaboatshow.com","clash":[],"notes":"","recurring":false},{"id":"detroit-boat-show","name":"Detroit Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-04","end":"2027-02-07","when":null,"city":"Novi","state":"MI","country":"USA","region":"US Midwest","org":"Michigan Boating Industries Assoc.","link":"https://boatmichigan.org/detroit-boat-show/","clash":["Chicago Boat Show","Cincy Boat Expo"],"notes":"","recurring":false},{"id":"new-jersey-boat-sale-expo","name":"New Jersey Boat Sale & Expo","type":"Boat show","sports":["General boating"],"start":"2027-02-04","end":"2027-02-07","when":null,"city":"Edison","state":"NJ","country":"USA","region":"US Northeast","org":"","link":"https://jerseyboatexpo.com/new-jersey-boat-sale-and-expo/","clash":[],"notes":"","recurring":false},{"id":"colorado-boat-show","name":"Colorado Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-05","end":"2027-02-07","when":null,"city":"Denver","state":"CO","country":"USA","region":"US West","org":"","link":"https://coloradoboatshow.com","clash":["Seattle Boat Show"],"notes":"","recurring":false},{"id":"seattle-boat-show","name":"Seattle Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-05","end":"2027-02-13","when":null,"city":"Seattle","state":"WA","country":"USA","region":"US West","org":"","link":"https://seattleboatshow.com","clash":["Colorado Boat Show"],"notes":"","recurring":false},{"id":"act-wakeboard-round-5","name":"ACT Wakeboard Round 5","type":"Contest","sports":["Wakeboard"],"start":"2027-02-06","end":"2027-02-06","when":null,"city":"Molonglo River, Canberra","state":"ACT","country":"Australia","region":"AU ACT","org":"ACT Wakeboard","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"cincy-boat-expo","name":"Cincy Boat Expo","type":"Boat show","sports":["General boating"],"start":"2027-02-06","end":"2027-02-14","when":null,"city":"Sharonville","state":"OH","country":"USA","region":"US Midwest","org":"","link":"https://cincyboatexpo.com","clash":["Chicago Boat Show","Detroit Boat Show"],"notes":"","recurring":false},{"id":"wakeboard-sa-round-4","name":"Wakeboard SA Round 4","type":"Contest","sports":["Wakeboard"],"start":"2027-02-06","end":"2027-02-06","when":null,"city":"Nor West Bend, Cadell","state":"SA","country":"Australia","region":"AU SA","org":"Wakeboard SA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"act-wakeboard-state-titles","name":"ACT Wakeboard State Titles","type":"Contest","sports":["Wakeboard"],"start":"2027-02-07","end":"2027-02-07","when":null,"city":"Molonglo River, Canberra","state":"ACT","country":"Australia","region":"AU ACT","org":"ACT Wakeboard","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"miami-international-boat-show","name":"Miami International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-10","end":"2027-02-14","when":null,"city":"Miami","state":"FL","country":"USA","region":"US Southeast","org":"NMMA / Informa","link":"https://miamiboatshow.com","clash":["Mid-Atlantic Boat Show (winter)"],"notes":"","recurring":false},{"id":"new-england-boat-show","name":"New England Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-10","end":"2027-02-14","when":null,"city":"Boston","state":"MA","country":"USA","region":"US Northeast","org":"NMMA","link":"https://newenglandboatshow.com","clash":[],"notes":"","recurring":false},{"id":"mid-atlantic-boat-show-winter","name":"Mid-Atlantic Boat Show (winter)","type":"Boat show","sports":["General boating"],"start":"2027-02-11","end":"2027-02-14","when":null,"city":"Charlotte","state":"NC","country":"USA","region":"US Southeast","org":"","link":"https://midatlanticboatshow.com","clash":["Miami International Boat Show"],"notes":"MIN calendar lists Sep 11-14 instead; verify","recurring":false},{"id":"wakeboard-vic-round-4","name":"Wakeboard VIC Round 4","type":"Contest","sports":["Wakeboard"],"start":"2027-02-13","end":"2027-02-13","when":null,"city":"Deniliquin Boat Club","state":"NSW","country":"Australia","region":"AU NSW","org":"Wakeboard Victoria","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"VIC association, NSW venue","recurring":false,"ch":[]},{"id":"wakeboard-wa-round-5","name":"Wakeboard WA Round 5","type":"Contest","sports":["Wakeboard"],"start":"2027-02-13","end":"2027-02-13","when":null,"city":"Baldivis (Bonneys Ski Park)","state":"WA","country":"Australia","region":"AU WA","org":"Wakeboard WA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"wakeboard-vic-state-titles","name":"Wakeboard VIC State Titles","type":"Contest","sports":["Wakeboard"],"start":"2027-02-14","end":"2027-02-14","when":null,"city":"Deniliquin Boat Club","state":"NSW","country":"Australia","region":"AU NSW","org":"Wakeboard Victoria","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"VIC association, NSW venue","recurring":false,"ch":[]},{"id":"wakeboard-wa-state-titles","name":"Wakeboard WA State Titles","type":"Contest","sports":["Wakeboard"],"start":"2027-02-14","end":"2027-02-14","when":null,"city":"Baldivis (Bonneys Ski Park)","state":"WA","country":"Australia","region":"AU WA","org":"Wakeboard WA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"40th-iwwf-world-waterski-championships","name":"40th IWWF World Waterski Championships","type":"Contest","sports":["Water ski"],"start":"2027-02-16","end":"2027-02-21","when":null,"city":"Mulwala (Max Kirwan Ski Park)","state":"NSW","country":"Australia","region":"AU NSW","org":"Waterski & Wakeboard Australia / Mulwala Waterski Club","link":"https://www.waterskinsw.com.au/News/20260819/2027-IWWF-World-Waterski-Championships-Coming-to-Mulwala","clash":[],"notes":"Finals Feb 20-21","recurring":false,"ch":[{"name":"IWWF","url":"https://www.youtube.com/@IWWFsport"}],"live":"https://www.youtube.com/@IWWFsport/live","liveNote":"IWWF broadcasts its world championships live on its YouTube channel.","liveName":"IWWF"},{"id":"ottawa-boat-outdoors-show","name":"Ottawa Boat & Outdoors Show","type":"Boat show","sports":["General boating"],"start":"2027-02-18","end":"2027-02-21","when":null,"city":"Ottawa","state":"ON","country":"Canada","region":"Canada ON","org":"","link":"https://marineindustrynews.co.uk/wp-content/uploads/2026/11/MIN-boatshow-calendar-2027.pdf","clash":[],"notes":"","recurring":false},{"id":"california-international-boat-show","name":"California International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-19","end":"2027-02-21","when":null,"city":"Anaheim","state":"CA","country":"USA","region":"US West","org":"","link":"https://californiaboatshow.com","clash":[],"notes":"","recurring":false},{"id":"indianapolis-boat-sport-travel-show","name":"Indianapolis Boat, Sport & Travel Show","type":"Boat show","sports":["General boating"],"start":"2027-02-19","end":"2027-02-28","when":null,"city":"Indianapolis","state":"IN","country":"USA","region":"US Midwest","org":"","link":"https://indianapolisboatsportandtravelshow.com","clash":[],"notes":"Two weekends: Feb 19-21 & 24-28","recurring":false},{"id":"wakeboard-sa-state-titles","name":"Wakeboard SA State Titles","type":"Contest","sports":["Wakeboard"],"start":"2027-02-20","end":"2027-02-20","when":null,"city":"Waikerie","state":"SA","country":"Australia","region":"AU SA","org":"Wakeboard SA","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[]},{"id":"atlantic-city-boat-show","name":"Atlantic City Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-24","end":"2027-02-28","when":null,"city":"Atlantic City","state":"NJ","country":"USA","region":"US Northeast","org":"","link":"https://acboatshow.com","clash":[],"notes":"","recurring":false},{"id":"2027-malibu-wakeboard-nationals-triple-crown-stop-3","name":"2027 Malibu Wakeboard Nationals (Triple Crown Stop 3)","type":"Contest","sports":["Wakeboard"],"start":"2027-02-25","end":"2027-02-28","when":null,"city":"Manly Dam, Sydney","state":"NSW","country":"Australia","region":"AU NSW","org":"Wakeboard Australia / Malibu","link":"https://www.awwf.com.au/wp-content/uploads/2026/11/Wakeboard-Australia-2026-27-National-Calendar_V3.pdf","clash":[],"notes":"","recurring":false,"ch":[{"name":"Malibu Boats Australia","url":"https://www.youtube.com/channel/UCUZmQypF6i78SAs9SOXt_Lg"}]},{"id":"bonita-springs-boat-show","name":"Bonita Springs Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-02-25","end":"2027-02-28","when":null,"city":"Bonita Springs","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://goboatingflorida.com/boating-shows/","clash":[],"notes":"","recurring":false},{"id":"downtown-knoxville-boat-show","name":"Downtown Knoxville Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-04","end":"2027-03-07","when":null,"city":"Knoxville","state":"TN","country":"USA","region":"US Southeast","org":"","link":"https://downtownknoxvilleboatshow.com","clash":["Tampa Bay Boat Show"],"notes":"","recurring":false},{"id":"sacramento-boat-show","name":"Sacramento Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-04","end":"2027-03-07","when":null,"city":"Sacramento","state":"CA","country":"USA","region":"US West","org":"","link":"https://sacboatshow.com","clash":["NWSRA Parker International Water Ski Racing Marathons"],"notes":"","recurring":false},{"id":"66th-moomba-masters-international","name":"66th Moomba Masters International","type":"Contest","sports":["Water ski","Wakeboard"],"start":"2027-03-05","end":"2027-03-08","when":null,"city":"Melbourne (Yarra River)","state":"VIC","country":"Australia","region":"AU VIC","org":"Moomba Masters / WWA","link":"https://moombamasters.com.au","clash":[],"notes":"OnlyMelbourne lists Mar 6-8","recurring":false,"ch":[{"name":"Moomba Masters TV","url":"https://www.youtube.com/@MOOMBAMASTERSTV"}],"live":"https://www.youtube.com/@MOOMBAMASTERSTV/live","liveNote":"The Moomba Masters webcast runs on Moomba Masters TV on YouTube.","liveName":"Moomba Masters TV"},{"id":"tampa-bay-boat-show","name":"Tampa Bay Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-05","end":"2027-03-07","when":null,"city":"Tampa","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://nameyourboat.com/pages/boat-show-calendar","clash":["Downtown Knoxville Boat Show"],"notes":"","recurring":false},{"id":"nwsra-parker-international-water-ski-racing-marathons","name":"NWSRA Parker International Water Ski Racing Marathons","type":"Contest","sports":["Water ski racing"],"start":"2027-03-06","end":"2027-03-07","when":null,"city":"Parker","state":"AZ","country":"USA","region":"US West","org":"NWSRA","link":"https://usawaterski.org/calendar","clash":["Sacramento Boat Show"],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"novi-boat-show","name":"Novi Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-11","end":"2027-03-14","when":null,"city":"Novi","state":"MI","country":"USA","region":"US Midwest","org":"Michigan Boating Industries Assoc.","link":"https://boatmichigan.org/novi-boat-show/","clash":["Rockford Boat, Vacation & Fishing Show"],"notes":"","recurring":false},{"id":"murray-river-boat-show","name":"Murray River Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-12","end":"2027-03-14","when":null,"city":"Yarrawonga","state":"VIC","country":"Australia","region":"AU VIC","org":"","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"","recurring":false},{"id":"orlando-boat-show","name":"Orlando Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-12","end":"2027-03-14","when":null,"city":"Orlando","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://orlandoboatshow.com","clash":[],"notes":"","recurring":false},{"id":"rockford-boat-vacation-fishing-show","name":"Rockford Boat, Vacation & Fishing Show","type":"Boat show","sports":["General boating"],"start":"2027-03-12","end":"2027-03-14","when":null,"city":"Loves Park","state":"IL","country":"USA","region":"US Midwest","org":"","link":"https://rockfordboatshow.com","clash":["Novi Boat Show"],"notes":"","recurring":false},{"id":"palm-beach-international-boat-show","name":"Palm Beach International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-17","end":"2027-03-21","when":null,"city":"West Palm Beach","state":"FL","country":"USA","region":"US Southeast","org":"Informa","link":"https://pbboatshow.com","clash":[],"notes":"","recurring":false},{"id":"discover-boating-dtx-boat-show","name":"Discover Boating DTX Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-18","end":"2027-03-21","when":null,"city":"Dallas","state":"TX","country":"USA","region":"US South Central","org":"NMMA","link":"https://dtxboatshow.com","clash":[],"notes":"Venue TBA","recurring":false},{"id":"great-upstate-boat-show","name":"Great Upstate Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-03-18","end":"2027-03-21","when":null,"city":"Queensbury","state":"NY","country":"USA","region":"US Northeast","org":"","link":"https://thegreatupstateboatshow.com","clash":[],"notes":"","recurring":false},{"id":"northwest-sportshow","name":"Northwest Sportshow","type":"Boat show","sports":["General boating"],"start":"2027-03-18","end":"2027-03-21","when":null,"city":"Minneapolis","state":"MN","country":"USA","region":"US Midwest","org":"","link":"https://northwestsportshow.com","clash":[],"notes":"","recurring":false},{"id":"coastal-outdoor-show","name":"Coastal Outdoor Show","type":"Boat show","sports":["General boating"],"start":"2027-04-03","end":"2027-04-04","when":null,"city":"Mobile","state":"AL","country":"USA","region":"US Southeast","org":"","link":"https://boatshowonthebay.com","clash":[],"notes":"","recurring":false},{"id":"bay-bridge-boat-show","name":"Bay Bridge Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-04-16","end":"2027-04-18","when":null,"city":"Grasonville","state":"MD","country":"USA","region":"US Northeast","org":"Annapolis Boat Shows","link":"https://annapolisboatshows.com/bay-bridge-boat-show/","clash":[],"notes":"","recurring":false},{"id":"connecticut-spring-boat-show","name":"Connecticut Spring Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-04-23","end":"2027-04-25","when":null,"city":"Essex","state":"CT","country":"USA","region":"US Northeast","org":"","link":"https://ctspringboatshow.com","clash":[],"notes":"","recurring":false},{"id":"lake-lanier-boat-show","name":"Lake Lanier Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-04-23","end":"2027-04-25","when":null,"city":"Lake Lanier","state":"GA","country":"USA","region":"US Southeast","org":"","link":"https://lakelanierboatshow.com","clash":["Suncoast Boat Show"],"notes":"","recurring":false},{"id":"suncoast-boat-show","name":"Suncoast Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-04-23","end":"2027-04-25","when":null,"city":"Sarasota","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://suncoastboatshow.com","clash":["Lake Lanier Boat Show"],"notes":"","recurring":false},{"id":"nautique-southwest-regatta","name":"Nautique Southwest Regatta","type":"Demo day / dealer event","sports":["Wakeboard","Wake surf"],"start":"2027-05-07","end":"2027-05-09","when":null,"city":"Lake Havasu City","state":"AZ","country":"USA","region":"US West","org":"Nautique / WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"Nautique","url":"https://www.youtube.com/user/nautiquesdotcom"}]},{"id":"japan-wakesurf-open","name":"Japan Wakesurf Open","type":"Contest","sports":["Wake surf"],"start":"2027-05-14","end":"2027-05-16","when":null,"city":"Lake Biwa","state":"Shiga","country":"Japan","region":"Japan","org":"WWA / YANMAR","link":"https://www.thewwa.com/events","clash":[],"notes":"WWA news post says May 21-23; verify","recurring":false,"ch":[{"name":"World Wake Association","url":"https://www.youtube.com/@TheWorldWakeAssociation/streams"}]},{"id":"sanctuary-cove-international-boat-show","name":"Sanctuary Cove International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-05-20","end":"2027-05-23","when":null,"city":"Gold Coast","state":"QLD","country":"Australia","region":"AU QLD","org":"","link":"https://marineindustrynews.co.uk/wp-content/uploads/2026/11/MIN-boatshow-calendar-2027.pdf","clash":[],"notes":"","recurring":false},{"id":"67th-nautique-masters-water-ski-wakeboard-tournament","name":"67th Nautique Masters Water Ski & Wakeboard Tournament","type":"Contest","sports":["Water ski","Wakeboard"],"start":"2027-05-28","end":"2027-05-30","when":null,"city":"Pine Mountain (Callaway Gardens)","state":"GA","country":"USA","region":"US Southeast","org":"Masters / WWA","link":"https://www.masterswaterski.com/","clash":[],"notes":"","recurring":false,"ch":[{"name":"Nautique","url":"https://www.youtube.com/user/nautiquesdotcom"}],"watch":"https://www.masterswaterski.com/"},{"id":"nautique-southeast-regatta","name":"Nautique Southeast Regatta","type":"Demo day / dealer event","sports":["Wakeboard","Wake surf"],"start":"2027-06-18","end":"2027-06-20","when":null,"city":"Alexander City","state":"AL","country":"USA","region":"US Southeast","org":"Nautique / Russell Marine","link":"https://www.thewwa.com/events","clash":["NSSA Southern Regional Show Ski Championships"],"notes":"The Ridge Marina, Lake Martin","recurring":false,"ch":[{"name":"Nautique","url":"https://www.youtube.com/user/nautiquesdotcom"}]},{"id":"nssa-southern-regional-show-ski-championships","name":"NSSA Southern Regional Show Ski Championships","type":"Contest","sports":["Show ski"],"start":"2027-06-19","end":"2027-06-20","when":null,"city":"Winter Haven","state":"FL","country":"USA","region":"US Southeast","org":"NSSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":["Nautique Southeast Regatta"],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"nautique-european-wakesurf-championships","name":"Nautique European Wakesurf Championships","type":"Contest","sports":["Wake surf"],"start":"2027-07-03","end":"2027-07-04","when":null,"city":"Seseña (Madrid)","state":"","country":"Spain","region":"Spain","org":"WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"World Wake Association","url":"https://www.youtube.com/@TheWorldWakeAssociation/streams"}]},{"id":"nssa-central-regional-show-ski-championships","name":"NSSA Central Regional Show Ski Championships","type":"Contest","sports":["Show ski"],"start":"2027-07-09","end":"2027-07-11","when":null,"city":"Loves Park","state":"IL","country":"USA","region":"US Midwest","org":"NSSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"nautique-south-central-regatta-rockwall","name":"Nautique South Central Regatta - Rockwall","type":"Demo day / dealer event","sports":["Wakeboard","Wake surf"],"start":"2027-07-09","end":"2027-07-11","when":null,"city":"Rockwall","state":"TX","country":"USA","region":"US South Central","org":"Nautique / WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"Nautique","url":"https://www.youtube.com/user/nautiquesdotcom"}]},{"id":"nssa-wisconsin-state-regional-show-ski-championships","name":"NSSA Wisconsin State/Regional Show Ski Championships","type":"Contest","sports":["Show ski"],"start":"2027-07-15","end":"2027-07-18","when":null,"city":"Wisconsin Rapids","state":"WI","country":"USA","region":"US Midwest","org":"NSSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"western-regional-water-ski-championships","name":"Western Regional Water Ski Championships","type":"Contest","sports":["Water ski"],"start":"2027-07-21","end":"2027-07-24","when":null,"city":"Rio Linda","state":"CA","country":"USA","region":"US West","org":"USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"nssa-eastern-regional-show-ski-championships","name":"NSSA Eastern Regional Show Ski Championships","type":"Contest","sports":["Show ski"],"start":"2027-07-23","end":"2027-07-25","when":null,"city":"Sanford","state":"ME","country":"USA","region":"US Northeast","org":"NSSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"nssa-midwest-regional-show-ski-championships","name":"NSSA Midwest Regional Show Ski Championships","type":"Contest","sports":["Show ski"],"start":"2027-07-23","end":"2027-07-25","when":null,"city":"Aberdeen","state":"SD","country":"USA","region":"US Midwest","org":"NSSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"nautique-usa-national-wakesurf-championships","name":"Nautique USA National Wakesurf Championships","type":"Contest","sports":["Wake surf"],"start":"2027-07-28","end":"2027-07-31","when":null,"city":"Boca Raton","state":"FL","country":"USA","region":"US Southeast","org":"WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"Sunset Cove Amphitheater","recurring":false,"ch":[{"name":"World Wake Association","url":"https://www.youtube.com/@TheWorldWakeAssociation/streams"}],"live":"https://www.youtube.com/@TheWorldWakeAssociation/live","liveNote":"The WWA streams its national and world championships on its YouTube channel.","liveName":"World Wake Association"},{"id":"nautique-wwa-wakeboard-national-championships","name":"Nautique WWA Wakeboard National Championships","type":"Contest","sports":["Wakeboard"],"start":"2027-07-28","end":"2027-07-31","when":null,"city":"Boca Raton","state":"FL","country":"USA","region":"US Southeast","org":"WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"World Wake Association","url":"https://www.youtube.com/@TheWorldWakeAssociation/streams"}],"live":"https://www.youtube.com/@TheWorldWakeAssociation/live","liveNote":"The WWA streams its national and world championships on its YouTube channel.","liveName":"World Wake Association"},{"id":"australian-international-boat-show-new","name":"Australian International Boat Show (new)","type":"Boat show","sports":["General boating"],"start":"2027-07-29","end":"2027-08-01","when":null,"city":"Sydney (Darling Harbour)","state":"NSW","country":"Australia","region":"AU NSW","org":"Informa","link":"https://business.carsales.com.au/news-room/news/australian-international-boat-show-to-take-over-sydney-in-2027/","clash":[],"notes":"New show; may clash with BIA Sydney show","recurring":false},{"id":"awsa-midwest-regional-water-ski-championship","name":"AWSA Midwest Regional Water Ski Championship","type":"Contest","sports":["Water ski"],"start":"2027-07-30","end":"2027-08-01","when":null,"city":"Wilmington","state":"IL","country":"USA","region":"US Midwest","org":"AWSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"usa-barefoot-nationals","name":"USA Barefoot Nationals","type":"Contest","sports":["Barefoot"],"start":"2027-08-04","end":"2027-08-07","when":null,"city":"Minooka","state":"IL","country":"USA","region":"US Midwest","org":"USA Water Ski","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"85th-goode-waterski-national-water-ski-championships","name":"85th Goode Waterski National Water Ski Championships","type":"Contest","sports":["Water ski"],"start":"2027-08-09","end":"2027-08-15","when":null,"city":"Wilmington","state":"IL","country":"USA","region":"US Midwest","org":"USA Water Ski","link":"https://usawaterski.org/calendar","clash":["D1&D2 National Show Ski Championships"],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}],"live":"https://www.youtube.com/@USAWaterSki/live","liveNote":"USA Water Ski streamed the 2024 and 2025 Goode Nationals live on its YouTube channel.","liveName":"USA Water Ski & Wake Sports"},{"id":"d1-d2-national-show-ski-championships","name":"D1&D2 National Show Ski Championships","type":"Contest","sports":["Show ski"],"start":"2027-08-12","end":"2027-08-15","when":null,"city":"Warsaw","state":"IN","country":"USA","region":"US Midwest","org":"NSSA / USA Water Ski","link":"https://usawaterski.org/calendar","clash":["85th Goode Waterski National Water Ski Championships"],"notes":"","recurring":false,"ch":[{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}]},{"id":"nautique-south-central-regatta-horseshoe-bay","name":"Nautique South Central Regatta - Horseshoe Bay","type":"Demo day / dealer event","sports":["Wakeboard","Wake surf"],"start":"2027-08-13","end":"2027-08-15","when":null,"city":"Horseshoe Bay","state":"TX","country":"USA","region":"US South Central","org":"Nautique / WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"Nautique","url":"https://www.youtube.com/user/nautiquesdotcom"}]},{"id":"nautique-canadian-regatta","name":"Nautique Canadian Regatta","type":"Demo day / dealer event","sports":["Wakeboard","Wake surf"],"start":"2027-08-20","end":"2027-08-22","when":null,"city":"Manteo (El Dorado Resort)","state":"BC","country":"Canada","region":"Canada BC","org":"Nautique / WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"Location as listed; verify province","recurring":false,"ch":[{"name":"Nautique","url":"https://www.youtube.com/user/nautiquesdotcom"}]},{"id":"nautique-masters-wakesurf-championships","name":"Nautique Masters Wakesurf Championships","type":"Contest","sports":["Wake surf"],"start":"2027-08-25","end":"2027-08-29","when":null,"city":"Pine Mountain (Callaway Gardens)","state":"GA","country":"USA","region":"US Southeast","org":"WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"World Wake Association","url":"https://www.youtube.com/@TheWorldWakeAssociation/streams"}],"live":"https://www.youtube.com/@TheWorldWakeAssociation/live","liveNote":"The WWA streams its national and world championships on its YouTube channel.","liveName":"World Wake Association"},{"id":"nautique-wwa-wakeboard-world-championships","name":"Nautique WWA Wakeboard World Championships","type":"Contest","sports":["Wakeboard"],"start":"2027-08-25","end":"2027-08-29","when":null,"city":"Pine Mountain (Callaway Gardens)","state":"GA","country":"USA","region":"US Southeast","org":"WWA","link":"https://www.thewwa.com/events","clash":[],"notes":"","recurring":false,"ch":[{"name":"World Wake Association","url":"https://www.youtube.com/@TheWorldWakeAssociation/streams"}],"live":"https://www.youtube.com/@TheWorldWakeAssociation/live","liveNote":"The WWA streams its national and world championships on its YouTube channel.","liveName":"World Wake Association"},{"id":"club-marine-perth-boat-show","name":"Club Marine Perth Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-09-03","end":"2027-09-05","when":null,"city":"Perth","state":"WA","country":"Australia","region":"AU WA","org":"","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"","recurring":false},{"id":"iwwf-world-waterski-show-championship","name":"IWWF World Waterski Show Championship","type":"Contest","sports":["Show ski"],"start":"2027-09-15","end":"2027-09-19","when":null,"city":"Warsaw","state":"IN","country":"USA","region":"US Midwest","org":"IWWF / USA Water Ski","link":"https://usawaterski.org/calendar","clash":["Metro Boat Show"],"notes":"","recurring":false,"ch":[{"name":"IWWF","url":"https://www.youtube.com/@IWWFsport"},{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}],"live":"https://www.youtube.com/@IWWFsport/live","liveNote":"IWWF broadcasts its world championships live on its YouTube channel.","liveName":"IWWF"},{"id":"metro-boat-show","name":"Metro Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-09-16","end":"2027-09-19","when":null,"city":"Harrison Township","state":"MI","country":"USA","region":"US Midwest","org":"Michigan Boating Industries Assoc.","link":"https://boatmichigan.org/metro-boat-show/","clash":["IWWF World Waterski Show Championship"],"notes":"","recurring":false},{"id":"newport-international-boat-show","name":"Newport International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-09-16","end":"2027-09-19","when":null,"city":"Newport","state":"RI","country":"USA","region":"US Northeast","org":"","link":"https://newportboatshow.com","clash":[],"notes":"","recurring":false},{"id":"norwalk-boat-show","name":"Norwalk Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-09-23","end":"2027-09-26","when":null,"city":"Norwalk","state":"CT","country":"USA","region":"US Northeast","org":"","link":"https://boatshownorwalk.com","clash":[],"notes":"","recurring":false},{"id":"annapolis-powerboat-show","name":"Annapolis Powerboat Show","type":"Boat show","sports":["General boating"],"start":"2027-10-07","end":"2027-10-10","when":null,"city":"Annapolis","state":"MD","country":"USA","region":"US Northeast","org":"Annapolis Boat Shows","link":"https://annapolisboatshows.com/powerboat-show/","clash":[],"notes":"","recurring":false},{"id":"iwwf-world-water-ski-racing-championships","name":"IWWF World Water Ski Racing Championships","type":"Contest","sports":["Water ski racing"],"start":"2027-10-24","end":"2027-10-30","when":null,"city":"Lake Havasu City","state":"AZ","country":"USA","region":"US West","org":"NWSRA / IWWF","link":"https://usawaterski.org/calendar","clash":[],"notes":"","recurring":false,"ch":[{"name":"IWWF","url":"https://www.youtube.com/@IWWFsport"},{"name":"USA Water Ski & Wake Sports","url":"https://www.youtube.com/@USAWaterSki"}],"live":"https://www.youtube.com/@IWWFsport/live","liveNote":"IWWF broadcasts its world championships live on its YouTube channel.","liveName":"IWWF"},{"id":"fort-lauderdale-international-boat-show","name":"Fort Lauderdale International Boat Show","type":"Boat show","sports":["General boating"],"start":"2027-10-27","end":"2027-10-31","when":null,"city":"Fort Lauderdale","state":"FL","country":"USA","region":"US Southeast","org":"Informa","link":"https://flibs.com","clash":[],"notes":"","recurring":false},{"id":"ibex-trade-show","name":"IBEX (trade show)","type":"Trade show","sports":["General boating"],"start":"2027-12-07","end":"2027-12-09","when":null,"city":"Tampa","state":"FL","country":"USA","region":"US Southeast","org":"","link":"https://marineindustrynews.co.uk/wp-content/uploads/2026/11/MIN-boatshow-calendar-2027.pdf","clash":[],"notes":"Industry-only","recurring":false},{"id":"sydney-international-boat-show-bia","name":"Sydney International Boat Show (BIA)","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Aug 2027 (TBA)","city":"Sydney","state":"NSW","country":"Australia","region":"AU NSW","org":"Boating Industry Association","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"Dates not posted yet. Could clash with Informa show Jul 29-Aug 1","recurring":false},{"id":"brisbane-international-boat-show","name":"Brisbane International Boat Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Aug 2027 (TBA)","city":"Brisbane","state":"QLD","country":"Australia","region":"AU QLD","org":"","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"Dates not posted yet.","recurring":false},{"id":"melbourne-boat-show","name":"Melbourne Boat Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Oct 2027 (TBA)","city":"Melbourne","state":"VIC","country":"Australia","region":"AU VIC","org":"","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"Dates not posted yet.","recurring":false},{"id":"geelong-boat-show","name":"Geelong Boat Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Mar 2027 (TBA)","city":"Geelong","state":"VIC","country":"Australia","region":"AU VIC","org":"","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"Dates not posted yet.","recurring":false},{"id":"sa-boat-and-fishing-show","name":"SA Boat and Fishing Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Oct 2027 (TBA)","city":"Adelaide","state":"SA","country":"Australia","region":"AU SA","org":"","link":"https://www.boatsonline.com.au/weather-events.html","clash":[],"notes":"Dates not posted yet.","recurring":false},{"id":"malibu-just-ride-tour-2027","name":"Malibu Just Ride Tour 2027","type":"Contest","sports":["Wakeboard"],"start":null,"end":null,"when":"TBA","city":"Multiple","state":"","country":"USA","region":"US (multiple)","org":"Malibu Boats","link":"https://pullproshop.com/pages/events","clash":[],"notes":"Dates not posted yet.","recurring":false,"ch":[{"name":"Malibu Boats","url":"https://www.youtube.com/malibuboats"}]},{"id":"pro-wakeboard-tour-2027-supra","name":"Pro Wakeboard Tour 2027 (Supra)","type":"Contest","sports":["Wakeboard"],"start":null,"end":null,"when":"TBA","city":"Multiple","state":"","country":"USA","region":"US (multiple)","org":"Pro Wakeboard Tour","link":"https://pullproshop.com/pages/events","clash":[],"notes":"Dates not posted yet.","recurring":false,"ch":[{"name":"Pro Wakeboard Tour","url":"https://www.youtube.com/ProWakeboardTour"}],"live":"https://www.youtube.com/ProWakeboardTour/live","liveNote":"Every Pro Wakeboard Tour stop has been streamed in full on YouTube.","liveName":"Pro Wakeboard Tour"},{"id":"wakefest-2027","name":"WakeFest 2027","type":"Festival / tie-up","sports":["Wakeboard","Wake surf"],"start":null,"end":null,"when":"TBA","city":"Smithville (Pates Ford Marina)","state":"TN","country":"USA","region":"US Southeast","org":"WakeFest TN","link":"https://pullproshop.com/pages/events","clash":[],"notes":"Dates not posted yet.","recurring":false,"ch":[{"name":"Malibu Boats","url":"https://www.youtube.com/malibuboats"}]},{"id":"world-wake-surfing-championship-centurion","name":"World Wake Surfing Championship (Centurion)","type":"Contest","sports":["Wake surf"],"start":null,"end":null,"when":"TBA (postponed to 2027)","city":"TBA","state":"","country":"USA","region":"US (multiple)","org":"Centurion / WSWS","link":"https://pullproshop.com/pages/events","clash":[],"notes":"Dates not posted yet.","recurring":false,"ch":[{"name":"Centurion Boats","url":"https://www.youtube.com/@CenturionBoats1976"}],"live":"https://www.youtube.com/@CenturionBoats1976/live","liveNote":"Centurion streams its World Series of Wake Surfing live on YouTube.","liveName":"Centurion Boats"},{"id":"dallas-boat-show","name":"Dallas Boat Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"TBA (summer)","city":"Dallas","state":"TX","country":"USA","region":"US South Central","org":"","link":"https://nameyourboat.com/pages/boat-show-calendar","clash":[],"notes":"Dates not posted yet.","recurring":false},{"id":"san-diego-international-boat-show","name":"San Diego International Boat Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Jun 2027 (TBA)","city":"San Diego","state":"CA","country":"USA","region":"US West","org":"","link":"https://nameyourboat.com/pages/boat-show-calendar","clash":[],"notes":"Dates not posted yet.","recurring":false},{"id":"windy-city-boat-yacht-show","name":"Windy City Boat & Yacht Show","type":"Boat show","sports":["General boating"],"start":null,"end":null,"when":"Jun 2027 (TBA)","city":"Chicago","state":"IL","country":"USA","region":"US Midwest","org":"","link":"https://nameyourboat.com/pages/boat-show-calendar","clash":[],"notes":"Dates not posted yet.","recurring":false}]</script>
+<script>
+{
+const EV=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:null;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=key(new Date());
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt=(s,y)=>{const d=pd(s);return MN[d.getMonth()].slice(0,3)+' '+d.getDate()+(y?', '+d.getFullYear():'')};
+const range=e=>!e.start?e.when:e.start===e.end?fmt(e.start):(e.start.slice(0,7)===e.end.slice(0,7)?fmt(e.start)+'–'+pd(e.end).getDate():fmt(e.start)+' – '+fmt(e.end));
+const place=e=>[e.city,e.state,e.country].filter(Boolean).join(', ');
+for(const e of EV){e.isClash=e.clash.length>0;e.comp=e.type==='Contest';e.hay=[e.name,e.city,e.state,e.country,e.org,e.type,e.sports.join(' '),e.region].join(' ').toLowerCase()}
+const byId=Object.fromEntries(EV.map(e=>[e.id,e]));
+const byName=Object.fromEntries(EV.map(e=>[e.name,e]));
+const isNow=e=>e.start&&e.start<=TODAY&&e.end>=TODAY;
+
+/* ---------- filters ---------- */
+const REG=[['','All regions'],['USA','USA (all)'],['US Northeast','  US Northeast'],['US Southeast','  US Southeast'],['US Midwest','  US Midwest'],['US South Central','  US South Central'],['US West','  US West'],['Australia','Australia (all)'],['AU NSW','  New South Wales'],['AU VIC','  Victoria'],['AU QLD','  Queensland'],['AU SA','  South Australia'],['AU WA','  Western Australia'],['AU ACT','  ACT'],['Canada','Canada'],['Germany','Germany'],['Spain','Spain'],['Japan','Japan']];
+const TYPES=['Contest','Boat show','Demo day / dealer event','Festival / tie-up','Trade show'];
+const SPORTS=['Wakeboard','Wake surf','Water ski','Show ski','Water ski racing','Barefoot','General boating'];
+const RL=Object.fromEntries(REG.map(([v,t])=>[v,t.trim()]));
+const tLabel=t=>t==='Contest'?'Competition':t;
+$('region').innerHTML=REG.map(([v,t])=>`<option value="${esc(v)}">${esc(t).replace(/^ +/,'&nbsp;&nbsp;&nbsp;')}</option>`).join('');
+$('type').innerHTML='<option value="">All event types</option>'+TYPES.map(t=>`<option value="${esc(t)}">${esc(tLabel(t))}</option>`).join('');
+$('sport').innerHTML='<option value="">All sports</option>'+SPORTS.map(t=>`<option>${esc(t)}</option>`).join('');
+
+let S={view:'cal',q:'',region:'',type:'',sport:'',clashOnly:false,ytOnly:false,month:TODAY.slice(0,7),open:null,scoreMode:false};
+const match=e=>(!S.q||e.hay.includes(S.q.toLowerCase()))&&(!S.region||e.country===S.region||e.region===S.region||(S.region.startsWith('AU ')&&e.country==='Australia'&&e.region.includes(S.region.slice(3))))&&(!S.type||e.type===S.type)&&(!S.sport||e.sports.includes(S.sport))&&(!S.clashOnly||e.isClash)&&(!S.ytOnly||!!e.live);
+const sorted=a=>a.slice().sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:x.name.localeCompare(y.name));
+const filtered=()=>S.q||S.region||S.type||S.sport||S.clashOnly||S.ytOnly;
+
+/* ---------- standalone website: demo storage on this device ---------- */
+const DEMO=!window.claude?.use;
+const LDB=(()=>{const K='wakecal-demo-db-v1';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+ const subs=[];const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}};
+ const par=p=>p.split('/').slice(0,-1).join('/');
+ const snap=c=>({metadata:{fromCache:false},docs:Object.keys(S).filter(k=>par(k)===c).map(k=>({id:k.split('/').pop(),data:()=>S[k]}))});
+ const fire=()=>setTimeout(()=>subs.slice().forEach(([c,cb])=>cb(snap(c))),0);
+ return{collection:c=>({onSnapshot:cb=>{const s=[c,cb];subs.push(s);setTimeout(()=>cb(snap(c)),0);return()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}}}),
+  doc:p=>({set:async v=>{S[p]=JSON.parse(JSON.stringify(v));save();fire()},update:async v=>{S[p]={...S[p],...v};save();fire()},delete:async()=>{delete S[p];save();fire()}})}})();
+const useCap=n=>DEMO?Promise.resolve(n==='db'?LDB:n==='user'?{id:async()=>'me'}:null):window.claude.use(n);
+/* ---------- storage: shared db when available, else this device ---------- */
+let db=null,shared=false;
+const LS='wakecal-streams-v1',LSS='wakecal-scores-v1';
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(_){return{}}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+let streams=lsGet(LS);let localScores=lsGet(LSS);
+let riders=[],scoreUnsub=null,pendingScores=false;
+(async()=>{try{db=await useCap('db');if(!db)return;
+ db.collection('streams').onSnapshot(snap=>{if(snap.metadata?.fromCache&&!snap.docs.length)return;const m={};for(const d of snap.docs){const v=d.data();if(v&&typeof v.url==='string')m[d.id]=v}streams=m;shared=!DEMO;renderTop();renderMain();refreshStream()},()=>{});
+ if(S.open&&byId[S.open]?.comp)watchScores(byId[S.open]);
+}catch(_){}})();
+const ytId=u=>{try{const x=new URL(u.trim());if(x.protocol!=='https:')return null;const h=x.hostname.replace(/^(www|m)\./,'');let id=null;if(h==='youtu.be')id=x.pathname.slice(1);else if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.pathname==='/watch')id=x.searchParams.get('v');else{const m=x.pathname.match(/^\/(live|embed|shorts)\/([^/?#]+)/);if(m)id=m[2]}}return id&&/^[\w-]{11}$/.test(id)?id:null}catch(_){return null}};
+
+/* ---------- top sections ---------- */
+function badges(e,full){return [isNow(e)?'<span class="tag now">Live now</span>':'',e.isClash?'<span class="tag cl">Clash</span>':'',e.live?'<span class="tag yt">On YouTube</span>':'',full&&e.comp?'<span class="tag lv">Stream and scoring</span>':''].join('')}
+function renderTop(){
+ const up=sorted(EV.filter(e=>e.start&&e.end>=TODAY&&match(e)));
+ const comps=up.filter(e=>e.comp);const f=comps[0];
+ if(f){const days=Math.round((pd(f.start)-pd(TODAY))/864e5);
+  $('spot').innerHTML=`<div><div class="lbl">${isNow(f)?'Happening now':'Next competition'}</div><h2>${esc(f.name)}</h2><p class="meta"><b>${esc(range(f))}, ${esc(f.start.slice(0,4))}</b> · ${esc(place(f))}</p><div class="badges" style="margin-top:14px">${badges(f,true)}</div></div><div class="cd">${isNow(f)?'<div class="num">Live</div><div class="unit">Stream and scores on the event page</div>':`<div class="num">${days}</div><div class="unit">${days===1?'day':'days'} to go</div>`}<button class="btnw" data-open="${esc(f.id)}">Open event page</button></div>`}
+ else $('spot').innerHTML='<p class="msg">No upcoming competitions match these filters.</p>';
+ $('ups').innerHTML=comps.slice(1,5).map(e=>`<button class="up" data-open="${esc(e.id)}"><span class="d">${esc(range(e))}</span><b>${esc(e.name)}</b><small>${esc(place(e))}</small><span class="badges">${badges(e,true)}</span></button>`).join('');
+ $('comp-h').textContent='Upcoming competitions'+(S.region?' in '+RL[S.region].replace(' (all)',''):'');
+ $('up-note').textContent=filtered()?'Matching your filters':'From today, '+fmt(TODAY,true);
+ $('soon').innerHTML=up.slice(0,6).map(e=>`<li><button data-open="${esc(e.id)}"><span class="d">${esc(range(e))}</span><span><b>${esc(e.name)}</b><br><small>${esc(tLabel(e.type))} · ${esc(place(e))}</small></span><span class="badges">${badges(e)}</span></button></li>`).join('')||'<li class="msg">Nothing upcoming matches these filters.</li>';
+}
+
+/* ---------- calendar ---------- */
+const chip=e=>`<button class="ch${e.comp?' co':''}${e.isClash?' cl':''}" data-open="${esc(e.id)}" title="${esc(e.name)}">${esc(e.name)}</button>`;
+function renderCal(list){
+ const [y,m]=S.month.split('-').map(Number);const first=new Date(y,m-1,1);const start=new Date(y,m-1,1-first.getDay());
+ const dated=list.filter(e=>e.start&&!e.recurring);let cells='';
+ for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);const k=key(d);
+  if(i===35&&d.getMonth()!==m-1)break;
+  const evs=dated.filter(e=>e.start<=k&&e.end>=k).sort((a,b)=>(b.comp-a.comp)||a.name.localeCompare(b.name));const wd=d.getDay();
+  cells+=`<div class="day${wd===0||wd===6?' we':''}${d.getMonth()!==m-1?' out':''}${k===TODAY?' today':''}"><button class="n" data-day="${k}" aria-label="${esc(MN[d.getMonth()]+' '+d.getDate())}, ${evs.length} events">${d.getDate()}</button>${evs.slice(0,3).map(chip).join('')}${evs.length>3?`<button class="more" data-day="${k}">+${evs.length-3} more</button>`:''}</div>`}
+ const n=dated.filter(e=>e.start<=S.month+'-31'&&e.end>=S.month+'-01').length;
+ const rec=list.filter(e=>e.recurring&&e.start<=S.month+'-31'&&e.end>=S.month+'-01');
+ return `<div class="mh"><button class="nav" id="prev" aria-label="Previous month">‹</button><h2 >${MN[m-1]} ${y}</h2><button class="nav" id="next" aria-label="Next month">›</button></div>
+ <p class="count">${n} event${n===1?'':'s'} this month${rec.length?' · plus '+rec.map(e=>`<a href="#" data-open="${esc(e.id)}">${esc(e.name)}</a>`).join(', '):''}</p>
+ <div class="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div>
+ <div class="legend"><span><i style="background:#fff;border-color:#fff"></i>Competition</span><span><i style="border-width:0 0 0 1px"></i>Boat show or other event</span><span><i style="border-width:0 0 0 2px;border-color:var(--red)"></i>Clashes with another event that weekend</span></div>`;
+}
+
+/* ---------- list ---------- */
+function row(e){return `<button class="row${e.isClash?' isc':''}" data-open="${esc(e.id)}"><span class="dt">${esc(range(e))}</span><span><span class="nm">${esc(e.name)}</span><br><span class="mt">${esc(place(e))} · ${esc(tLabel(e.type))}${e.org?' · '+esc(e.org):''}</span>${e.isClash?`<br><span class="cw">Clashes with ${esc(e.clash.join(', '))}</span>`:''}</span><span class="tg">${isNow(e)?'<span class="tag now">Live now</span>':''}${e.live?'<span class="tag yt">On YouTube</span>':''}${e.comp?'<span class="tag lv">Stream and scoring</span>':''}${e.sports.map(s=>`<span class="tag" data-s="${esc(s)}">${esc(s)}</span>`).join('')}</span></button>`}
+function renderList(list){
+ const dated=sorted(list.filter(e=>e.start));const groups={};
+ for(const e of dated)(groups[e.start.slice(0,7)]??=[]).push(e);
+ return `<p class="count">${dated.length} dated event${dated.length===1?'':'s'}</p><div id="list">${Object.entries(groups).map(([k,a])=>`<section class="mon"><h3 >${MN[+k.slice(5)-1]} ${k.slice(0,4)}</h3>${a.map(row).join('')}</section>`).join('')||'<div class="empty">No events match these filters.</div>'}</div>`;
+}
+function renderMain(){
+ const list=EV.filter(match);const tba=list.filter(e=>!e.start);
+ $('main').innerHTML=(S.region?`<div class="scope"><span><b>Showing only ${esc(RL[S.region])}</b> · ${list.length} event${list.length===1?'':'s'}</span><button class="btn ghost" id="allreg">Show all regions</button></div>`:'')+(S.view==='cal'?renderCal(list):renderList(list))+(tba.length?`<section class="tba"><h3>Dates not announced yet</h3><p class="count">${tba.length} events we know are coming but have no confirmed dates.</p>${tba.map(row).join('')}</section>`:'');
+ $('v-cal').setAttribute('aria-pressed',S.view==='cal');$('v-list').setAttribute('aria-pressed',S.view==='list');
+}
+function render(){renderTop();renderMain();if(typeof renderApp==='function')renderApp()}
+
+/* ---------- organizer YouTube channels ---------- */
+const chHTML=e=>{const l=(e.ch||[]).filter(c=>safeUrl(c.url)).map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${YT_SM}${esc(c.name)} on YouTube</a>`);if(safeUrl(e.watch))l.push(`<a href="${esc(e.watch)}" target="_blank" rel="noopener">Official webcast page</a>`);return l.length?`<div class="links">${l.join('')}</div>`:`<p class="msg" style="margin:0">No YouTube channel found for this organizer yet.</p>`};
+const YT_SM='<svg width="22" height="16" viewBox="0 0 44 31" aria-hidden="true" style="margin-right:8px;flex:none"><rect width="44" height="31" rx="8" fill="#e62117"/><path d="M18 9l11 6.5L18 22z" fill="#fff"/></svg>';
+/* ---------- livestream (competitions only) ---------- */
+const dlg=$('dlg');let cspBlocked=false;
+const YT_SVG='<svg width="44" height="31" viewBox="0 0 44 31" aria-hidden="true"><rect width="44" height="31" rx="8" fill="#e62117"/><path d="M18 9l11 6.5L18 22z" fill="#fff"/></svg>';
+function streamHTML(e){
+ const s=streams[e.id];const id=s&&ytId(s.url);let h='';
+ if(id){const watch='https://www.youtube.com/watch?v='+id;
+  h+=cspBlocked?`<a class="yt-card" href="${watch}" target="_blank" rel="noopener">${YT_SVG}<span>Watch the livestream on YouTube<small>This preview can't play YouTube inside the page, so it opens in a new tab.</small></span></a>`
+   :`<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Livestream: ${esc(e.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="msg"><a href="${watch}" target="_blank" rel="noopener">Open on YouTube</a> if the player doesn't load.</p>`;
+ }else h+=`<div class="offair"><b>Stream not live yet</b><span>The organizer's YouTube link will play here on event day.</span></div>`;
+ h+=`<div style="margin-top:12px">${chHTML(e)}</div>`;
+ if(S.scoreMode||!s)h+=`<form class="paste" id="pf"><input id="yt-in" type="url" inputmode="url" placeholder="Paste the YouTube live link" aria-label="YouTube live link" value="${s?esc(s.url):''}"><button class="btn" type="submit">${s?'Update':'Add'} stream</button>${s?'<button class="btn ghost" type="button" id="rm">Remove</button>':''}</form><p class="msg" id="pmsg">${s?(shared?'Saved for everyone.':'Saved on this device.'):'Organizers: paste a link like youtube.com/live/… and it plays here.'}</p>`;
+ return h;
+}
+function refreshStream(){const e=byId[S.open];const box=$('stream-box');if(e&&e.comp&&box&&!box.contains(document.activeElement))box.innerHTML=streamHTML(e)}
+
+/* ---------- live scoring ---------- */
+const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+const best=r=>{const a=[num(r.r1),num(r.r2)].filter(v=>v!==null);return a.length?Math.max(...a):null};
+const f1=v=>v===null?'–':v.toFixed(1);
+function watchScores(e){
+ stopScores();riders=(localScores[e.id]||[]).slice();
+ if(db){try{scoreUnsub=db.collection('scores/'+e.id+'/riders').onSnapshot(snap=>{if(snap.metadata?.fromCache&&!snap.docs.length)return;riders=snap.docs.map(d=>({...d.data(),id:d.id}));shared=!DEMO;renderScores()},()=>{})}catch(_){}}
+}
+function stopScores(){if(typeof scoreUnsub==='function')try{scoreUnsub()}catch(_){};scoreUnsub=null;riders=[]}
+function scoresHTML(){
+ const ed=S.scoreMode;const divs={};
+ for(const r of riders)(divs[r.division||'Open']??=[]).push(r);
+ let h='';
+ for(const [dv,list] of Object.entries(divs).sort()){
+  list.sort((a,b)=>(best(b)??-1)-(best(a)??-1)||String(a.name).localeCompare(String(b.name)));
+  h+=`<div class="div">${esc(dv)}</div><table class="lb"><thead><tr><th>#</th><th>Rider</th><th>Heat</th><th class="r">Run 1</th><th class="r">Run 2</th><th class="r">Best</th>${ed?'<th></th>':''}</tr></thead><tbody>${list.map((r,i)=>{const b=best(r);
+   const cell=k=>ed?`<input class="sc-in" type="number" inputmode="decimal" min="0" max="100" step="0.1" data-rid="${esc(r.id)}" data-k="${k}" value="${num(r[k])??''}" aria-label="${esc(r.name)} ${k==='r1'?'run 1':'run 2'}">`:f1(num(r[k]));
+   return `<tr class="${i===0&&b!==null?'first':''}"><td class="rk">${b===null?'':i+1}</td><td>${esc(r.name)}</td><td>${esc(r.heat||'')}</td><td class="r">${cell('r1')}</td><td class="r">${cell('r2')}</td><td class="r"><b>${f1(b)}</b></td>${ed?`<td><button class="del" data-del="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button></td>`:''}</tr>`}).join('')}</tbody></table>`;
+ }
+ if(!riders.length)h=`<p class="msg" style="margin:0">No scores yet. Riders and scores show up here live as judges enter them, ranked by best run.</p>`;
+ if(ed)h+=`<form class="addr" id="af"><input id="ar-name" placeholder="Rider name" aria-label="Rider name" required><input id="ar-div" class="sm" placeholder="Division" aria-label="Division" list="divs"><input id="ar-heat" class="sm" placeholder="Heat" aria-label="Heat"><datalist id="divs">${['Pro Men','Pro Women','Open Men','Open Women','Junior','Masters'].map(d=>`<option value="${d}">`).join('')}</datalist><button class="btn" type="submit">Add rider</button></form><p class="msg">${db&&!DEMO?'Scores save for everyone as you type.':'Scores save on this device only.'}</p>`;
+ return h;
+}
+function renderScores(){const box=$('score-box');if(!box)return;if(box.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'){pendingScores=true;return}pendingScores=false;box.innerHTML=scoresHTML()}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function saveRider(evId,r){
+ const i=riders.findIndex(x=>x.id===r.id);if(i<0)riders.push(r);else riders[i]=r;
+ localScores[evId]=riders.slice();lsSet(LSS,localScores);
+ if(db){const {id,...data}=r;try{await db.doc('scores/'+evId+'/riders/'+id).set(data)}catch(_){}}
+}
+async function delRider(evId,rid){
+ riders=riders.filter(x=>x.id!==rid);localScores[evId]=riders.slice();lsSet(LSS,localScores);
+ if(db)try{await db.doc('scores/'+evId+'/riders/'+rid).delete()}catch(_){}
+ renderScores();
+}
+
+/* ---------- event dialog ---------- */
+function openEvent(id){
+ const e=byId[id];if(!e)return;if(S.open!==id){stopScores()}S.open=id;
+ const clash=e.clash.map(n=>byName[n]?`<a href="#" data-open="${esc(byName[n].id)}">${esc(n)}</a>`:esc(n)).join(', ');
+ const facts=`<dl class="facts"><dt>Type</dt><dd>${esc(tLabel(e.type))}</dd><dt>Sport</dt><dd>${esc(e.sports.join(', '))}</dd>${e.org?`<dt>Organizer</dt><dd>${esc(e.org)}</dd>`:''}<dt>Region</dt><dd>${esc(e.region)}</dd>${e.notes?`<dt>Notes</dt><dd>${esc(e.notes)}</dd>`:''}</dl>${safeUrl(e.link)?`<div class="links" style="margin-top:12px"><a href="${esc(e.link)}" target="_blank" rel="noopener">Event website or listing</a></div>`:''}`;
+ const alert=e.isClash?`<div class="alert"><b>Same-weekend clash.</b> Also in ${esc(e.region)} that weekend: ${clash}.</div>`:'';
+ dlg.className=e.comp?'wide':'';
+ dlg.innerHTML=`<div class="dh"><div class="lbl">${esc(tLabel(e.type))}</div><h2 id="d-title">${esc(e.name)}</h2><p>${esc(range(e))}${e.start?', '+e.end.slice(0,4):''} · ${esc(place(e))}</p><div class="badges">${badges(e)}</div><button class="x" id="dx" aria-label="Close">×</button></div>
+ <div class="db">${alert}${e.comp?`<div class="cols"><section class="panel"><h3>Livestream${isNow(e)?' <span class="tag now">Live now</span>':''}</h3>${liveHTML(e)}<div id="stream-box">${streamHTML(e)}</div></section>
+ <section class="panel"><h3>Live scoring <button class="toggle" id="sm" aria-pressed="${S.scoreMode}">${S.scoreMode?'Done editing':'Judges: enter scores'}</button></h3><div id="score-box"></div></section></div><section class="panel">${facts}</section>`:`${e.live?`<section class="panel"><h3>Watch live</h3>${liveHTML(e)}</section>`:''}${e.ch?.length?`<section class="panel"><h3>Organizer's YouTube</h3>${chHTML(e)}</section>`:''}<section class="panel">${facts}</section>`}<section class="panel"><h3>Appearances</h3><div id="ev-apps">${evAppsHTML(e)}</div></section></div>`;
+ if(e.comp){if(!scoreUnsub)watchScores(e);renderScores()}
+ if(!dlg.open)dlg.showModal();
+}
+function openDay(k){
+ stopScores();S.open=null;dlg.className='';
+ const evs=EV.filter(match).filter(e=>e.start&&!e.recurring&&e.start<=k&&e.end>=k).sort((a,b)=>(b.comp-a.comp)||a.name.localeCompare(b.name));
+ dlg.innerHTML=`<div class="dh"><div class="lbl">Day</div><h2 id="d-title">${esc(fmt(k,true))}</h2><p>${evs.length} event${evs.length===1?'':'s'}</p><button class="x" id="dx" aria-label="Close">×</button></div><div class="db"><div>${evs.map(row).join('')||'<p>Nothing on this day.</p>'}</div></div>`;
+ if(!dlg.open)dlg.showModal();
+}
+dlg.addEventListener('close',()=>{S.open=null;stopScores();dlg.innerHTML=''});
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+dlg.addEventListener('focusout',()=>{setTimeout(()=>{if(pendingScores)renderScores()},0)});
+dlg.addEventListener('change',ev=>{const t=ev.target;if(!t.classList?.contains('sc-in'))return;const r=riders.find(x=>x.id===t.dataset.rid);if(!r)return;let v=t.value===''?null:Math.max(0,Math.min(100,Number(t.value)));if(v!==null&&!isFinite(v))v=null;saveRider(S.open,{...r,[t.dataset.k]:v,at:new Date().toISOString()});setTimeout(()=>{if(!$('score-box')?.contains(document.activeElement))renderScores();else pendingScores=true},0)});
+dlg.addEventListener('submit',async ev=>{
+ ev.preventDefault();const e=byId[S.open];if(!e)return;
+ if(ev.target.id==='af'){const name=$('ar-name').value.trim();if(!name)return;const r={id:newId(),name:name.slice(0,60),division:$('ar-div').value.trim().slice(0,40)||'Open',heat:$('ar-heat').value.trim().slice(0,20),r1:null,r2:null,at:new Date().toISOString()};await saveRider(e.id,r);document.activeElement?.blur();pendingScores=false;$('score-box').innerHTML=scoresHTML();$('ar-name')?.focus();return}
+ const v=$('yt-in').value.trim();const id=ytId(v);const msg=$('pmsg');
+ if(!id){msg.className='msg err';msg.textContent=/youtube\.com\/(@|c\/|channel\/|user\/)/.test(v)?"That's a channel link. Open the live video on YouTube and copy its link instead (it looks like youtube.com/live/… or youtube.com/watch?v=…).":"That doesn't look like a YouTube video or live link.";return}
+ const rec={url:v,at:new Date().toISOString()};streams[e.id]=rec;lsSet(LS,streams);
+ if(db){try{await db.doc('streams/'+e.id).set(rec);shared=!DEMO}catch(_){shared=false}}
+ $('stream-box').innerHTML=streamHTML(e);
+});
+
+/* ---------- YouTube live ---------- */
+const liveHTML=e=>e.live&&safeUrl(e.live)?`<a class="ytlive" href="${esc(e.live)}" target="_blank" rel="noopener">${YT_SVG}<span>Watch live on YouTube<small>${esc(e.liveName)} · opens their live stream on event day</small></span><i></i></a>${e.liveNote?`<p class="msg">${esc(e.liveNote)}</p>`:''}`:'';
+
+/* ---------- appearances ---------- */
+const ROLES={athlete:'Athlete',brand:'Brand',dealer:'Dealer'};
+const KINDS={need:'Looking for athletes',avail:'Available for appearances'};
+let me=null,adb=null,appReady=false,appFail=false,profiles={},posts=[],msgs=[],msgUnsub=null,openPost=null;
+const A={tab:'board',kind:'',role:''};
+const pname=uid=>profiles[uid]?.name||'Someone';
+const prole=uid=>ROLES[profiles[uid]?.role]||'';
+const when=iso=>{try{const d=new Date(iso);return MN[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}catch(_){return''}};
+const upcoming=()=>sorted(EV.filter(e=>e.start&&e.end>=TODAY));
+(async()=>{
+ const t=setTimeout(()=>{if(!appReady){appFail=true;renderApp()}},10000);
+ try{
+  adb=await useCap('db');const u=await useCap('user');
+  if(u){try{me=await u.id()}catch(_){}}
+  if(!adb){clearTimeout(t);appFail=true;renderApp();return}
+  adb.collection('profiles').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;profiles=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));appReady=true;clearTimeout(t);renderApp();refreshEvApps()},()=>{});
+  adb.collection('posts').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;posts=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.at).localeCompare(String(a.at)));appReady=true;clearTimeout(t);renderApp();refreshEvApps();if(openPost)renderPostHead()},()=>{});
+  setTimeout(()=>{if(!appReady){appReady=true;clearTimeout(t);renderApp()}},4000);
+ }catch(_){clearTimeout(t);appFail=true;renderApp()}
+})();
+const regionOK=e=>!S.region||!e||e.country===S.region||e.region===S.region||(S.region.startsWith('AU ')&&e.country==='Australia'&&e.region.includes(S.region.slice(3)));
+function postCard(p){const e=byId[p.eventId];return `<button class="gig" data-post="${esc(p.id)}"><span class="lbl${p.kind==='avail'?' w':''}">${esc(KINDS[p.kind]||'Appearance')}</span><b>${esc(p.title)}</b><span class="ev">${e?esc(e.name)+' · '+esc(range(e)):'Any event'}</span><span class="by">${esc(pname(p.by))}${prole(p.by)?' · '+esc(prole(p.by)):''}</span><span class="st${p.status==='booked'?' bk':''}">${p.status==='booked'?'Booked':'Open'}</span></button>`}
+function personCard(uid){const p=profiles[uid];return `<button class="gig" data-person="${esc(uid)}"><span class="lbl${p.role==='athlete'?' w':''}">${esc(ROLES[p.role]||'Member')}</span><b>${esc(p.name)}</b>${p.org?`<span class="ev">${esc(p.org)}</span>`:''}<span class="by">${esc(RL[p.region]||'Any region')}${p.sports?.length?' · '+esc(p.sports.join(', ')):''}</span></button>`}
+function renderApp(){
+ const box=$('app');if(!box)return;
+ if(box.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const tabs=`<div class="apptabs"><div class="seg" role="group" aria-label="Appearances view">${[['board','Board'],['people','People'],['profile','My profile']].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${A.tab===k}">${l}</button>`).join('')}</div><button class="btnw" id="newpost">New post</button></div>`;
+ if(appFail&&!adb){box.innerHTML=tabs+`<div class="empty">Appearances need you to be signed in to Claude to post and reply.</div>`;return}
+ if(!appReady){box.innerHTML=tabs+`<p class="msg">Loading appearances…</p>`;return}
+ let h='';
+ if(A.tab==='board'){
+  const list=posts.filter(p=>(!A.kind||p.kind===A.kind)&&regionOK(byId[p.eventId]));
+  h=`<div class="chips">${[['','All'],['need','Brands and dealers looking'],['avail','Athletes available']].map(([k,l])=>`<button data-kind="${k}" aria-pressed="${A.kind===k}">${l}</button>`).join('')}${S.region?`<span class="msg" style="margin:0">In ${esc(RL[S.region])}</span>`:''}</div>`+(list.length?`<div class="gigs">${list.map(postCard).join('')}</div>`:`<div class="empty">No posts yet${S.region?' in this region':''}. Brands and dealers can post what they need for an event, and athletes can post where they're available.</div>`);
+ }else if(A.tab==='people'){
+  const ids=Object.keys(profiles).filter(id=>profiles[id]?.name&&(!A.role||profiles[id].role===A.role)&&(!S.region||profiles[id].region===S.region||!profiles[id].region));
+  h=`<div class="chips">${[['','Everyone'],['athlete','Athletes'],['brand','Brands'],['dealer','Dealers']].map(([k,l])=>`<button data-role="${k}" aria-pressed="${A.role===k}">${l}</button>`).join('')}</div>`+(ids.length?`<div class="gigs">${ids.map(personCard).join('')}</div>`:'<div class="empty">No profiles yet. Set up yours under My profile.</div>');
+ }else{
+  const p=profiles[me]||{};
+  h=me?`<form id="pform" class="pform"><label>I am a<select id="p-role">${Object.entries(ROLES).map(([k,l])=>`<option value="${k}"${p.role===k?' selected':''}>${l}</option>`).join('')}</select></label>
+  <label>Name<input id="p-name" required maxlength="60" value="${esc(p.name||'')}" placeholder="Rider name, brand or dealership"></label>
+  <label>Team, brand or company<input id="p-org" maxlength="60" value="${esc(p.org||'')}" placeholder="Optional"></label>
+  <label>Home region<select id="p-region">${REG.map(([v,t])=>`<option value="${esc(v)}"${(p.region||'')===v?' selected':''}>${esc(v?t.trim():'Any region')}</option>`).join('')}</select></label>
+  <fieldset><legend>Sports</legend>${SPORTS.filter(s=>s!=='General boating').map(s=>`<label class="chk"><input type="checkbox" name="p-sport" value="${esc(s)}"${p.sports?.includes(s)?' checked':''}> ${esc(s)}</label>`).join('')}</fieldset>
+  <label class="full">About<textarea id="p-bio" rows="4" maxlength="600" placeholder="Results, sponsors, what kind of appearances you do or need">${esc(p.bio||'')}</textarea></label>
+  <div class="full"><button class="btn" type="submit">Save profile</button><p class="msg" id="p-msg">Your profile is visible to everyone who can open this calendar.</p></div></form>`:'<div class="empty">Sign in to Claude to make a profile.</div>';
+ }
+ box.innerHTML=tabs+h;
+}
+function refreshEvApps(){const b=$('ev-apps');if(b&&S.open)b.innerHTML=evAppsHTML(byId[S.open])}
+function evAppsHTML(e){const l=posts.filter(p=>p.eventId===e.id);return (l.length?`<div class="gigs sm">${l.map(postCard).join('')}</div>`:`<p class="msg" style="margin:0 0 14px">No appearance posts for this event yet.</p>`)+`<button class="btn ghost" data-newfor="${esc(e.id)}">Post an appearance for this event</button>`}
+function needProfile(){if(profiles[me]?.name)return false;dlg.close();A.tab='profile';renderApp();$('appearances').scrollIntoView();return true}
+function openNew(evId){
+ if(!adb||!me){A.tab='profile';renderApp();$('appearances').scrollIntoView();return}
+ if(needProfile())return;
+ stopScores();S.open=null;dlg.className='';const role=profiles[me].role;
+ dlg.innerHTML=`<div class="dh"><div class="lbl">Appearances</div><h2 id="d-title">New post</h2><p>Posting as ${esc(pname(me))} · ${esc(prole(me))}</p><button class="x" id="dx" aria-label="Close">×</button></div>
+ <div class="db"><form id="nform" class="pform"><label>Type<select id="n-kind">${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${(role==='athlete'?'avail':'need')===k?' selected':''}>${l}</option>`).join('')}</select></label>
+ <label>Event<select id="n-ev" required>${upcoming().map(e=>`<option value="${esc(e.id)}"${e.id===evId?' selected':''}>${esc(range(e))} · ${esc(e.name)}</option>`).join('')}</select></label>
+ <label class="full">Headline<input id="n-title" required maxlength="90" placeholder="${role==='athlete'?'Pro wakeboarder available for booth signings':'Need two riders for on-water demos at our booth'}"></label>
+ <label class="full">Details<textarea id="n-det" rows="5" maxlength="1500" placeholder="Days and times, what the appearance involves, travel, gear"></textarea></label>
+ <label>Fee or budget<input id="n-fee" maxlength="40" placeholder="Optional"></label>
+ <div class="full"><button class="btn" type="submit">Post</button></div></form></div>`;
+ if(!dlg.open)dlg.showModal();
+}
+function renderPostHead(){const p=posts.find(x=>x.id===openPost);const b=$('post-head');if(!p||!b)return;const e=byId[p.eventId];const mine=p.by===me;
+ b.innerHTML=`<div class="facts-wrap"><dl class="facts"><dt>Posted by</dt><dd><a href="#" data-person="${esc(p.by)}">${esc(pname(p.by))}</a>${prole(p.by)?' · '+esc(prole(p.by)):''}</dd><dt>Event</dt><dd>${e?`<a href="#" data-open="${esc(e.id)}">${esc(e.name)}</a> · ${esc(range(e))} · ${esc(place(e))}`:'Any event'}</dd>${p.fee?`<dt>Fee or budget</dt><dd>${esc(p.fee)}</dd>`:''}<dt>Status</dt><dd>${p.status==='booked'?'Booked':'Open'}</dd></dl>${p.details?`<p class="det">${esc(p.details)}</p>`:''}${mine?`<div class="links" style="margin-top:16px"><button class="btn ghost" id="pbook">${p.status==='booked'?'Reopen':'Mark as booked'}</button><button class="btn ghost" id="pdel">Delete post</button></div>`:''}</div>`}
+function renderMsgs(){const b=$('msgs');if(!b)return;b.innerHTML=msgs.length?msgs.map(m=>`<div class="m${m.by===me?' me':''}"><span class="who">${esc(pname(m.by))}${prole(m.by)?' · '+esc(prole(m.by)):''} <small>${esc(when(m.at))}</small></span><p>${esc(m.text)}</p></div>`).join(''):'<p class="msg" style="margin:0">No replies yet. Start the conversation about dates, times and terms.</p>';b.scrollTop=b.scrollHeight}
+function openPostDlg(id){
+ const p=posts.find(x=>x.id===id);if(!p)return;stopScores();S.open=null;openPost=id;dlg.className='wide';
+ dlg.innerHTML=`<div class="dh"><div class="lbl">${esc(KINDS[p.kind]||'Appearance')}</div><h2 id="d-title">${esc(p.title)}</h2><button class="x" id="dx" aria-label="Close">×</button></div>
+ <div class="db"><div class="cols"><section class="panel" id="post-head"></section><section class="panel"><h3>Conversation</h3><div id="msgs" class="thread"></div>
+ ${me?`<form id="mform" class="compose"><textarea id="m-text" rows="3" maxlength="1500" placeholder="Reply about dates, times and terms" required></textarea><button class="btn" type="submit">Send</button></form><p class="msg">${DEMO?'Demo website: replies are saved on this device only.':'In this prototype, replies are visible to everyone who can open the calendar.'}</p>`:'<p class="msg">Sign in to Claude to reply.</p>'}</section></div></div>`;
+ renderPostHead();msgs=[];renderMsgs();
+ if(msgUnsub)try{msgUnsub()}catch(_){}
+ try{msgUnsub=adb.collection('posts/'+id+'/msgs').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;msgs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.at).localeCompare(String(b.at)));renderMsgs()},()=>{})}catch(_){}
+ if(!dlg.open)dlg.showModal();
+}
+function openPerson(uid){
+ const p=profiles[uid];if(!p)return;stopScores();S.open=null;dlg.className='';
+ const theirs=posts.filter(x=>x.by===uid);
+ dlg.innerHTML=`<div class="dh"><div class="lbl">${esc(ROLES[p.role]||'Member')}</div><h2 id="d-title">${esc(p.name)}</h2><p>${[p.org,RL[p.region]].filter(Boolean).map(esc).join(' · ')}</p><button class="x" id="dx" aria-label="Close">×</button></div>
+ <div class="db">${p.sports?.length?`<div class="badges">${p.sports.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}${p.bio?`<p class="det">${esc(p.bio)}</p>`:''}<section class="panel"><h3>Posts</h3>${theirs.length?`<div class="gigs sm">${theirs.map(postCard).join('')}</div>`:'<p class="msg" style="margin:0">No posts yet.</p>'}</section></div>`;
+ if(!dlg.open)dlg.showModal();
+}
+dlg.addEventListener('close',()=>{openPost=null;if(msgUnsub)try{msgUnsub()}catch(_){};msgUnsub=null});
+document.addEventListener('click',async ev=>{
+ const t=ev.target.closest('[data-tab],[data-kind],[data-role],[data-post],[data-person],[data-newfor],#newpost,#pbook,#pdel');if(!t)return;ev.preventDefault();
+ if(t.dataset.tab){A.tab=t.dataset.tab;renderApp()}
+ else if(t.dataset.kind!==undefined){A.kind=t.dataset.kind;renderApp()}
+ else if(t.dataset.role!==undefined){A.role=t.dataset.role;renderApp()}
+ else if(t.dataset.post)openPostDlg(t.dataset.post);
+ else if(t.dataset.person)openPerson(t.dataset.person);
+ else if(t.dataset.newfor)openNew(t.dataset.newfor);
+ else if(t.id==='newpost')openNew('');
+ else if(t.id==='pbook'){const p=posts.find(x=>x.id===openPost);if(p&&p.by===me)try{await adb.doc('posts/'+p.id).update({status:p.status==='booked'?'open':'booked'})}catch(_){}}
+ else if(t.id==='pdel'){const p=posts.find(x=>x.id===openPost);if(p&&p.by===me){if(t.dataset.sure){try{await adb.doc('posts/'+p.id).delete()}catch(_){}dlg.close()}else{t.dataset.sure='1';t.textContent='Tap again to delete'}}}
+});
+document.addEventListener('submit',async ev=>{
+ const f=ev.target;if(!['pform','nform','mform'].includes(f.id))return;ev.preventDefault();ev.stopPropagation();
+ if(!adb||!me)return;
+ const v=id=>$(id).value.trim();
+ if(f.id==='pform'){const rec={role:v('p-role'),name:v('p-name').slice(0,60),org:v('p-org').slice(0,60),region:$('p-region').value,sports:[...f.querySelectorAll('input[name=p-sport]:checked')].map(i=>i.value),bio:v('p-bio').slice(0,600),at:new Date().toISOString()};if(!rec.name)return;
+  try{await adb.doc('profiles/'+me).set(rec);profiles[me]=rec;$('p-msg').textContent='Saved. Your profile is visible to everyone who can open this calendar.'}catch(_){$('p-msg').textContent="Couldn't save. You may only have view access to this calendar."}}
+ if(f.id==='nform'){const id=newId();const rec={kind:$('n-kind').value,eventId:$('n-ev').value,title:v('n-title').slice(0,90),details:v('n-det').slice(0,1500),fee:v('n-fee').slice(0,40),by:me,status:'open',at:new Date().toISOString()};if(!rec.title)return;
+  try{await adb.doc('posts/'+id).set(rec);posts=[{...rec,id},...posts.filter(p=>p.id!==id)];A.tab='board';renderApp();openPostDlg(id)}catch(_){}}
+ if(f.id==='mform'){const text=v('m-text').slice(0,1500);if(!text||!openPost)return;$('m-text').value='';
+  try{await adb.doc('posts/'+openPost+'/msgs/'+newId()).set({by:me,text,at:new Date().toISOString()})}catch(_){$('m-text').value=text}}
+},true);
+document.addEventListener('focusout',()=>setTimeout(()=>{const b=$('app');if(b&&!b.contains(document.activeElement))renderApp()},0));
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-open],[data-day],[data-del],#prev,#next,#dx,#rm,#sm,#v-cal,#v-list,#reset,#allreg');if(!t)return;
+ if(t.dataset.open){ev.preventDefault();openEvent(t.dataset.open)}
+ else if(t.dataset.day)openDay(t.dataset.day);
+ else if(t.dataset.del)delRider(S.open,t.dataset.del);
+ else if(t.id==='prev'||t.id==='next'){let [y,m]=S.month.split('-').map(Number);m+=t.id==='next'?1:-1;if(m<1){m=12;y--}if(m>12){m=1;y++}S.month=y+'-'+String(m).padStart(2,'0');renderMain()}
+ else if(t.id==='dx')dlg.close();
+ else if(t.id==='rm'){const e=byId[S.open];delete streams[e.id];lsSet(LS,streams);if(db)db.doc('streams/'+e.id).delete().catch(()=>{});$('stream-box').innerHTML=streamHTML(e)}
+ else if(t.id==='sm'){S.scoreMode=!S.scoreMode;openEvent(S.open)}
+ else if(t.id==='v-cal'||t.id==='v-list'){S.view=t.id==='v-cal'?'cal':'list';renderMain()}
+ else if(t.id==='allreg'){S.region='';syncInputs();render()}
+ else if(t.id==='reset'){Object.assign(S,{q:'',region:'',type:'',sport:'',clashOnly:false,ytOnly:false});syncInputs();render()}
+});
+const syncInputs=()=>{$('q').value=S.q;$('region').value=S.region;$('type').value=S.type;$('sport').value=S.sport;$('clashOnly').checked=S.clashOnly;$('ytOnly').checked=S.ytOnly};
+$('q').addEventListener('input',e=>{S.q=e.target.value;render()});
+for(const k of['region','type','sport'])$(k).addEventListener('change',e=>{S[k]=e.target.value;jumpToNext();render();if(k==='region')scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+function jumpToNext(){const nx=sorted(EV.filter(e=>e.start&&!e.recurring&&e.end>=TODAY&&match(e)))[0];if(nx)S.month=(nx.start<TODAY?TODAY:nx.start).slice(0,7)}
+$('clashOnly').addEventListener('change',e=>{S.clashOnly=e.target.checked;render()});
+$('ytOnly').addEventListener('change',e=>{S.ytOnly=e.target.checked;jumpToNext();render()});
+document.addEventListener('securitypolicyviolation',ev=>{if(/youtube/i.test(ev.blockedURI||'')&&!cspBlocked){cspBlocked=true;refreshStream()}});
+addEventListener('claude:export',ev=>ev.detail.setRows('#main',sorted(EV.filter(match)).map(e=>({Dates:range(e),Event:e.name,Type:tLabel(e.type),Sport:e.sports.join(', '),Place:place(e),Organizer:e.org,'Clashes with':e.clash.join('; '),Link:e.link,'YouTube':[streams[e.id]?.url,e.live,...(e.ch||[]).map(c=>c.url)].filter(Boolean).join(' ')}))));
+
+/* ---------- keep view across page updates ---------- */
+const h=window.claude?.hot;
+if(DEMO){$('demo-note').hidden=false}
+const boot=d=>{if(d&&typeof d==='object')for(const k of Object.keys(S))if(k in d)S[k]=d[k];syncInputs();render();if(S.open&&byId[S.open])openEvent(S.open)};
+if(h){h.snapshot(()=>({...S}));h.ready?h.ready(boot):boot(h.data)}else boot({});
+}
+</script>
+</body>
+</html>
