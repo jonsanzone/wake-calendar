@@ -25,7 +25,7 @@ const isNow=e=>e.start&&e.start<=TODAY&&e.end>=TODAY;
 
 /* ---------- filters ---------- */
 const REG=[['','All regions'],['USA','USA (all)'],['US Northeast','  US Northeast'],['US Southeast','  US Southeast'],['US Midwest','  US Midwest'],['US South Central','  US South Central'],['US West','  US West'],['Australia','Australia (all)'],['AU NSW','  New South Wales'],['AU VIC','  Victoria'],['AU QLD','  Queensland'],['AU SA','  South Australia'],['AU WA','  Western Australia'],['AU ACT','  ACT'],['Canada','Canada'],['Germany','Germany'],['Spain','Spain'],['Japan','Japan']];
-const TYPES=['Contest','Boat show','Trade show','Demo day / dealer event','Festival / tie-up',...new Set(EV.map(e=>e.type))].filter((v,i,a)=>a.indexOf(v)===i);
+const TYPES=['Contest','Trade show','Demo day / dealer event','Festival',...new Set(EV.map(e=>e.type))].filter((v,i,a)=>a.indexOf(v)===i);
 const SPORTS=[...new Set(Object.values(IND).flatMap(i=>i.sports))];
 const sportsFor=()=>PAGE.sports||IND[HERE].sports;
 for(const c of [...new Set(EV.map(e=>e.country).filter(Boolean))].sort())if(!REG.some(r=>r[0]===c))REG.push([c,c]);
@@ -91,7 +91,7 @@ function renderCal(list){
  return `<div class="mh"><button class="nav" id="prev" aria-label="Previous month">‹</button><h2 >${MN[m-1]} ${y}</h2><button class="nav" id="next" aria-label="Next month">›</button></div>
  <p class="count">${n} event${n===1?'':'s'} this month${rec.length?' · plus '+rec.map(e=>`<a href="#" data-open="${esc(e.id)}">${esc(e.name)}</a>`).join(', '):''}</p>
  <div class="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div>
- <div class="legend"><span><i style="background:#fff;border-color:#fff"></i>Competition</span><span><i style="border-width:0 0 0 1px"></i>Boat show or other event</span><span><i style="border-width:0 0 0 2px;border-color:var(--red)"></i>Clashes with another event that weekend</span></div>`;
+ <div class="legend"><span><i style="background:#fff;border-color:#fff"></i>Competition</span><span><i style="border-width:0 0 0 1px"></i>${EV.some(e=>e.type==='Boat show')?'Boat show or other event':'Other event'}</span><span><i style="border-width:0 0 0 2px;border-color:var(--red)"></i>Clashes with another event that weekend</span></div>`;
 }
 
 /* ---------- list ---------- */

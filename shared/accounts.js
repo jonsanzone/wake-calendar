@@ -153,7 +153,7 @@
         <label>Calendar<select id="ae-ind">${inds.map(k => `<option value="${esc(k)}"${k === ind ? ' selected' : ''}>${esc(API.IND[k].label)}</option>`).join('')}</select></label>
         <label>Sport<select id="ae-sport">${sportOpts(ind)}</select></label>
         <label class="full">Event name<input id="ae-name" required maxlength="90" value="${esc(r.name || '')}"></label>
-        <label>Type<select id="ae-type">${TYPES.map(([v, l]) => `<option value="${esc(v)}"${r.type === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+        <label>Type<select id="ae-type">${TYPES.filter(([v]) => v !== 'Boat show' || ind === 'wake').map(([v, l]) => `<option value="${esc(v)}"${r.type === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
         <label>Organizer<input id="ae-org" maxlength="60" value="${esc(r.org || profile.org || '')}"></label>
         <label>Start date<input id="ae-start" type="date" required value="${esc(r.start_date || '')}"></label>
         <label>End date<input id="ae-end" type="date" value="${esc(r.end_date || '')}"></label>

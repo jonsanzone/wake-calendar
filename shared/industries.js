@@ -16,10 +16,7 @@ window.LINEUP_INDUSTRIES = [
  {
   "key": "bike",
   "label": "Bike",
-  "sports": [
-   "BMX",
-   "Mountain bike"
-  ]
+  "sports": ["BMX", "Freestyle", "Dirt jumping", "Mountain bike"]
  },
  {
   "key": "snow",
