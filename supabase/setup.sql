@@ -57,3 +57,9 @@ create policy "own events update" on public.events for update to authenticated u
       and (p.role in ('rep','brand','dealer') or p.coord)
       and (stream_url is null or p.coord)));
 create policy "own events delete" on public.events for delete to authenticated using (owner = auth.uid());
+
+-- Let the website read and write through the security rules above
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.events to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
+grant insert, update, delete on public.events to authenticated;
