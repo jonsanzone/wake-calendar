@@ -17,7 +17,8 @@ const IND=Object.fromEntries((window.LINEUP_INDUSTRIES||[]).map(i=>[i.key,i]));
 const PAGE=window.LINEUP_PAGE||{};
 const HERE=IND[PAGE.ind]?PAGE.ind:Object.keys(IND)[0];
 for(const e of EV){e.ind=IND[e.ind]?e.ind:HERE;}
-for(const e of EV){e.isClash=e.clash.length>0;e.comp=e.type==='Contest';e.hay=[IND[e.ind].label,e.name,e.city,e.state,e.country,e.org,e.type,e.sports.join(' '),e.region].join(' ').toLowerCase()}
+const prep=e=>{e.isClash=e.clash.length>0;e.comp=e.type==='Contest';e.liveYT=!e.live||/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(e.live);e.hay=[IND[e.ind].label,e.name,e.city,e.state,e.country,e.org,e.type,e.sports.join(' '),e.region].join(' ').toLowerCase()};
+for(const e of EV)prep(e);
 const byId=Object.fromEntries(EV.map(e=>[e.id,e]));
 const byName=Object.fromEntries(EV.map(e=>[e.name,e]));
 const isNow=e=>e.start&&e.start<=TODAY&&e.end>=TODAY;
@@ -63,7 +64,7 @@ let riders=[],scoreUnsub=null,pendingScores=false;
 const ytId=u=>{try{const x=new URL(u.trim());if(x.protocol!=='https:')return null;const h=x.hostname.replace(/^(www|m)\./,'');let id=null;if(h==='youtu.be')id=x.pathname.slice(1);else if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.pathname==='/watch')id=x.searchParams.get('v');else{const m=x.pathname.match(/^\/(live|embed|shorts)\/([^/?#]+)/);if(m)id=m[2]}}return id&&/^[\w-]{11}$/.test(id)?id:null}catch(_){return null}};
 
 /* ---------- top sections ---------- */
-function badges(e,full){return [isNow(e)?'<span class="tag now">Live now</span>':'',e.isClash?'<span class="tag cl">Clash</span>':'',e.live?'<span class="tag yt">On YouTube</span>':'',full&&e.comp?'<span class="tag lv">Stream and scoring</span>':''].join('')}
+function badges(e,full){return [isNow(e)?'<span class="tag now">Live now</span>':'',e.isClash?'<span class="tag cl">Clash</span>':'',e.live?`<span class="tag yt">${e.liveYT?'On YouTube':'Live stream'}</span>`:'',full&&e.comp?'<span class="tag lv">Stream and scoring</span>':''].join('')}
 function renderTop(){
  const up=sorted(EV.filter(e=>e.start&&e.end>=TODAY&&match(e)));
  const comps=up.filter(e=>e.comp);const f=comps[0];
@@ -94,7 +95,7 @@ function renderCal(list){
 }
 
 /* ---------- list ---------- */
-function row(e){return `<button class="row${e.isClash?' isc':''}" data-open="${esc(e.id)}"><span class="dt">${esc(range(e))}</span><span><span class="nm">${esc(e.name)}</span><br><span class="mt">${esc(place(e))} · ${esc(tLabel(e.type))}${e.org?' · '+esc(e.org):''}</span>${e.isClash?`<br><span class="cw">Clashes with ${esc(e.clash.join(', '))}</span>`:''}</span><span class="tg">${S.ind?'':`<span class="tag ind">${IND[e.ind].label}</span>`}${isNow(e)?'<span class="tag now">Live now</span>':''}${e.live?'<span class="tag yt">On YouTube</span>':''}${e.comp?'<span class="tag lv">Stream and scoring</span>':''}${e.sports.map(s=>`<span class="tag" data-s="${esc(s)}">${esc(s)}</span>`).join('')}</span></button>`}
+function row(e){return `<button class="row${e.isClash?' isc':''}" data-open="${esc(e.id)}"><span class="dt">${esc(range(e))}</span><span><span class="nm">${esc(e.name)}</span><br><span class="mt">${esc(place(e))} · ${esc(tLabel(e.type))}${e.org?' · '+esc(e.org):''}</span>${e.isClash?`<br><span class="cw">Clashes with ${esc(e.clash.join(', '))}</span>`:''}</span><span class="tg">${S.ind?'':`<span class="tag ind">${IND[e.ind].label}</span>`}${isNow(e)?'<span class="tag now">Live now</span>':''}${e.live?`<span class="tag yt">${e.liveYT?'On YouTube':'Live stream'}</span>`:''}${e.comp?'<span class="tag lv">Stream and scoring</span>':''}${e.sports.map(s=>`<span class="tag" data-s="${esc(s)}">${esc(s)}</span>`).join('')}</span></button>`}
 function renderList(list){
  const dated=sorted(list.filter(e=>e.start));const groups={};
  for(const e of dated)(groups[e.start.slice(0,7)]??=[]).push(e);
@@ -170,7 +171,7 @@ async function delRider(evId,rid){
 function openEvent(id){
  const e=byId[id];if(!e)return;if(S.open!==id){stopScores()}S.open=id;
  const clash=e.clash.map(n=>byName[n]?`<a href="#" data-open="${esc(byName[n].id)}">${esc(n)}</a>`:esc(n)).join(', ');
- const facts=`<dl class="facts"><dt>Industry</dt><dd>${esc(IND[e.ind].label)}</dd><dt>Type</dt><dd>${esc(tLabel(e.type))}</dd><dt>Sport</dt><dd>${esc(e.sports.join(', '))}</dd>${e.org?`<dt>Organizer</dt><dd>${esc(e.org)}</dd>`:''}<dt>Region</dt><dd>${esc(e.region)}</dd>${e.notes?`<dt>Notes</dt><dd>${esc(e.notes)}</dd>`:''}</dl>${safeUrl(e.link)?`<div class="links" style="margin-top:12px"><a href="${esc(e.link)}" target="_blank" rel="noopener">Event website or listing</a></div>`:''}`;
+ const facts=`<dl class="facts">${e.user?`<dt>Added by</dt><dd>${esc(e.byName||'A member')}</dd>`:''}<dt>Industry</dt><dd>${esc(IND[e.ind].label)}</dd><dt>Type</dt><dd>${esc(tLabel(e.type))}</dd><dt>Sport</dt><dd>${esc(e.sports.join(', '))}</dd>${e.org?`<dt>Organizer</dt><dd>${esc(e.org)}</dd>`:''}<dt>Region</dt><dd>${esc(e.region)}</dd>${e.notes?`<dt>Notes</dt><dd>${esc(e.notes)}</dd>`:''}</dl>${safeUrl(e.link)?`<div class="links" style="margin-top:12px"><a href="${esc(e.link)}" target="_blank" rel="noopener">Event website or listing</a></div>`:''}${e.mine?`<div class="links" style="margin-top:16px"><button class="btn ghost" data-editev="${esc(e.id)}">Edit event</button><button class="btn ghost" data-delev="${esc(e.id)}">Delete event</button></div>`:''}`;
  const alert=e.isClash?`<div class="alert"><b>Same-weekend clash.</b> Also in ${esc(e.region)} that weekend: ${clash}.</div>`:'';
  dlg.className=e.comp?'wide':'';
  dlg.innerHTML=`<div class="dh"><div class="lbl">${esc(tLabel(e.type))}</div><h2 id="d-title">${esc(e.name)}</h2><p>${esc(range(e))}${e.start?', '+e.end.slice(0,4):''} · ${esc(place(e))}</p><div class="badges">${badges(e)}</div><button class="x" id="dx" aria-label="Close">×</button></div>
@@ -200,7 +201,7 @@ dlg.addEventListener('submit',async ev=>{
 });
 
 /* ---------- YouTube live ---------- */
-const liveHTML=e=>e.live&&safeUrl(e.live)?`<a class="ytlive" href="${esc(e.live)}" target="_blank" rel="noopener">${YT_SVG}<span>Watch live on YouTube<small>${esc(e.liveName)} · opens their live stream on event day</small></span><i></i></a>${e.liveNote?`<p class="msg">${esc(e.liveNote)}</p>`:''}`:'';
+const liveHTML=e=>e.live&&safeUrl(e.live)?`<a class="ytlive" href="${esc(e.live)}" target="_blank" rel="noopener">${YT_SVG}<span>${e.liveYT?'Watch live on YouTube':'Watch the live stream'}<small>${esc(e.liveName)} · opens their live stream on event day</small></span><i></i></a>${e.liveNote?`<p class="msg">${esc(e.liveNote)}</p>`:''}`:'';
 
 /* ---------- appearances ---------- */
 const ROLES={athlete:'Athlete',brand:'Brand',dealer:'Dealer'};
@@ -337,6 +338,19 @@ document.addEventListener('securitypolicyviolation',ev=>{if(/youtube/i.test(ev.b
 addEventListener('claude:export',ev=>ev.detail.setRows('#main',sorted(EV.filter(match)).map(e=>({Dates:range(e),Event:e.name,Type:tLabel(e.type),Sport:e.sports.join(', '),Place:place(e),Organizer:e.org,'Clashes with':e.clash.join('; '),Link:e.link,'YouTube':[streams[e.id]?.url,e.live,...(e.ch||[]).map(c=>c.url)].filter(Boolean).join(' ')}))));
 
 /* ---------- keep view across page updates ---------- */
+/* ---------- hooks for shared/accounts.js (member-added events) ---------- */
+const BASE=EV.slice();for(const e of BASE)e.clash0=e.clash.slice();
+const wkTouch=(a,b)=>{const s=a.start>b.start?a.start:b.start,t=a.end<b.end?a.end:b.end;if(s>t)return false;for(let d=pd(s);key(d)<=t;d.setDate(d.getDate()+1)){const w=d.getDay();if(w===0||w===5||w===6)return true}return false};
+window.LINEUP_API={HERE,IND,REG,esc,safeUrl,range,open:id=>openEvent(id),close:()=>{if(dlg.open)dlg.close()},get:id=>byId[id],
+ setMemberEvents(list){
+  EV.length=0;EV.push(...BASE);for(const e of BASE)e.clash=e.clash0.slice();
+  for(const u of list){if(!IND[u.ind]||!u.start)continue;u.clash=[];for(const o of EV)if(o.ind===u.ind&&o.start&&u.region&&o.region===u.region&&o.city!==u.city&&wkTouch(u,o)){u.clash.push(o.name);o.clash.push(u.name)}EV.push(u)}
+  for(const e of EV)prep(e);
+  for(const k in byId)delete byId[k];for(const k in byName)delete byName[k];for(const e of EV){byId[e.id]=e;byName[e.name]=e}
+  render();if(S.open&&dlg.open&&byId[S.open])openEvent(S.open);
+ },
+ showMonth(m){S.month=m;render()}};
+window.dispatchEvent(new Event('lineup:ready'));
 const h=window.claude?.hot;
 if(DEMO){$('demo-note').hidden=false}
 const boot=d=>{if(d&&typeof d==='object')for(const k of Object.keys(S))if(k in d)S[k]=d[k];S.ind=HERE;syncInputs();render();if(S.open&&byId[S.open])openEvent(S.open)};

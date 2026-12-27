@@ -30,7 +30,13 @@ Inside each folder:
 - `shared/base.css`: the common look (black and white, fonts, calendar, event pages)
 - `shared/core.js`: the calendar engine (calendar, list, filters, event pages, livestreams, scoring, appearances)
 - `shared/industries.js`: the list of tabs at the top
+- `shared/accounts.js`: sign up, sign in, profiles with industry check boxes, and adding events (stream links for event coordinators)
+- `shared/supabase-config.js`: the database connection (project URL and publishable key). Blank means demo mode, saved on each device only
 - `shared/hero.jpg`: the default hero picture
 - `index.html` (top level): sends visitors to the Wake page
 
 Only edit the shared files when a change should apply to all six industries.
+
+## Database
+
+Logins and member-added events use Supabase. The tables and security rules are in `supabase/setup.sql` (run once in the Supabase SQL Editor).

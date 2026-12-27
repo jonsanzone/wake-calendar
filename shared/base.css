@@ -233,3 +233,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .compose textarea:focus{border-bottom-color:#fff;outline:0}
 .compose .btn{justify-self:start}
 .tag.ind{color:#fff}.tag.ind::before{background:#fff;border-radius:0;width:6px;height:1px}
+/* accounts */
+.acct-btn{margin-left:8px;min-height:40px;padding:0 18px;border:1px solid var(--line2);background:none;color:#fff;font-size:13px;letter-spacing:.02em;white-space:nowrap;transition:border-color .3s,background .3s,color .3s}
+.acct-btn:hover{border-color:#fff;background:#fff;color:#000}
+.top nav{margin-left:auto}
+#addev-btn{min-height:40px;margin-left:auto;white-space:nowrap}
+@media(max-width:760px){.acct-btn{margin-left:auto}}
