@@ -1,3 +1,89 @@
 /* Styles for the Skate page only. Anything here overrides ../shared/base.css on this page and no other.
-   Example: give this page its own hero picture:
-   header{background-image:url(hero.jpg)}  (put hero.jpg in this skate/ folder) */
+   Theme: "Poured concrete". Light grey concrete, black type, safety yellow details.
+   Yellow is close to the concrete in brightness, so it is for bars and hover fills, never for text.
+   Clashes, errors and live markers stay red, so they read as warnings and not as decoration. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{
+ --bg:#c9c7c2;--panel:#d3d1cc;--ink:#121212;--steel:#3f3e3b;--mute:#4a4945;
+ --line:#a5a39d;--line2:#7d7b75;
+ --red:#f2c200;            /* the shared accent slot: yellow here */
+ --redT:#3f3e3b;--live:#b3121c;
+ --warn:#8f1020;--btnT:#fff
+}
+:focus-visible{outline:2px solid var(--ink)}
+::selection{background:var(--red);color:var(--ink)}
+
+/* yellow bars */
+.lbl{color:var(--ink)}
+.lbl::before,.lbl.w::before{height:4px;background:var(--red)}
+.up::after{height:4px}
+
+/* hero */
+header{background:var(--bg) url(hero.jpg) 50% 50%/cover no-repeat}
+header::after{background:linear-gradient(180deg,#c9c7c28c 0%,#c9c7c200 24%,#c9c7c200 45%,#c9c7c2b3 74%,#c9c7c2 100%)}
+.top{border-bottom-color:#1212122e}
+.top nav a{color:#2f2e2c}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current=page]{color:var(--ink);font-weight:500;border-bottom:2px solid var(--red)}
+header p.lead,.hlinks a{color:#2f2e2c}
+.hlinks a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.cta{border-color:var(--ink);background:var(--ink);color:var(--btnT)}
+.acct-btn{border-color:var(--ink);color:var(--ink)}
+.acct-btn:hover{border-color:var(--ink);background:var(--ink);color:var(--btnT)}
+header h1{font-size:clamp(40px,6.6vw,90px)}
+/* phones: the whole bowl sits above the headline, so no text runs over its edge */
+@media(max-width:760px){
+ header{background-size:auto 280px;background-position:72% 104px}
+ header::after{background:linear-gradient(180deg,#c9c7c2 104px,#c9c7c200 190px,#c9c7c200 270px,#c9c7c2 380px)}
+}
+
+/* black buttons that turn yellow */
+.btnw,.btn,.ytlive{background:var(--ink);color:var(--btnT)}
+.cta:hover,.btnw:hover,.btn:hover,.ytlive:hover{background:var(--red);color:var(--ink)}
+.cta:hover{border-color:var(--red)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{background:none;color:var(--ink);border-color:var(--ink)}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true],.toggle[aria-pressed=true],.toggle:hover{background:var(--ink);color:var(--btnT)}
+.chips button[aria-pressed=true]{border-color:var(--ink)}
+.nav{color:var(--ink)}
+.nav:hover,.x:hover{background:var(--ink);color:var(--btnT)}
+.reset:hover,.links a:hover{color:var(--ink)}
+.links a:hover{border-color:var(--ink)}
+.yt-card{background:var(--ink);color:var(--btnT)}
+.yt-card small{color:#c9c7c2}
+
+/* text that is white on the dark pages */
+.spot .meta b,.cd .num,.alert b,.alert a,.offair b,.lb tr.first td,.div,.gig .st.bk,.m .who,
+.tag.now,.tag.yt,.tag.ind,.day.today .n{color:var(--ink)}
+.tag.lv::before,.tag.ind::before{background:var(--ink)}
+.tag.yt::before{background:var(--live)}
+.lb tr.first .rk{color:var(--ink)}
+
+/* warnings */
+.tag.cl,.row.isc .dt,.cw,.msg.err{color:var(--warn)}
+.tag.cl::before{background:var(--warn)}
+.alert{border-top-color:var(--warn)}
+.ch.cl{border-left-color:var(--warn)}
+.ch.co.cl{box-shadow:inset 3px 0 #ff5a68}
+
+/* calendar */
+.bar{background:#c9c7c2f2}
+.bar select option,.pform select option{background:#d3d1cc;color:var(--ink)}
+.bar input:focus,.bar select:focus,.paste input:focus,.addr input:focus,.pform input:focus,.pform select:focus,.pform textarea:focus,.compose textarea:focus{border-bottom-color:var(--ink)}
+::placeholder{color:var(--mute);opacity:1}
+.chk input{accent-color:var(--ink)}
+.day.out{opacity:.45}
+.day.today .n{box-shadow:inset 0 -4px var(--red)}
+.ch:hover{color:var(--ink);border-left-color:var(--ink)}
+.ch.co{background:var(--ink);color:var(--btnT);border-left-color:var(--ink)}
+.ch.co:hover{background:var(--red);color:var(--ink)}
+.legend i[style*="background:#fff"]{background:var(--ink)!important;border-color:var(--ink)!important}
+.legend i[style*="border-color:var(--red)"]{border-color:var(--warn)!important}
+.gig:hover{background:#ffffff2e}
+
+/* event page and forms */
+dialog{background:var(--bg);box-shadow:0 40px 120px #12121266}
+dialog::backdrop{background:#121212a6}
+.dh{background:linear-gradient(180deg,#c9c7c266 0%,#c9c7c2d9 60%,#c9c7c2 100%),var(--bg) url(hero.jpg) center 40%/cover}
+.x{background:#c9c7c2cc;color:var(--ink);border-color:var(--ink)}
+.offair{background:linear-gradient(#c9c7c2d9,#c9c7c2d9),var(--bg) url(hero.jpg) center/cover}
