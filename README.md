@@ -1,6 +1,6 @@
-# Wake Calendar 2027
+# Lineup 2027
 
-Prototype of an industry event calendar for boat-towed water sports (wakeboard, wake surf, water ski, show ski), with boat shows, dealer events and demo days.
+Prototype of an industry event calendar for action sports: wake, bike, snow, surf, skate and kite.
 
 **Live site:** https://jonsanzone.github.io/wake-calendar/
 
