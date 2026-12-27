@@ -1,3 +1,61 @@
 /* Styles for the Surf page only. Anything here overrides ../shared/base.css on this page and no other.
-   Example: give this page its own hero picture:
-   header{background-image:url(hero.jpg)}  (put hero.jpg in this surf/ folder) */
+   Theme: "Green room", the view from inside a breaking wave. The picture is hero.jpg in this folder.
+   To change a color, edit the list below. */
+:root{
+  --bg:#02231b;       /* page background */
+  --deep:#011812;     /* darker green, behind video players */
+  --panel:#042b22;
+  --line:#134336;     /* thin dividers */
+  --line2:#2b6353;    /* stronger dividers and field underlines */
+  --ink:#ebf6f1;      /* main text and solid buttons */
+  --mute:#94bcac;     /* quiet text */
+  --steel:#bfe8d5;    /* secondary text */
+  --red:#d9f0e4;      /* accent: small lines and underlines (the shared look uses red here) */
+  --redT:#bfe8d5;     /* accent text */
+  --clash:#ff9c85;    /* same-weekend clashes and form errors */
+}
+:focus-visible{outline-color:var(--ink)}
+
+/* top of page */
+header{--steel:#e0f3ea;--line:#ffffff33;--line2:#ffffff66;background:var(--bg) url(hero.jpg) 50% 45%/cover no-repeat}
+header::after{background:linear-gradient(180deg,#02231bd9 0%,#02231b00 24%,#02231b00 38%,#02231b99 68%,#02231bd9 86%,#02231b 100%)}
+header h1,header .brand{color:#fff}
+/* keep the bright opening of the wave clear of the words: to the right on wide screens, above them on phones */
+@media(min-aspect-ratio:4/3){header{background-size:max(116vw,206vh,1280px) auto;background-position:35% 45%}}
+@media(max-aspect-ratio:4/3){header{background-size:auto 118%;background-position:56% calc(100% - 12svh)}
+ header::after{background:linear-gradient(180deg,#02231bd9 0%,#02231b00 24%,#02231b00 34%,#02231b99 58%,#02231be6 76%,#02231b 87%)}}
+
+/* solid buttons and selected states */
+.cta,.btnw,.btn,.yt-card,.ytlive{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cta:hover,.btnw:hover,.btn:hover,.ytlive:hover{background:var(--steel);color:var(--bg);border-color:var(--steel)}
+.yt-card small{color:#2b5a4b}
+.btn.ghost{background:none;color:var(--steel);border-color:var(--line2)}
+.btn.ghost:hover{background:none;color:var(--ink);border-color:var(--ink)}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true],.toggle[aria-pressed=true],.toggle:hover,.nav:hover,.x:hover,.acct-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk input{accent-color:var(--steel)}
+
+/* sticky filter bar and menus */
+.bar{background:#02231bf2}
+.bar select option,.pform select option{background:var(--panel)}
+
+/* calendar */
+.ch.co{background:var(--ink);color:var(--bg);border-left-color:var(--ink)}
+.ch.co:hover{background:var(--steel)}
+.legend i[style*="background"]{background:var(--ink)!important;border-color:var(--ink)!important}
+
+/* clashes keep their own warm color so they stand out on green */
+.ch.cl{border-left-color:var(--clash)}
+.ch.co.cl{border-left-color:var(--clash);box-shadow:inset 2px 0 var(--clash)}
+.legend i[style*="--red"]{border-color:var(--clash)!important}
+.tag.cl,.row.isc .dt,.cw,.msg.err{color:var(--clash)}
+.tag.cl::before{background:var(--clash)}
+.alert{border-top-color:var(--clash)}
+
+/* event pages and sign-in window */
+dialog{background:var(--bg);box-shadow:0 40px 120px #00100b}
+dialog::backdrop{background:#01120de6}
+.dh{background:linear-gradient(180deg,#02231b66 0%,#02231bb3 55%,#02231b 100%),var(--bg) url(hero.jpg) 50% 45%/cover}
+.dh .lbl,.dh p,.dh .tag:not(.cl){color:#e0f3ea}
+.x{background:#02231b99}
+.player{background:var(--deep)}
+.offair{background:linear-gradient(180deg,#02231bcc,#02231b99),var(--deep) url(hero.jpg) 50% 45%/cover}
