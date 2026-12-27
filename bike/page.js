@@ -2,5 +2,5 @@
 window.LINEUP_PAGE = {
   ind: 'bike',
   // Sports in this page's sport filter
-  sports: ["BMX", "Mountain bike"]
+  sports: ["BMX", "Freestyle", "Dirt jumping", "Mountain bike"]
 };
