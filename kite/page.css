@@ -1,0 +1,3 @@
+/* Styles for the Kite page only. Anything here overrides ../shared/base.css on this page and no other.
+   Example: give this page its own hero picture:
+   header{background-image:url(hero.jpg)}  (put hero.jpg in this kite/ folder) */

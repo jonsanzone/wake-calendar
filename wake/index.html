@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lineup Wake 2027</title>
+<meta name="claude:search" content="Lineup Wake: the 2027 wake industry events calendar. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<!-- Wake page. Wording and layout for this page live in this file. Look: page.css. Settings: page.js. Events: events.js. -->
+<body id="top">
+<header>
+ <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
+ <div class="wrap hero">
+  <div><div class="lbl">Wake industry</div><h1>The 2027 season</h1><p class="lead">Every wakeboard, wake surf and water ski competition, boat show and dealer event. On one calendar, with clashes flagged. Competitions streamed live with scoring.</p><div class="hlinks"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></div></div>
+  <a class="cta" href="#calendar">View the calendar <span></span></a>
+ </div>
+</header>
+<section class="wrap feat" id="competitions">
+ <div class="spot" id="spot"></div>
+ <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
+ <div class="ups" id="ups"></div>
+</section>
+<section class="wrap soonw" id="next">
+ <div class="sec-h"><div><div class="lbl">Wake events</div><h2>Coming up next</h2></div><span id="up-note"></span></div>
+ <ul class="soon" id="soon"></ul>
+</section>
+<div id="calendar"></div>
+<div class="bar">
+ <div class="wrap">
+  <input type="search" id="q" placeholder="Search events, cities, organizers" aria-label="Search">
+  <select id="region" aria-label="Region"></select>
+  <select id="type" aria-label="Event type"></select>
+  <select id="sport" aria-label="Sport"></select>
+  <label class="chk"><input type="checkbox" id="clashOnly"> Clashes only</label>
+  <label class="chk"><input type="checkbox" id="ytOnly"> On YouTube</label>
+  <div class="seg" role="group" aria-label="View"><button id="v-cal" aria-pressed="true">Calendar</button><button id="v-list" aria-pressed="false">List</button></div>
+  <button class="reset" id="reset">Clear</button>
+ </div>
+</div>
+<main class="wrap" id="main"></main>
+<section class="wrap appsec" id="appearances">
+ <div class="sec-h" style="margin-bottom:14px"><div><div class="lbl">Appearances</div><h2>Book athletes for your events</h2></div></div>
+ <p class="intro">Brands and dealers post what they need at an event. Athletes post where they can appear. Reply on any post to agree dates, times and terms.</p>
+ <p class="msg demo-note" id="demo-note" hidden>Demo website: profiles and posts you add are saved on this device only, so you can try it out. Shared accounts and private messages come with the full app.</p>
+ <div id="app"><p class="msg">Loading appearances…</p></div>
+</section>
+<footer><div class="wrap"><span>Lineup Wake · 2027 season prototype</span><span style="max-width:70ch">Prototype. Events come from our 2027 research lists. Dates come from organizer and boat show calendars and can change, so check the event's own link before you book. Livestreams and scores appear on competition pages once an organizer adds them.</span></div></footer>
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+<script src="../shared/industries.js"></script>
+<script src="page.js"></script>
+<script src="events.js"></script>
+<script src="../shared/core.js"></script>
+</body>
+</html>
