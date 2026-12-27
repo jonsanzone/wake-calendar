@@ -1,3 +1,77 @@
 /* Styles for the Snow page only. Anything here overrides ../shared/base.css on this page and no other.
-   Example: give this page its own hero picture:
-   header{background-image:url(hero.jpg)}  (put hero.jpg in this snow/ folder) */
+   Theme: "First tracks". White snow, deep navy text, one glacier blue accent.
+   To recolor the page, change the values in this first block. The background picture is hero.jpg in this folder. */
+:root{
+ --bg:#f4f7fa;      /* page background */
+ --panel:#fff;
+ --ink:#0b1c2e;     /* main text, solid buttons */
+ --steel:#2c4359;   /* secondary text */
+ --mute:#4a6078;    /* quiet text */
+ --line:#cdd8e3;    /* hairlines */
+ --line2:#a9bacb;   /* stronger hairlines, field underlines */
+ --red:#0f4c8a;     /* accent: the shared styles call it "red", here it is glacier blue */
+ --redT:#0f4c8a;    /* accent text */
+ --clash:#b0202f;   /* clash flags and errors only */
+ --live:#d01f2b;    /* "live now" dot */
+}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+body{font-weight:400}
+:focus-visible{outline-color:var(--ink)}
+
+/* hero */
+header{background:var(--bg) url(hero.jpg) 50% 40%/cover no-repeat}
+header::after{background:linear-gradient(180deg,#f4f7fa8c 0%,#f4f7fa00 24%,#f4f7fa00 50%,#f4f7fa99 78%,#f4f7fa 100%)}
+.top{border-bottom-color:#0b1c2e24}
+.top nav a:hover,.top nav a[aria-current=page],.hlinks a:hover{color:var(--ink)}
+.top nav a[aria-current=page]{font-weight:500}
+.hlinks a{border-bottom-color:#0b1c2e4d}
+.hlinks a:hover{border-bottom-color:var(--ink)}
+.cta{border-color:var(--ink);background:var(--ink);color:#fff}
+.cta:hover{border-color:var(--red);background:var(--red);color:#fff}
+
+/* solid buttons and selected controls */
+.btnw,.btn,.yt-card,.ytlive{background:var(--ink);color:#fff}
+.btnw:hover,.btn:hover,.yt-card:hover,.ytlive:hover{background:var(--red);color:#fff}
+.yt-card small{color:#c9d6e3}
+.seg button[aria-pressed=true],.toggle[aria-pressed=true],.toggle:hover,.nav:hover,.x:hover,.acct-btn:hover{background:var(--ink);color:#fff}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* outlined buttons */
+.nav{color:var(--ink)}
+.acct-btn{color:var(--ink);border-color:var(--ink)}
+.acct-btn:hover{border-color:var(--ink)}
+.x{background:#f4f7facc;color:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:none;color:var(--steel)}
+.btn.ghost:hover,.links a:hover{background:none;border-color:var(--ink);color:var(--ink)}
+.reset:hover{color:var(--ink)}
+
+/* text the shared look sets to white */
+.spot .meta b,.cd .num,.alert b,.alert a,.lb tr.first td,.div,.m .who,.gig .st.bk,.tag.now,.tag.yt,.tag.ind,.day.today .n{color:var(--ink)}
+.tag.lv::before,.tag.ind::before,.lbl.w::before{background:var(--ink)}
+
+/* clashes stay red so they never read as decoration */
+.tag.cl,.row.isc .dt,.cw,.msg.err{color:var(--clash)}
+.tag.cl::before{background:var(--clash)}
+.alert{border-top-color:var(--clash)}
+
+/* filter bar, calendar and fields */
+.bar{background:#f4f7faf0}
+.bar select option,.pform select option{background:#fff;color:var(--ink)}
+.bar input:focus,.bar select:focus,.paste input:focus,.addr input:focus,.pform input:focus,.pform select:focus,.pform textarea:focus,.compose textarea:focus{border-bottom-color:var(--ink)}
+::placeholder{color:var(--mute);opacity:1}
+.day.out{opacity:.45}
+.ch:hover{color:var(--ink);border-left-color:var(--ink)}
+.ch.co{background:var(--ink);color:#fff;border-left-color:var(--ink)}
+.ch.co:hover{background:var(--red);border-left-color:var(--red)}
+.ch.cl{border-left-color:var(--clash)}
+.ch.co.cl{border-left-color:#e23b49;box-shadow:inset 2px 0 #e23b49}
+.legend i[style*="background:#fff"]{background:var(--ink)!important;border-color:var(--ink)!important}
+.legend i[style*="var(--red)"]{border-color:var(--clash)!important}
+.gig:hover{background:#fff}
+
+/* event page */
+dialog{background:var(--bg);box-shadow:0 40px 120px #0b1c2e59}
+dialog::backdrop{background:#0b1c2e99}
+.dh{background:linear-gradient(180deg,#f4f7fa40 0%,#f4f7fa99 55%,#f4f7fa 100%),var(--bg) url(hero.jpg) 50% 40%/cover}
+.offair{background:linear-gradient(180deg,#f4f7fab3,#f4f7fa80),var(--bg) url(hero.jpg) 50% 70%/cover}
+.offair b{color:var(--ink)}
