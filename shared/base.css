@@ -239,3 +239,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .top nav{margin-left:auto}
 #addev-btn{min-height:40px;margin-left:auto;white-space:nowrap}
 @media(max-width:760px){.acct-btn{margin-left:auto}}
+.mlist{display:grid;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.mrow small{color:var(--mute)}
+@media(max-width:640px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.mrow .st{position:static}

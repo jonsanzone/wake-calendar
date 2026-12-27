@@ -9,13 +9,16 @@
   const ROLES = { rep: 'Industry rep', brand: 'Manufacturer or brand', dealer: 'Dealer', athlete: 'Athlete' };
   const TYPES = [['Contest', 'Competition'], ['Trade show', 'Trade show'], ['Demo day / dealer event', 'Demo day or dealer event'], ['Festival', 'Festival'], ['Boat show', 'Boat show']];
   const LKEY = 'lineup-demo-account-v1';
-  let API = null, sb = null, user = null, profile = null, mode = 'demo', events = [], names = {};
+  let API = null, sb = null, user = null, profile = null, mode = 'demo', events = [], names = {}, isAdmin = false, pending = 0;
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const https = u => /^https:\/\/[^\s]+$/i.test(u || '') ? u : null;
   const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '');
   const canAdd = p => !!p && (p.role !== 'athlete' || p.coord) && (p.inds || []).length > 0;
+  const FREE = new Set(["gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.uk", "yahoo.com.au", "ymail.com", "rocketmail.com", "hotmail.com", "hotmail.co.uk", "outlook.com", "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me", "protonmail.com", "pm.me", "gmx.com", "gmx.net", "mail.com", "zoho.com", "yandex.com", "qq.com", "163.com", "bigpond.com", "optusnet.com.au", "comcast.net", "att.net", "verizon.net", "sbcglobal.net", "cox.net", "charter.net", "hey.com", "fastmail.com", "tutanota.com", "duck.com"]);
+  const workEmail = e => { const d = String(e || '').toLowerCase().split('@')[1] || ''; return !!d && !FREE.has(d) };
+  const approved = p => !!p && p.approved !== false;
 
   /* ---------- storage: Supabase or this device ---------- */
   const local = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '{}') } catch (_) { return {} } };
@@ -37,9 +40,13 @@
       await B.loadProfile();
     },
     async loadProfile() {
-      profile = null;
+      profile = null; isAdmin = false; pending = 0;
       if (!user) return;
-      if (mode === 'live') { const { data } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle(); profile = data || null }
+      if (mode === 'live') {
+        const { data } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle(); profile = data || null;
+        try { const { data: a, error } = await sb.from('admins').select('id').eq('id', user.id).maybeSingle(); isAdmin = !error && !!a } catch (_) {}
+        if (isAdmin) { try { const { count } = await sb.from('profiles').select('id', { count: 'exact', head: true }).eq('approved', false); pending = count || 0 } catch (_) {} }
+      }
       else profile = local().profile || null;
     },
     async signUp(email, pw) {
@@ -51,6 +58,12 @@
       const L = local(); L.signedIn = true; L.email = email; saveLocal(L); user = { id: 'demo-me', email };
     },
     async signOut() { if (mode === 'live') await sb.auth.signOut(); else { const L = local(); L.signedIn = false; saveLocal(L) } user = null; profile = null },
+    async members() {
+      if (mode !== 'live') { const p = local().profile; return p ? [{ id: 'demo-me', ...p, approved: true }] : [] }
+      const { data, error } = await sb.from('profiles').select('id,name,org,role,inds,coord,approved,email_domain,updated_at').order('approved').order('updated_at', { ascending: false }).limit(500);
+      if (error) throw error; return data;
+    },
+    async setApproved(id, ok) { if (mode !== 'live') return; const { error } = await sb.rpc('set_approved', { member: id, ok }); if (error) throw error },
     async saveProfile(rec) {
       if (mode === 'live') { const { error } = await sb.from('profiles').upsert({ id: user.id, ...rec, updated_at: new Date().toISOString() }); if (error) throw error }
       else { const L = local(); L.profile = rec; saveLocal(L) }
@@ -102,7 +115,7 @@
   let dlg;
   function paint() {
     const b = $('acct-btn'); if (!b) return;
-    b.textContent = user ? (profile?.name ? profile.name.split(' ')[0] : 'My account') : 'Sign in';
+    b.textContent = user ? (profile?.name ? profile.name.split(' ')[0] : 'My account') + (isAdmin && pending ? ' · ' + pending + ' to approve' : '') : 'Sign in';
   }
   function shell(title, sub, body) {
     dlg.innerHTML = `<div class="dh"><div class="lbl">${esc(sub)}</div><h2 id="acct-title">${esc(title)}</h2><button class="x" data-acct-close aria-label="Close">×</button></div><div class="db">${body}</div>`;
@@ -113,11 +126,11 @@
   function openSignIn(view = 'in', note = '') {
     shell(view === 'up' ? 'Create your account' : 'Sign in', 'Lineup account', `
       <form id="acct-auth" class="pform" data-view="${view}">
-        <label class="full">Email<input id="acct-email" type="email" autocomplete="email" required></label>
+        <label class="full">${view === 'up' ? 'Work email' : 'Email'}<input id="acct-email" type="email" autocomplete="email" required></label>
         <label class="full">Password<input id="acct-pw" type="password" autocomplete="${view === 'up' ? 'new-password' : 'current-password'}" minlength="8" required></label>
         <div class="full"><button class="btn" type="submit">${view === 'up' ? 'Create account' : 'Sign in'}</button>
         <p class="msg" id="acct-msg">${esc(note)}</p>
-        <p class="msg">${view === 'up' ? 'Already have an account? <a href="#" data-acct-view="in">Sign in</a>' : 'New here? <a href="#" data-acct-view="up">Create an account</a>. Industry reps, manufacturers, dealers, event coordinators and athletes are all welcome.'}</p></div>
+        <p class="msg">${view === 'up' ? 'Already have an account? <a href="#" data-acct-view="in">Sign in</a>' : 'New here? <a href="#" data-acct-view="up">Create an account</a> with your work email. Every new account is checked before it can add events.'}</p></div>
       </form>${demoNote()}`);
   }
 
@@ -133,14 +146,26 @@
         <fieldset><legend>Industries you work in (tick every one that applies)</legend>${Object.values(API.IND).map(i => `<label class="chk"><input type="checkbox" name="ap-ind" value="${esc(i.key)}"${(p.inds || []).includes(i.key) ? ' checked' : ''}> ${esc(i.label)}</label>`).join('')}</fieldset>
         <fieldset><legend>Event coordinator</legend><label class="chk"><input type="checkbox" id="ap-coord"${p.coord ? ' checked' : ''}> I run events and want to add YouTube or other live stream links that anyone can watch</label></fieldset>
         <label class="full">About<textarea id="ap-bio" rows="3" maxlength="600" placeholder="Optional">${esc(p.bio || '')}</textarea></label>
-        <div class="full"><button class="btn" type="submit">${profile ? 'Save' : 'Finish registering'}</button> <button class="btn ghost" type="button" data-acct-out>Sign out</button>
+        ${profile ? `<p class="msg full" style="margin:0">${approved(profile) ? 'Account approved. You can add events.' : 'Waiting for approval. You can add events once your account is approved.'}</p>` : `<p class="msg full" style="margin:0">New accounts are checked before they can add events. You'll be able to add events once yours is approved.</p>`}
+        <div class="full"><button class="btn" type="submit">${profile ? 'Save' : 'Finish registering'}</button> ${isAdmin ? `<button class="btn ghost" type="button" data-acct-admin>Approve members${pending ? ' (' + pending + ')' : ''}</button> ` : ''}<button class="btn ghost" type="button" data-acct-out>Sign out</button>
         <p class="msg" id="acct-msg">${esc(msg)}</p></div>
       </form>${demoNote()}`);
+  }
+
+  async function openAdmin(note = '') {
+    let list = [];
+    try { list = await B.members() } catch (err) { return openProfile("Couldn't load members: " + (err?.message || '')) }
+    const row = m => `<div class="mrow"><div><b>${esc(m.name)}</b>${m.org ? ' · ' + esc(m.org) : ''}<br><small>${m.email_domain ? '@' + esc(m.email_domain) + ' · ' : ''}${esc(ROLES[m.role] || 'Member')}${m.coord ? ' · Event coordinator' : ''} · ${esc((m.inds || []).map(k => API.IND[k]?.label || k).join(', ') || 'No industries')}</small></div>
+      <span class="st${m.approved ? ' bk' : ''}">${m.approved ? 'Approved' : 'Waiting'}</span>
+      <button class="btn${m.approved ? ' ghost' : ''}" data-approve="${esc(m.id)}" data-ok="${m.approved ? '0' : '1'}">${m.approved ? 'Remove approval' : 'Approve'}</button></div>`;
+    shell('Approve members', 'Admin', `<p class="msg">${esc(note)}</p>${list.length ? `<div class="mlist">${list.map(row).join('')}</div>` : '<p class="msg">No members yet.</p>'}
+      <p class="msg">Approved members can add events to the industries they ticked. Removing approval stops new events, and events they already added stay up until you delete them in Supabase.</p>`);
   }
 
   function openAdd(editId) {
     if (!user) return openSignIn('in', 'Sign in or create an account to add events.');
     if (!profile) return openProfile('Finish registering first, then you can add events.');
+    if (!approved(profile)) return openProfile('Your account is waiting for approval. You can add events once it is approved.');
     if (!canAdd(profile)) return openProfile('Adding events is for industry reps, manufacturers, dealers and event coordinators. Change "I am" or tick Event coordinator.');
     const e = editId ? API.get(editId) : null; const r = e?.raw || {};
     const inds = profile.inds.filter(k => API.IND[k]);
@@ -179,6 +204,7 @@
       if (f.id === 'acct-auth') {
         const email = v('acct-email'), pw = $('acct-pw').value;
         if (f.dataset.view === 'up') {
+          if (mode === 'live' && !workEmail(email)) { msg('Please use your work email, for example name@yourbrand.com. Lineup is for people in the industry, so personal emails like Gmail or Yahoo can\'t register.'); return }
           const signedIn = await B.signUp(email, pw);
           if (!signedIn) { openSignIn('in', 'Check your email and click the link to confirm your account, then sign in here.'); return }
         } else await B.signIn(email, pw);
@@ -211,7 +237,7 @@
   }
 
   async function onClick(ev) {
-    const t = ev.target.closest('#acct-btn,#addev-btn,[data-acct-close],[data-acct-view],[data-acct-out],[data-acct-profile],[data-editev],[data-delev]'); if (!t) return;
+    const t = ev.target.closest('#acct-btn,#addev-btn,[data-acct-close],[data-acct-view],[data-acct-out],[data-acct-profile],[data-acct-admin],[data-approve],[data-editev],[data-delev]'); if (!t) return;
     ev.preventDefault();
     if (t.id === 'acct-btn') user ? openProfile() : openSignIn();
     else if (t.id === 'addev-btn') openAdd();
@@ -219,6 +245,12 @@
     else if (t.dataset.acctView) openSignIn(t.dataset.acctView);
     else if (t.dataset.acctOut !== undefined) { await B.signOut(); paint(); await loadEvents(); dlg.close() }
     else if (t.dataset.acctProfile !== undefined) openProfile();
+    else if (t.dataset.acctAdmin !== undefined) openAdmin();
+    else if (t.dataset.approve) {
+      t.disabled = true;
+      try { await B.setApproved(t.dataset.approve, t.dataset.ok === '1'); await B.loadProfile(); paint(); openAdmin('Saved.') }
+      catch (err) { t.disabled = false; openAdmin("Couldn't save: " + (err?.message || '')) }
+    }
     else if (t.dataset.editev) { API.close(); openAdd(t.dataset.editev) }
     else if (t.dataset.delev) {
       const e = API.get(t.dataset.delev); if (!e?.mine) return;
