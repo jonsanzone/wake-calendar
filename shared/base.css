@@ -1,7 +1,7 @@
 /* Shared look for every industry page. A change here changes ALL six pages.
    To restyle one industry only, edit that industry's page.css instead. */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-:root{--bg:#000;--panel:#0a0a0a;--line:#ffffff1a;--line2:#ffffff2e;--ink:#f2f2f0;--mute:#8e8e8a;--steel:#c8c8c4;--red:#c8102e;--redT:#ff4d5e;--live:#e0242f;--disp:Archivo,"Helvetica Neue",Arial,sans-serif}
+:root{--t-comp:#c9a24a;--t-trade:#7d9cc0;--t-demo:#86ab86;--t-fest:#b08ab8;--t-boat:#55aaa6;--t-other:#9a9a96;--bg:#000;--panel:#0a0a0a;--line:#ffffff1a;--line2:#ffffff2e;--ink:#f2f2f0;--mute:#8e8e8a;--steel:#c8c8c4;--red:#c8102e;--redT:#ff4d5e;--live:#e0242f;--disp:Archivo,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -244,3 +244,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .mrow small{color:var(--mute)}
 @media(max-width:640px){.mrow{grid-template-columns:minmax(0,1fr)}}
 .mrow .st{position:static}
+/* event type colors: one color per type, used on calendar chips, list rows, event pages and the type picker.
+   A page can retune a color in its own page.css, for example :root{--t-comp:#8a6a1f} on a light page. */
+.t-comp{--tc:var(--t-comp)}.t-trade{--tc:var(--t-trade)}.t-demo{--tc:var(--t-demo)}.t-fest{--tc:var(--t-fest)}.t-boat{--tc:var(--t-boat)}.t-other{--tc:var(--t-other)}
+.sw{display:inline-block;flex:none;width:8px;height:8px;background:var(--tc);box-shadow:0 0 0 1px #0000002e;vertical-align:1px;margin-right:8px}
+.ch::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;background:var(--tc)}
+.tyl{color:inherit;white-space:nowrap}
+.lbl.tyl::before{display:none}.lbl.tyl .sw{margin-right:0;width:10px;height:10px}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.types button{display:inline-flex;align-items:center;gap:0;min-height:38px;padding:0 14px;border:1px solid var(--line2);background:none;color:var(--steel);font-size:13px;transition:border-color .3s,color .3s}
+.types button small{margin-left:9px;color:var(--mute);font-size:12px}
+.types button:hover{color:var(--ink);border-color:var(--tc,var(--ink))}
+.types button[aria-pressed=true]{color:var(--ink);border-color:var(--tc,var(--ink));box-shadow:inset 0 -2px 0 var(--tc,var(--ink))}
+.legend .sw{margin-right:10px}
+@media(max-width:640px){.ch::before{display:none}.ch{background:var(--tc)!important;border-left-color:var(--tc)}.ch.cl{box-shadow:inset 0 -2px 0 var(--red)}}

@@ -17,7 +17,11 @@ const IND=Object.fromEntries((window.LINEUP_INDUSTRIES||[]).map(i=>[i.key,i]));
 const PAGE=window.LINEUP_PAGE||{};
 const HERE=IND[PAGE.ind]?PAGE.ind:Object.keys(IND)[0];
 for(const e of EV){e.ind=IND[e.ind]?e.ind:HERE;}
-const prep=e=>{e.isClash=e.clash.length>0;e.comp=e.type==='Contest';e.liveYT=!e.live||/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(e.live);e.hay=[IND[e.ind].label,e.name,e.city,e.state,e.country,e.org,e.type,e.sports.join(' '),e.region].join(' ').toLowerCase()};
+const tLabel=t=>t==='Contest'?'Competition':t;
+/* event type colors: each type has its own color (see --t-* in base.css) */
+const TKEY=t=>({'Contest':'comp','Trade show':'trade','Demo day / dealer event':'demo','Festival':'fest','Festival / tie-up':'fest','Boat show':'boat'}[t]||'other');
+const TSYN={comp:'competition contest race comp',trade:'trade show expo',demo:'demo day dealer event test ride',fest:'festival tie-up',boat:'boat show',other:''};
+const prep=e=>{e.isClash=e.clash.length>0;e.comp=e.type==='Contest';e.liveYT=!e.live||/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(e.live);e.hay=[IND[e.ind].label,tLabel(e.type),TSYN[TKEY(e.type)],e.name,e.city,e.state,e.country,e.org,e.type,e.sports.join(' '),e.region].join(' ').toLowerCase()};
 for(const e of EV)prep(e);
 const byId=Object.fromEntries(EV.map(e=>[e.id,e]));
 const byName=Object.fromEntries(EV.map(e=>[e.name,e]));
@@ -30,7 +34,6 @@ const SPORTS=[...new Set(Object.values(IND).flatMap(i=>i.sports))];
 const sportsFor=()=>PAGE.sports||IND[HERE].sports;
 for(const c of [...new Set(EV.map(e=>e.country).filter(Boolean))].sort())if(!REG.some(r=>r[0]===c))REG.push([c,c]);
 const RL=Object.fromEntries(REG.map(([v,t])=>[v,t.trim()]));
-const tLabel=t=>t==='Contest'?'Competition':t;
 $('region').innerHTML=REG.map(([v,t])=>`<option value="${esc(v)}">${esc(t).replace(/^ +/,'&nbsp;&nbsp;&nbsp;')}</option>`).join('');
 $('type').innerHTML='<option value="">All event types</option>'+TYPES.map(t=>`<option value="${esc(t)}">${esc(tLabel(t))}</option>`).join('');
 
@@ -74,11 +77,11 @@ function renderTop(){
  $('ups').innerHTML=comps.slice(1,5).map(e=>`<button class="up" data-open="${esc(e.id)}"><span class="d">${esc(range(e))}</span><b>${esc(e.name)}</b><small>${esc(place(e))}</small><span class="badges">${badges(e,true)}</span></button>`).join('');
  $('comp-h').textContent='Upcoming competitions'+(S.region?' in '+RL[S.region].replace(' (all)',''):'');
  $('up-note').textContent=filtered()?'Matching your filters':'From today, '+fmt(TODAY,true);
- $('soon').innerHTML=up.slice(0,6).map(e=>`<li><button data-open="${esc(e.id)}"><span class="d">${esc(range(e))}</span><span><b>${esc(e.name)}</b><br><small>${esc(tLabel(e.type))} · ${esc(place(e))}</small></span><span class="badges">${badges(e)}</span></button></li>`).join('')||'<li class="msg">Nothing upcoming matches these filters.</li>';
+ $('soon').innerHTML=up.slice(0,6).map(e=>`<li><button data-open="${esc(e.id)}"><span class="d">${esc(range(e))}</span><span><b>${esc(e.name)}</b><br><small><span class="tyl t-${TKEY(e.type)}"><b class="sw"></b>${esc(tLabel(e.type))}</span> · ${esc(place(e))}</small></span><span class="badges">${badges(e)}</span></button></li>`).join('')||'<li class="msg">Nothing upcoming matches these filters.</li>';
 }
 
 /* ---------- calendar ---------- */
-const chip=e=>`<button class="ch${e.comp?' co':''}${e.isClash?' cl':''}" data-open="${esc(e.id)}" title="${esc(e.name)}">${esc(e.name)}</button>`;
+const chip=e=>`<button class="ch t-${TKEY(e.type)}${e.comp?' co':''}${e.isClash?' cl':''}" data-open="${esc(e.id)}" title="${esc(e.name)}">${esc(e.name)}</button>`;
 function renderCal(list){
  const [y,m]=S.month.split('-').map(Number);const first=new Date(y,m-1,1);const start=new Date(y,m-1,1-first.getDay());
  const dated=list.filter(e=>e.start&&!e.recurring);let cells='';
@@ -91,19 +94,21 @@ function renderCal(list){
  return `<div class="mh"><button class="nav" id="prev" aria-label="Previous month">‹</button><h2 >${MN[m-1]} ${y}</h2><button class="nav" id="next" aria-label="Next month">›</button></div>
  <p class="count">${n} event${n===1?'':'s'} this month${rec.length?' · plus '+rec.map(e=>`<a href="#" data-open="${esc(e.id)}">${esc(e.name)}</a>`).join(', '):''}</p>
  <div class="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div>
- <div class="legend"><span><i style="background:#fff;border-color:#fff"></i>Competition</span><span><i style="border-width:0 0 0 1px"></i>${EV.some(e=>e.type==='Boat show')?'Boat show or other event':'Other event'}</span><span><i style="border-width:0 0 0 2px;border-color:var(--red)"></i>Clashes with another event that weekend</span></div>`;
+ <div class="legend">${typesInView().map(t=>`<span class="t-${TKEY(t)}"><b class="sw"></b>${esc(tLabel(t))}</span>`).join('')}<span><i style="border-width:0 0 0 2px;border-color:var(--red)"></i>Clashes with another event that weekend</span></div>`;
 }
 
 /* ---------- list ---------- */
-function row(e){return `<button class="row${e.isClash?' isc':''}" data-open="${esc(e.id)}"><span class="dt">${esc(range(e))}</span><span><span class="nm">${esc(e.name)}</span><br><span class="mt">${esc(place(e))} · ${esc(tLabel(e.type))}${e.org?' · '+esc(e.org):''}</span>${e.isClash?`<br><span class="cw">Clashes with ${esc(e.clash.join(', '))}</span>`:''}</span><span class="tg">${S.ind?'':`<span class="tag ind">${IND[e.ind].label}</span>`}${isNow(e)?'<span class="tag now">Live now</span>':''}${e.live?`<span class="tag yt">${e.liveYT?'On YouTube':'Live stream'}</span>`:''}${e.comp?'<span class="tag lv">Stream and scoring</span>':''}${e.sports.map(s=>`<span class="tag" data-s="${esc(s)}">${esc(s)}</span>`).join('')}</span></button>`}
+function row(e){return `<button class="row${e.isClash?' isc':''}" data-open="${esc(e.id)}"><span class="dt">${esc(range(e))}</span><span><span class="nm">${esc(e.name)}</span><br><span class="mt"><span class="tyl t-${TKEY(e.type)}"><b class="sw"></b>${esc(tLabel(e.type))}</span> · ${esc(place(e))}${e.org?' · '+esc(e.org):''}</span>${e.isClash?`<br><span class="cw">Clashes with ${esc(e.clash.join(', '))}</span>`:''}</span><span class="tg">${S.ind?'':`<span class="tag ind">${IND[e.ind].label}</span>`}${isNow(e)?'<span class="tag now">Live now</span>':''}${e.live?`<span class="tag yt">${e.liveYT?'On YouTube':'Live stream'}</span>`:''}${e.comp?'<span class="tag lv">Stream and scoring</span>':''}${e.sports.map(s=>`<span class="tag" data-s="${esc(s)}">${esc(s)}</span>`).join('')}</span></button>`}
 function renderList(list){
  const dated=sorted(list.filter(e=>e.start));const groups={};
  for(const e of dated)(groups[e.start.slice(0,7)]??=[]).push(e);
  return `<p class="count">${dated.length} dated event${dated.length===1?'':'s'}</p><div id="list">${Object.entries(groups).map(([k,a])=>`<section class="mon"><h3 >${MN[+k.slice(5)-1]} ${k.slice(0,4)}</h3>${a.map(row).join('')}</section>`).join('')||'<div class="empty">No events match these filters.</div>'}</div>`;
 }
+const typesInView=()=>TYPES.filter(t=>EV.some(e=>e.type===t&&e.ind===HERE));
 function renderMain(){
  const list=EV.filter(match);const tba=list.filter(e=>!e.start);
- $('main').innerHTML=(S.region?`<div class="scope"><span><b>Showing only ${esc(RL[S.region])}</b> · ${list.length} event${list.length===1?'':'s'}</span><button class="btn ghost" id="allreg">Show all regions</button></div>`:'')+(S.view==='cal'?renderCal(list):renderList(list))+(tba.length?`<section class="tba"><h3>Dates not announced yet</h3><p class="count">${tba.length} events we know are coming but have no confirmed dates.</p>${tba.map(row).join('')}</section>`:'');
+ const tp=`<div class="types" role="group" aria-label="Event types"><button data-type="" aria-pressed="${!S.type}">All types</button>${typesInView().map(t=>`<button class="t-${TKEY(t)}" data-type="${esc(t)}" aria-pressed="${S.type===t}"><b class="sw"></b>${esc(tLabel(t))}<small>${EV.filter(e=>e.type===t&&e.ind===HERE).length}</small></button>`).join('')}</div>`;
+ $('main').innerHTML=tp+(S.region?`<div class="scope"><span><b>Showing only ${esc(RL[S.region])}</b> · ${list.length} event${list.length===1?'':'s'}</span><button class="btn ghost" id="allreg">Show all regions</button></div>`:'')+(S.view==='cal'?renderCal(list):renderList(list))+(tba.length?`<section class="tba"><h3>Dates not announced yet</h3><p class="count">${tba.length} events we know are coming but have no confirmed dates.</p>${tba.map(row).join('')}</section>`:'');
  $('v-cal').setAttribute('aria-pressed',S.view==='cal');$('v-list').setAttribute('aria-pressed',S.view==='list');
 }
 function renderInd(){
@@ -174,7 +179,7 @@ function openEvent(id){
  const facts=`<dl class="facts">${e.user?`<dt>Added by</dt><dd>${esc(e.byName||'A member')}</dd>`:''}<dt>Industry</dt><dd>${esc(IND[e.ind].label)}</dd><dt>Type</dt><dd>${esc(tLabel(e.type))}</dd><dt>Sport</dt><dd>${esc(e.sports.join(', '))}</dd>${e.org?`<dt>Organizer</dt><dd>${esc(e.org)}</dd>`:''}<dt>Region</dt><dd>${esc(e.region)}</dd>${e.notes?`<dt>Notes</dt><dd>${esc(e.notes)}</dd>`:''}</dl>${safeUrl(e.link)?`<div class="links" style="margin-top:12px"><a href="${esc(e.link)}" target="_blank" rel="noopener">Event website or listing</a></div>`:''}${e.mine?`<div class="links" style="margin-top:16px"><button class="btn ghost" data-editev="${esc(e.id)}">Edit event</button><button class="btn ghost" data-delev="${esc(e.id)}">Delete event</button></div>`:''}`;
  const alert=e.isClash?`<div class="alert"><b>Same-weekend clash.</b> Also in ${esc(e.region)} that weekend: ${clash}.</div>`:'';
  dlg.className=e.comp?'wide':'';
- dlg.innerHTML=`<div class="dh"><div class="lbl">${esc(tLabel(e.type))}</div><h2 id="d-title">${esc(e.name)}</h2><p>${esc(range(e))}${e.start?', '+e.end.slice(0,4):''} · ${esc(place(e))}</p><div class="badges">${badges(e)}</div><button class="x" id="dx" aria-label="Close">×</button></div>
+ dlg.innerHTML=`<div class="dh"><div class="lbl tyl t-${TKEY(e.type)}"><b class="sw"></b>${esc(tLabel(e.type))}</div><h2 id="d-title">${esc(e.name)}</h2><p>${esc(range(e))}${e.start?', '+e.end.slice(0,4):''} · ${esc(place(e))}</p><div class="badges">${badges(e)}</div><button class="x" id="dx" aria-label="Close">×</button></div>
  <div class="db">${alert}${e.comp?`<div class="cols"><section class="panel"><h3>Livestream${isNow(e)?' <span class="tag now">Live now</span>':''}</h3>${liveHTML(e)}<div id="stream-box">${streamHTML(e)}</div></section>
  <section class="panel"><h3>Live scoring <button class="toggle" id="sm" aria-pressed="${S.scoreMode}">${S.scoreMode?'Done editing':'Judges: enter scores'}</button></h3><div id="score-box"></div></section></div><section class="panel">${facts}</section>`:`${e.live?`<section class="panel"><h3>Watch live</h3>${liveHTML(e)}</section>`:''}${e.ch?.length?`<section class="panel"><h3>Organizer's YouTube</h3>${chHTML(e)}</section>`:''}<section class="panel">${facts}</section>`}<section class="panel"><h3>Appearances</h3><div id="ev-apps">${evAppsHTML(e)}</div></section></div>`;
  if(e.comp){if(!scoreUnsub)watchScores(e);renderScores()}
@@ -316,8 +321,9 @@ document.addEventListener('focusout',()=>setTimeout(()=>{const b=$('app');if(b&&
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',ev=>{
- const t=ev.target.closest('[data-open],[data-day],[data-del],#prev,#next,#dx,#rm,#sm,#v-cal,#v-list,#reset,#allreg');if(!t)return;
- if(t.dataset.open){ev.preventDefault();openEvent(t.dataset.open)}
+ const t=ev.target.closest('[data-type],[data-open],[data-day],[data-del],#prev,#next,#dx,#rm,#sm,#v-cal,#v-list,#reset,#allreg');if(!t)return;
+ if(t.dataset.type!==undefined&&t.closest('.types')){S.type=t.dataset.type;syncInputs();jumpToNext();render()}
+ else if(t.dataset.open){ev.preventDefault();openEvent(t.dataset.open)}
  else if(t.dataset.day)openDay(t.dataset.day);
  else if(t.dataset.del)delRider(S.open,t.dataset.del);
  else if(t.id==='prev'||t.id==='next'){let [y,m]=S.month.split('-').map(Number);m+=t.id==='next'?1:-1;if(m<1){m=12;y--}if(m>12){m=1;y++}S.month=y+'-'+String(m).padStart(2,'0');renderMain()}
