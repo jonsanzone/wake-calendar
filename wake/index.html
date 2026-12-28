@@ -4,29 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lineup Wake 2027</title>
-<meta name="claude:search" content="Lineup Wake: the 2027 wake industry events calendar. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
+<meta name="claude:search" content="Lineup Wake: the 2027 wake events calendar for boat shows, wake surfing, foiling, wakeboarding, show skiing, water skiing, barefooting and ski racing. Scrolling is the throttle: a 3D boat on black water speeds up from 0 to 100 mph, and the wake, the boat and the rider change at each sport's real speed. Competitions, boat shows, trade shows and demo days, with clash flags, livestreams, live scoring and an appearances board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="page.css">
 </head>
-<!-- Wake page. Wording and layout for this page live in this file. Look: page.css. Settings: page.js. Events: events.js. -->
+<!-- Wake page. Wording and layout for this page live in this file. Look: page.css. Sports and their text: page.js. Events: events.js.
+     The 3D lake: boats.js (boats and boards), speeds.js (what happens at each speed), water.js (drawing), throttle.js (scrolling and the season wake). -->
 <body id="top">
-<header>
+<section class="run" id="run" aria-label="Every wake sport by boat speed">
+ <div class="stage">
+  <canvas id="lake" role="img" aria-label="A boat on black water at first light. As it speeds up, the wake changes shape and a different wake sport appears behind it."></canvas>
+  <header>
  <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
- <div class="wrap hero">
-  <div><div class="lbl">Wake</div><h1>The 2027 season</h1><p class="lead">Every wakeboard, wake surf and water ski competition, boat show and dealer event. On one calendar, with clashes flagged. Competitions streamed live with scoring.</p><div class="hlinks"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></div></div>
-  <a class="cta" href="#calendar">View the calendar <span></span></a>
+  </header>
+  <div class="wrap open" id="open">
+   <h1>Wake 2027</h1>
+   <p>One boat, one throttle. Every wake sport has its own speed, and the whole season is on one calendar.</p>
+   <div class="acts"><button type="button" class="solid" id="play">Push the throttle</button><a class="plain" href="#calendar">View the calendar</a></div>
+  </div>
+  <div class="lever" id="lever"><div class="slot" id="slot" aria-hidden="true"><i id="fill"></i><b id="knob"></b></div><div class="stops" id="stops"></div></div>
+  <p class="trick" id="trick" aria-hidden="true"></p>
+  <div class="dash" id="dash">
+   <div class="wrap dash-in">
+    <div class="who"><h2 id="stop-name"></h2><p id="stop-text"></p></div>
+    <dl class="spec" id="spec"></dl>
+    <div class="nexts" id="nexts"></div>
+   </div>
+  </div>
  </div>
-</header>
-<section class="wrap feat" id="competitions">
- <div class="spot" id="spot"></div>
- <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
- <div class="ups" id="ups"></div>
 </section>
-<section class="wrap soonw" id="next">
- <div class="sec-h"><div><div class="lbl">Wake events</div><h2>Coming up next</h2></div><span id="up-note"></span></div>
- <ul class="soon" id="soon"></ul>
+<section class="season" id="season">
+ <div class="wrap">
+  <h2>The wake the season leaves</h2>
+  <p class="intro">Drive the boat through 2027. Every weekend throws a wake, and the busier the weekend, the wider it spreads. Where the water stays flat, the date is open.</p>
+  <div class="read" aria-live="polite"><div class="when"><b id="wk-date"></b><span id="wk-count"></span></div><div class="what" id="wk-list"></div></div>
+ </div>
+ <div class="year"><span class="side top-s">Competitions</span><span class="side low-s">Boat shows and everything else</span><svg id="trail" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="hull" viewBox="0 0 64 26" aria-hidden="true"><path d="M2 3.5h34c13 0 22 5 26 9.500-4 4.500-13 9.500-26 9.500H2z" fill="#f2f2f0"/><path d="M9 7.500h20v11H9zM35 6.800c7 .6 13 2.900 17 6.200-4 3.300-10 5.600-17 6.200z" fill="#000"/></svg><input type="range" id="wk" min="0" max="51" step="1" aria-label="Weekend of 2027"></div>
+ <div class="mons" id="mons"></div>
 </section>
 <div id="calendar"></div>
 <div class="bar">
@@ -42,6 +58,15 @@
  </div>
 </div>
 <main class="wrap" id="main"></main>
+<section class="wrap feat" id="competitions">
+ <div class="spot" id="spot"></div>
+ <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
+ <div class="ups" id="ups"></div>
+</section>
+<section class="wrap soonw" id="next">
+ <div class="sec-h"><div><h2>Coming up next</h2></div><span id="up-note"></span></div>
+ <ul class="soon" id="soon"></ul>
+</section>
 <section class="wrap appsec" id="appearances">
  <div class="sec-h" style="margin-bottom:14px"><div><div class="lbl">Appearances</div><h2>Book athletes for your events</h2></div></div>
  <p class="intro">Brands and dealers post what they need at an event. Athletes post where they can appear. Reply on any post to agree dates, times and terms.</p>
@@ -53,8 +78,12 @@
 <script src="../shared/industries.js"></script>
 <script src="page.js"></script>
 <script src="events.js"></script>
+<script src="boats.js"></script>
+<script src="speeds.js"></script>
+<script src="water.js"></script>
 <script src="../shared/core.js"></script>
 <script src="../shared/supabase-config.js"></script>
 <script src="../shared/accounts.js"></script>
+<script src="throttle.js"></script>
 </body>
 </html>
