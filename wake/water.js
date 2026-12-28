@@ -125,7 +125,7 @@ float box(float a,float b){float R=.028;return min(min(a,b),R-length(max(R-vec2(
 vec4 pad(vec4 c,vec2 p,float inn,float dir){float m=st(0.,inn);if(m<.002)return c;float g=dir<.5?abs(fract(p.x*58.)-.5):dir<1.5?abs(fract((p.x+abs(p.y)*.75)*50.)-.5):max(abs(fract((p.x+p.y)*36.)-.5),abs(fract((p.x-p.y)*36.)-.5));
  float fine=smoothstep(.9,.25,fwidth(p.x*58.)*2.),gr=mix(.72,smoothstep(.10,.34,g),fine);vec3 k=vec3(.030,.031,.034)*(.45+.55*gr);k=mix(k,vec3(.060),smoothstep(.009,.0,inn));return mix(c,vec4(k,.82),m);}
 float bars(float x,float n,float w){float a=min(fwidth(x*n)*.8+1e-4,.25);return smoothstep(w+a,w-a,abs(fract(x*n)-.5));}
-vec4 paint(int k,float t,float e,float top,vec3 p){vec3 W=vec3(.80,.80,.79),B=vec3(.0085,.0090,.0105),G=vec3(.17,.18,.195),T=vec3(.012,.40,.37),R=vec3(.72,.030,.012),C=vec3(.008,.050,.52),I=vec3(.10,.46,.90);float hw=(abs(p.z)+2e-6)/(abs(e)+1e-5),ed=hw-abs(p.z),z=abs(p.z);vec4 o=vec4(W,.04);vec3 c=W;
+vec4 paint(int k,float t,float e,float top,vec3 p){vec3 W=vec3(.60,.60,.595),B=vec3(.0085,.0090,.0105),G=vec3(.17,.18,.195),T=vec3(.012,.40,.37),R=vec3(.72,.030,.012),C=vec3(.008,.050,.52),I=vec3(.10,.46,.90);float hw=(abs(p.z)+2e-6)/(abs(e)+1e-5),ed=hw-abs(p.z),z=abs(p.z);vec4 o=vec4(W,.04);vec3 c=W;
  float near=smoothstep(.0035,.0012,fwidth(p.x));
  if(k==3){ /* wake surf: white deck, two big grip pads with a white arch between them, teal wings beside the front one */
   if(top>.5){float f=min(t-.395-.05*cos(min(1.,z/.20)*1.57)+.03,.755-t-z*z*3.4),r=min(t-.035,.330-t-z*z*2.3);
@@ -133,16 +133,24 @@ vec4 paint(int k,float t,float e,float top,vec3 p){vec3 W=vec3(.80,.80,.79),B=ve
    float a=box(f*1.47,ed-.030-.05*smoothstep(.52,.80,t)),b=box(r*1.47,ed-.030);o=pad(o,p.xz,a,0.);o=pad(o,p.xz,b,0.);float in2=st(.012,max(a,b));
    o=mix(o,vec4(T,.6),in2*bars(p.x,34.,.20)*(1.-st(.020,z))*near);vec2 g=fract(vec2(p.x*34.,p.z*34.))-.5;o=mix(o,vec4(W*.8,.6),in2*(1.-st(.13,length(g)))*st(.044,z)*(1.-st(.132,z))*near);}
   else{float q=p.z*7.+sin(p.x*4.2)*1.2+sin(p.x*9.+p.z*8.)*.35;c=mix(c,T,bars(q,.62,.17));c=mix(c,vec3(.10,.62,.58),bars(q+.12,.62,.05));c=mix(c,B,1.-st(.030,z));c=mix(c,B,1.-st(.006,ed));o=vec4(c,.04);}}
- else if(k==4){ /* wakeboard: black, with cobalt blocks running to ice blue along the length; squared tips */
-  float l=(p.z/.215+1.)*2.5;float id=floor(l);float n=fract(sin(id*12.9)*43.7);vec3 em=mix(C,I,smoothstep(-.55,.60,p.x+n*.2-.1));float cut=st(.0,.46-n*.26-abs(p.x+(n-.5)*.34));float gap=st(.045,.5-abs(fract(l)-.5));
-  if(top>.5){c=mix(B,em*mix(1.,.10,smoothstep(.10,.62,abs(p.x-.05))),cut*gap);c=mix(c,W,ln(abs(p.x)-.595,.0018)*st(.02,ed));c=mix(c,G,1.-st(.007,ed));o=vec4(c,.05);o=pad(o,p.xz,box(.100-abs(abs(p.x)-.27),.082-z),0.);}
-  else{c=mix(B,em,st(.0,.42-abs(p.x)-z*.4));c=mix(c,B,st(.0,.30-abs(p.x)-z*.5));c=mix(c,W,ln(.36-abs(p.x)-z*.45,.0045));c=mix(c,W,st(.63,abs(p.x)));c=mix(c,B,1.-st(.008,ed));o=vec4(c,.04);}}
+ else if(k==4){ /* wakeboard: pearl white, graphite tips cut on the diagonal, one red pinline; signal red underneath with a black spine */
+  float x=abs(p.x),sx=p.x<0.?-1.:1.,dg=x+sx*p.z*.55;
+  if(top>.5){float sm1=texture(uN,p.xz*vec2(.35,.8)+.3).w,sm2=texture(uN,p.xz*vec2(.30,.95)+sm1*.30).w;c=mix(W,vec3(.50,.52,.55),.55*smoothstep(.40,.70,sm2));float sl=abs(p.x+p.z*.85);c=mix(c,vec3(.050,.053,.060),st(.0,.052-sl));c=mix(c,R,ln(sl-.066,.0042));c=mix(c,vec3(.050,.053,.060),ln(sl-.084,.0016));c=mix(c,B,st(.485,dg));c=mix(c,vec3(.050,.053,.060),st(.0,.018-abs(dg-.600)));c=mix(c,R,ln(dg-.470,.0042));c=mix(c,B,ln(ed-.040,.0011)*st(.0,.485-dg)*.55);c=mix(c,B,1.-st(.0065,ed));o=vec4(c,.05);}
+  else{c=vec3(.62,.020,.010);c=mix(c,B,st(.0,.046+.030*smoothstep(.10,.62,x)-z));c=mix(c,W,ln(z-.062-.030*smoothstep(.10,.62,x),.0034));c=mix(c,B,st(.600,dg));c=mix(c,W,ln(dg-.588,.0040));c=mix(c,B,1.-st(.006,ed));o=vec4(c,.05);}}
+ else if(k==6){ /* boot: t = height, e = along the foot, top = across it, all in meters */
+  float y=t,u=e;vec3 K=vec3(.016,.0165,.018),L=vec3(.70,.70,.69);float wv=.5+.5*sin(y*2600.)*sin((u+top)*2600.);c=K*(.8+.5*wv*near);float gl=.80;
+  float cap=st(.0,min(u-.098+.25*(y-.04),.090-y));c=mix(c,vec3(.040,.042,.047),cap);gl=mix(gl,.35,cap);
+  float ot=min(min(y-.060,.236-y),min(.030-.55*abs(y-.150)-u,1.));ot=min(ot,.115+u+.2*(y-.15));float win=st(.017,ot),pan=st(.0,ot)*(1.-win);
+  c=mix(c,mix(vec3(.024,.025,.028),vec3(.060,.062,.068),bars(y+u*.7,72.,.16)*near),win);
+  float rd=.050+.016*smoothstep(.02,.16,u)+.018*smoothstep(-.06,-.13,u);float ra=st(.0,rd-y);c=mix(c,vec3(.135,.138,.146),pan);c=mix(c,L,ra);gl=mix(gl,.34,max(pan,ra));
+  c*=1.-.75*max(ln(rd-y,.0009),max(ln(ot,.0009),ln(ot-.017,.0009)));c=mix(c,vec3(.55,.022,.012),ln(y-rd+.013,.0016)*ra);
+  o=vec4(c,gl);}
  else if(k==5){ /* slalom: white, with one black contour that pinches in behind the feet; charcoal base */
-  if(top>.5){float w=hw*mix(.70,.30,smoothstep(.40,.30,t)*smoothstep(.16,.26,t))*smoothstep(.02,.05,t);float a=ln(z-w,.0017)*st(.0,.76-t)*st(.05,t);c=mix(c,vec3(.52,.54,.57),st(.0,w-z)*st(.0,.76-t));c=mix(c,B,a);c=mix(c,B,ln(t-.76,.0011)*(1.-st(hw*.70,z)));c=mix(c,R,st(.0,t-.925-z*.3));c=mix(c,B,1.-st(.0035,ed));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.385,.520-t)*1.7,hw*.66-z),1.);o=pad(o,p.xz,box(min(t-.535,.670-t)*1.7,hw*.66-z),1.);}
+  if(top>.5){float w=hw*mix(.70,.30,smoothstep(.40,.30,t)*smoothstep(.16,.26,t))*smoothstep(.02,.05,t);float a=ln(z-w,.0017)*st(.0,.76-t)*st(.05,t);c=mix(c,vec3(.52,.54,.57),st(.0,w-z)*st(.0,.76-t));c=mix(c,B,a);c=mix(c,B,ln(t-.76,.0011)*(1.-st(hw*.70,z)));c=mix(c,R,st(.0,t-.925-z*.3));c=mix(c,B,1.-st(.0035,ed));o=vec4(c,.05);}
   else{c=mix(vec3(.020,.022,.026),vec3(.050,.053,.060),t);c=mix(c,mix(C,I,smoothstep(.50,.95,t)),st(.0,min(t-.46,.90-t))*bars(p.x,30.,.10+.38*smoothstep(.46,.86,t)));c=mix(c,W,ln(z-hw*.66,.0016));o=vec4(c,.05);}}
  else if(k==7){ /* jump: black, with a cobalt fade broken into fine lines */
-  vec3 em=mix(C,I,smoothstep(.42,.85,t));if(top>.5){c=mix(B,em,st(.0,min(t-.44,.80-t))*bars(p.x,26.,.06+.44*smoothstep(.44,.72,t)));c=mix(c,W,ln(t-.815,.003));c=mix(c,G,1.-st(.005,ed));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.35,.50-t)*2.2,hw*.80-z),1.);}else{c=mix(B,em,bars(p.x,26.,.05+.46*smoothstep(.30,.78,t))*st(.24,t));c=mix(c,W,st(.86,t));o=vec4(c,.04);}}
- else if(k==8){if(top>.5){c=mix(c,B,ln(z-hw*.62,.0017)*st(.0,.80-t));c=mix(c,T,st(.80,t));c=mix(c,B,ln(t-.80,.003));c=mix(c,B,1.-st(.0035,ed));o=vec4(c,.04);o=pad(o,p.xz,box(min(t-.40,.58-t)*1.7,hw*.80-z),0.);}else{c=mix(T,B,1.-st(.55,t));o=vec4(c,.04);}}
+  vec3 em=mix(C,I,smoothstep(.42,.85,t));if(top>.5){c=mix(B,em,st(.0,min(t-.44,.80-t))*bars(p.x,26.,.06+.44*smoothstep(.44,.72,t)));c=mix(c,W,ln(t-.815,.003));c=mix(c,G,1.-st(.005,ed));o=vec4(c,.05);}else{c=mix(B,em,bars(p.x,26.,.05+.46*smoothstep(.30,.78,t))*st(.24,t));c=mix(c,W,st(.86,t));o=vec4(c,.04);}}
+ else if(k==8){if(top>.5){c=mix(c,B,ln(z-hw*.62,.0017)*st(.0,.80-t));c=mix(c,T,st(.80,t));c=mix(c,B,ln(t-.80,.003));c=mix(c,B,1.-st(.0035,ed));o=vec4(c,.04);}else{c=mix(T,B,1.-st(.55,t));o=vec4(c,.04);}}
  else{ /* foil: black grip from end to end, two white arches, white rail */
   if(top>.5){c=mix(B,W,1.-st(.022,ed));c=mix(c,T,ln(ed-.024,.0022));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.045,.86-t-z*z*1.3)*1.24,ed-.034),2.);float a=abs(t-.47-z*.42),b=abs(t-.36-z*.42);float in2=st(.010,min(min(t-.045,.86-t-z*z*1.3)*1.24,ed-.034));o=mix(o,vec4(W,.35),in2*max(1.-st(.017,a),1.-st(.007,b)));}
   else{c=mix(W,B,1.-st(.085,z));c=mix(c,T,ln(z-.105,.0028));c=mix(c,B,1.-st(.010,ed));o=vec4(c,.04);}}
