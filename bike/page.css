@@ -70,7 +70,7 @@ header::after{display:none}
 .go button{border:0;background:none;color:var(--mute);font-size:13px;padding:8px 0 6px;min-height:36px;text-align:left;min-width:0;white-space:nowrap}
 .go button:hover{color:var(--ink)}
 .go button[aria-current=true]{color:var(--paint);font-weight:600}
-.still .ride{height:auto}.still .stage canvas{visibility:hidden}.still .stage{position:relative;background:var(--paint) url(still.jpg) 60% 100%/cover}.still #play,.still .map,.still .wall{display:none}
+.still .ride{height:auto}.still .stage{position:relative}.still .stage canvas{background:var(--paint) url(still.jpg) 60% 100%/cover}.still #play,.still .map,.still .wall{display:none}
 
 /* ---------- the season profile ---------- */
 .season{background:linear-gradient(180deg,#dd9b02 0,var(--paint) 34%);color:#000;padding-top:clamp(64px,9vw,120px)}
