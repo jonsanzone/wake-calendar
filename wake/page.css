@@ -39,8 +39,6 @@ header::after{background:linear-gradient(180deg,#000b,#0000);bottom:-40px}
 .stops button span{line-height:34px}
 .stops button:hover,.stops button[aria-current=true]{color:#fff}
 .stops button[aria-current=true] span{font-weight:600}
-.trick{z-index:2;align-self:end;justify-self:end;margin:0;padding:0 clamp(20px,4vw,56px) 190px;font:500 clamp(18px,1.9vw,27px)/1 var(--disp);font-stretch:120%;opacity:0;transition:opacity .25s;text-shadow:0 0 18px #000}
-.trick.on{opacity:1}
 
 /* what happens at this speed */
 .dash{z-index:3;align-self:end;opacity:0;padding-top:90px;background:linear-gradient(0deg,#000000f2 0,#000000a8 50%,#0000 100%);pointer-events:none}
@@ -94,7 +92,6 @@ main.wrap{padding-top:clamp(36px,4vw,60px);padding-bottom:96px}
 .dh{background-image:linear-gradient(180deg,#0000 30%,#000 100%),url(hero.jpg)}
 .offair{background-image:linear-gradient(180deg,#000a,#0006),url(hero.jpg)}
 
-@media(max-width:1000px){.trick{padding-bottom:200px}}
 @media(max-width:760px){
  .run{height:980vh}
  .top{padding-top:12px;padding-bottom:0}
@@ -105,7 +102,6 @@ main.wrap{padding-top:clamp(36px,4vw,60px);padding-bottom:96px}
  .stops button{right:28px;gap:0;min-height:32px;min-width:44px;justify-content:flex-end}
  .stops button span{display:none}
  .stops button::after{content:"";width:9px;height:1.5px;background:#ffffff70;align-self:center}.stops button[aria-current=true]::after{width:16px;background:#fff}
- .trick{padding-bottom:236px}
  .dash{padding-top:44px}
  .dash-in{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px;min-height:0}
  .who h2{font-size:28px}

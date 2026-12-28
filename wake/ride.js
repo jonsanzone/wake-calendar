@@ -27,7 +27,7 @@ function paint() {
   const p = clamp(cur, 0, LAST), lead = clamp((cur + LEAD) / LEAD), s = scene(p, time, dist, canvas.width < canvas.height, canvas.width / canvas.height, lead, calm ? STILL[who] ?? 0 : local); if (s.key !== who) { who = s.key; local = START[who] || 0 } R.draw(s); setStop(s.key);
   const o = clamp(1 - (lead - .06) / .28), d = clamp((lead - .62) / .34); $('open').style.opacity = o; $('lever').style.opacity = d; $('lever').style.visibility = d < .02 ? 'hidden' : 'visible'; $('open').style.visibility = o < .02 ? 'hidden' : 'visible'; $('dash').style.opacity = d; $('dash').style.visibility = d < .02 ? 'hidden' : 'visible';
   const k = s.h / LAST * 100; $('fill').style.height = k + '%'; $('knob').style.top = k + '%';
-  const tk = $('trick'); if (tk.textContent !== s.trick && s.trick) tk.textContent = s.trick; tk.classList.toggle('on', !!s.trick && d > .9); return s;
+  return s;
 }
 function tick(t) {
   raf = 0; const real = t - lastT, dt = Math.min(50, real || 16); lastT = t;

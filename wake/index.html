@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lineup Wake 2027</title>
-<meta name="claude:search" content="Lineup Wake: the 2027 wake events calendar for wake surfing, foiling, wakeboarding, slalom, trick and jump water skiing, show skiing, barefooting and boat shows. At the top, 3D riders carve each sport's own white line across black water. Competitions, boat shows, trade shows and demo days, with clash flags, livestreams, live scoring and an appearances board.">
+<meta name="claude:search" content="Lineup Wake: the 2027 wake events calendar for wake surfing, foiling, wakeboarding, slalom, trick and jump water skiing, show skiing and boat shows. At the top, a 3D lake shows the wave, board, foil or skis of each sport. Competitions, boat shows, trade shows and demo days, with clash flags, livestreams, live scoring and an appearances board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <!-- Wake page. Wording and layout for this page live in this file. Look: page.css. Sports and their text: page.js. Events: events.js.
-     The 3D lake: body.js (the riders and their poses), gear.js (boards, skis and ramp), sports.js (each sport's moves, line and camera), water.js (drawing), ride.js (scrolling and the season wake).
      No boat is shown anywhere on this page, because every boat maker uses it. -->
 <body id="top">
 <section class="run" id="run" aria-label="Every wake sport and the line it leaves">
  <div class="stage">
-  <canvas id="lake" role="img" aria-label="Black water at first light with a tow handle floating on it. As you scroll, a rider from each wake sport crosses the lake and leaves a white line of its own."></canvas>
+  <canvas id="lake" role="img" aria-label="Black water at first light with a tow handle floating on it. As you scroll, the wave and the board, foil or skis of each wake sport cross the lake."></canvas>
   <header>
  <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
   </header>
@@ -26,7 +25,6 @@
    <div class="acts"><button type="button" class="solid" id="play">Take the handle</button><a class="plain" href="#calendar">View the calendar</a></div>
   </div>
   <div class="lever" id="lever"><div class="slot" id="slot" aria-hidden="true"><i id="fill"></i><b id="knob"></b></div><div class="stops" id="stops"></div></div>
-  <p class="trick" id="trick" aria-hidden="true"></p>
   <div class="dash" id="dash">
    <div class="wrap dash-in">
     <div class="who"><h2 id="stop-name"></h2><p id="stop-text"></p></div>
@@ -79,7 +77,6 @@
 <script src="page.js"></script>
 <script src="events.js"></script>
 <script src="gear.js"></script>
-<script src="body.js"></script>
 <script src="sports.js"></script>
 <script src="water.js"></script>
 <script src="../shared/core.js"></script>
