@@ -10,7 +10,7 @@ const upcoming = tag => EV.filter(e => e.sports.includes(tag) && e.start && e.en
 let stop = '';
 function setStop(k) {
   if (k === stop) return; stop = k; const t = STOPS.find(x => x.key === k), up = upcoming(t.tag);
-  $('stop-name').textContent = t.name; $('stop-text').textContent = t.text; $('sp-wheel').textContent = t.wheel; $('sp-travel').textContent = t.travel;
+  $('stop-name').textContent = t.name; $('sp-wheel').textContent = t.wheel; $('sp-travel').textContent = t.travel;
   $('nexts').innerHTML = up.length ? `<span class="nx-h">Next up</span>${up.slice(0, 2).map(e => `<button data-open="${esc(e.id)}"><span>${esc(API.range(e))}</span>${esc(e.name)}</button>`).join('')}<button class="all" data-tag="${esc(t.tag)}">${up.length === 1 ? 'Show it on the calendar' : `Show all ${up.length} on the calendar`}</button>`
     : `<span class="nx-h">No ${esc(t.name.toLowerCase())} dates found for 2027 yet</span><button class="all" data-add>Add the first one</button>`;
   document.querySelectorAll('#map button').forEach(b => b.setAttribute('aria-current', b.dataset.go === k ? 'true' : 'false'));
