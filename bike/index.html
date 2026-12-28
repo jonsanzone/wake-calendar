@@ -4,29 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lineup Bike 2027</title>
-<meta name="claude:search" content="Lineup Bike: the 2027 bike industry events calendar for BMX, freestyle, dirt jumping and mountain biking. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
+<meta name="claude:search" content="Lineup Bike: the 2027 bike industry events calendar for street, park, vert, slopestyle, mountain and downhill. A 3D bike rides one continuous line through all six and changes into the right bike for each. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <!-- Bike page. Wording and layout for this page live in this file. Look: page.css. Settings: page.js. Events: events.js. -->
 <body id="top">
-<header>
- <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
- <div class="wrap hero">
-  <div><div class="lbl">Bike industry</div><h1>The 2027 season</h1><p class="lead">BMX, freestyle, dirt jumping and every kind of mountain biking. Races, contests, festivals, trade shows and demo days on one calendar, with clashes flagged. Competitions streamed live with scoring.</p><div class="hlinks"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></div></div>
-  <a class="cta" href="#calendar">View the calendar <span></span></a>
+<section class="ride" id="ride" aria-label="Six ways to ride">
+ <div class="stage">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <canvas id="bike3d" role="img" aria-label="A bike rolling along one continuous line through street, park, vert, slopestyle, mountain and downhill. It changes into the right bike for each one."></canvas>
+  <header>
+   <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
+  </header>
+  <div class="wrap open" id="open">
+   <h1>Bike 2027</h1>
+   <p>Street, park, vert, slopestyle, mountain and downhill, on one calendar.</p>
+   <div class="acts"><button type="button" class="solid" id="play">Ride the line</button><a class="plain" href="#calendar">View the calendar</a></div>
+  </div>
+  <p class="trick" id="trick" aria-hidden="true"></p>
+  <div class="dash">
+   <div class="wrap dash-in">
+    <div class="who"><h2 id="stop-name">Street</h2><p id="stop-text"></p></div>
+    <dl class="spec"><div><dt>Wheel</dt><dd id="sp-wheel"></dd></div><div><dt>Suspension</dt><dd id="sp-travel"></dd></div><div><dt>Head angle</dt><dd id="sp-angle"></dd></div><div><dt>Wheelbase</dt><dd id="sp-base"></dd></div></dl>
+    <div class="nexts" id="nexts"></div>
+   </div>
+   <div class="wrap map" id="map"></div>
+  </div>
  </div>
-</header>
-<section class="wrap feat" id="competitions">
- <div class="spot" id="spot"></div>
- <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
- <div class="ups" id="ups"></div>
 </section>
-<section class="wrap soonw" id="next">
- <div class="sec-h"><div><div class="lbl">Bike events</div><h2>Coming up next</h2></div><span id="up-note"></span></div>
- <ul class="soon" id="soon"></ul>
+<section class="season" id="season">
+ <div class="wrap">
+  <h2>How busy is each weekend?</h2>
+  <p class="intro">This is the 2027 season drawn like the elevation profile of a ride. Peaks are crowded weekends. Valleys are open ones, and the best place to put your event.</p>
+  <div class="read" aria-live="polite"><div class="when"><b id="wk-date"></b><span id="wk-count"></span></div><div class="what" id="wk-list"></div></div>
+ </div>
+ <div class="prof"><svg id="prof" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="wk" min="0" max="51" step="1" aria-label="Weekend of 2027"></div>
+ <div class="mons" id="mons"></div>
 </section>
 <div id="calendar"></div>
 <div class="bar">
@@ -42,6 +58,15 @@
  </div>
 </div>
 <main class="wrap" id="main"></main>
+<section class="wrap feat" id="competitions">
+ <div class="spot" id="spot"></div>
+ <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
+ <div class="ups" id="ups"></div>
+</section>
+<section class="wrap soonw" id="next">
+ <div class="sec-h"><div><h2>Coming up next</h2></div><span id="up-note"></span></div>
+ <ul class="soon" id="soon"></ul>
+</section>
 <section class="wrap appsec" id="appearances">
  <div class="sec-h" style="margin-bottom:14px"><div><div class="lbl">Appearances</div><h2>Book athletes for your events</h2></div></div>
  <p class="intro">Brands and dealers post what they need at an event. Athletes post where they can appear. Reply on any post to agree dates, times and terms.</p>
@@ -53,8 +78,11 @@
 <script src="../shared/industries.js"></script>
 <script src="page.js"></script>
 <script src="events.js"></script>
+<script src="course.js"></script>
+<script src="ride.js"></script>
 <script src="../shared/core.js"></script>
 <script src="../shared/supabase-config.js"></script>
 <script src="../shared/accounts.js"></script>
+<script src="stage.js"></script>
 </body>
 </html>
