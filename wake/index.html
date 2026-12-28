@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="page.css">
 </head>
 <!-- Wake page. Wording and layout for this page live in this file. Look: page.css. Sports and their text: page.js. Events: events.js.
-     The 3D lake: gear.js (riders, boards, skis and ramp), sports.js (each sport's line and camera), water.js (drawing), ride.js (scrolling and the season wake).
+     The 3D lake: body.js (the riders and their poses), gear.js (boards, skis and ramp), sports.js (each sport's moves, line and camera), water.js (drawing), ride.js (scrolling and the season wake).
      No boat is shown anywhere on this page, because every boat maker uses it. -->
 <body id="top">
 <section class="run" id="run" aria-label="Every wake sport and the line it leaves">
@@ -30,7 +30,6 @@
   <div class="dash" id="dash">
    <div class="wrap dash-in">
     <div class="who"><h2 id="stop-name"></h2><p id="stop-text"></p></div>
-    <dl class="spec" id="spec"></dl>
     <div class="nexts" id="nexts"></div>
    </div>
   </div>
@@ -80,6 +79,7 @@
 <script src="page.js"></script>
 <script src="events.js"></script>
 <script src="gear.js"></script>
+<script src="body.js"></script>
 <script src="sports.js"></script>
 <script src="water.js"></script>
 <script src="../shared/core.js"></script>

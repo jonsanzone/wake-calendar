@@ -100,6 +100,23 @@ void main(){if(uFlip<0.&&vP.y<-.02)discard;vec3 e=vec3(uEye.x,uEye.y*uFlip,uEye.
  float kd=max(dot(n,normalize(vec3(-.30,.80,.50))),0.);vec3 d=a*(kd*1.05+.16+.22*max(n.y,0.)+.10*max(dot(n,v),0.));
  float F0=max(a.r,max(a.g,a.b))>.35&&g<.1?1.:.045;if(uFlip<0.&&F0>.5)en*=.35;vec3 c=F0>.5?a*en*1.25+f*en*.3:d+en*(F0+(1.-F0)*f)*(1.-g*.45)*1.6;if(g>.40&&g<.44)c+=vec3(.55,.60,.68)*pow(1.-nv,2.6)*(.35+.65*smoothstep(-.4,.8,n.y))*(uFlip<0.?.3:.62);
  o=vec4(uRaw>.5?c:tone(c),1.);}`;
+/* the riders: each point follows up to four bones. Suit, vest, hair and skin are painted by where a point sits on the standing body */
+const V_BODY = HEAD + `layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 b;layout(location=3)in vec4 w;uniform mat4 uB[13];uniform mat4 uVP,uM;uniform float uFlip;out vec3 vP,vN,vR;
+void main(){mat4 m=uB[int(b.x)]*w.x+uB[int(b.y)]*w.y+uB[int(b.z)]*w.z+uB[int(b.w)]*w.w;vec4 a=uM*(m*vec4(p,1.));vP=a.xyz;vN=mat3(uM)*(mat3(m)*n);vR=p;gl_Position=uVP*vec4(a.x,a.y*uFlip,a.z,1.);}`;
+const F_BODY = HEAD + SKY + `in vec3 vP,vN,vR;out vec4 o;uniform vec3 uEye;uniform float uFlip,uRaw,uSkin,uHelm;
+void main(){if(uFlip<0.&&vP.y<-.02)discard;vec3 e=vec3(uEye.x,uEye.y*uFlip,uEye.z);vec3 n=normalize(vN),v=normalize(e-vP);if(dot(n,v)<0.)n=-n;vec3 R=vR;float z=abs(R.z);
+ float aw=fwidth(R.y)+.002;float arm=smoothstep(.0,.012,z-.19-max(0.,1.42-R.y)*.10)*step(.75,R.y);
+ float alongArm=dot(vec2(z-.178,1.415-R.y),vec2(.6,.8));
+ float skin=max(max(arm*smoothstep(.15,.15+aw,alongArm),smoothstep(.40+aw,.40,R.y)),smoothstep(1.500,1.500+aw,R.y));
+ float hair=smoothstep(0.,.006,max(R.y-1.700-max(0.,.05-R.x)*.55,min(R.y-1.60,.004-R.x+(R.y-1.64)*.35)))*step(1.5,R.y);hair*=1.-step(.074,z)*step(R.y,1.672)*step(-.035,R.x);hair=max(hair,uHelm*step(1.5,R.y)*smoothstep(0.,.006,max(R.y-1.672,.030-R.x)));
+ float vest=(1.-arm)*smoothstep(1.000,1.000+aw,R.y)*smoothstep(1.462,1.462-aw,R.y)*smoothstep(.150,.144,z*step(1.30,R.y)+0.);
+ float seam=0.;for(int i=0;i<3;i++)seam+=smoothstep(.006+aw,.002,abs(R.y-1.09-float(i)*.095));seam+=smoothstep(.007,.003,z)*step(0.,R.x);
+ vec3 a=mix(vec3(.0115,.012,.0135),vec3(.060,.062,.066),vest*(1.-.75*clamp(seam,0.,1.)));a=mix(a,vec3(uSkin)*vec3(1.02,1.,.975),skin);a=mix(a,mix(vec3(.018),vec3(.50),uHelm),hair);
+ float wet=mix(mix(.55,.35,vest),.42,skin);float nv=max(dot(n,v),0.);vec3 r=reflect(-v,n);
+ float key=max(dot(n,normalize(vec3(-.35,.62,.70))),0.),fill=max(dot(n,normalize(vec3(.8,.15,.4))),0.);float hemi=.5+.5*n.y;
+ vec3 c=a*(key*1.55+fill*.30+hemi*.34+.05);
+ float sp=pow(max(dot(r,normalize(vec3(-.35,.62,.70))),0.),18.);c+=vec3(.75,.80,.88)*(sp*.16*wet+pow(1.-nv,3.2)*(.14+.42*hemi)*mix(1.,.55,skin));
+ if(uFlip<0.)c*=.75;o=vec4(uRaw>.5?c:tone(c),1.);}`;
 const V_ROPE = HEAD + `uniform mat4 uVP;uniform vec3 uA,uB2;uniform vec2 uRes;uniform vec3 uC,uE2;uniform float uCurve,uPx,uSag,uFlip;out float vA;vec3 bz(float t){float k=1.-t;return k*k*k*uA+3.*k*k*t*uB2+3.*k*t*t*uC+t*t*t*uE2;}void main(){float t=float(gl_VertexID/2)/24.;vec3 p=mix(uA,uB2,t),q=mix(uA,uB2,t+.02);if(uCurve>.5){t*=t;p=bz(t);q=bz(t+.004);}p.y-=uSag*4.*t*(1.-t);q.y-=uSag*4.*(t+.02)*(.98-t);p.y*=uFlip;q.y*=uFlip;vec4 a=uVP*vec4(p,1.),b=uVP*vec4(q,1.);vec2 d=normalize((b.xy/b.w-a.xy/a.w)*uRes+1e-6);float w=max(uPx,.016*uRes.y/a.w*1.8);float s=float(gl_VertexID%2)*2.-1.;a.xy+=vec2(-d.y,d.x)*s*w/uRes*a.w;vA=s;gl_Position=a;}`;
 const F_ROPE = HEAD + `in float vA;out vec4 o;uniform float uK,uRaw;void main(){float e=smoothstep(1.,.35,abs(vA));vec3 c=uRaw>.5?vec3(.60,.012,.03):vec3(.86,.075,.135);o=vec4(c*uK*e,uK*e);}`;
 /* spray: every drop is thrown from a point and falls */
@@ -114,7 +131,7 @@ const F_DROP = HEAD + `in float vA,vS;out vec4 o;void main(){vec2 q=gl_PointCoor
 function prog(v, f) { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h) + s.slice(0, 200)); gl.attachShader(p, h) }
   gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, a.name) } return {p, u} }
 let P;
-try { P = {noise: prog(FULL, F_NOISE), water: prog(FULL, F_WATER), lake: prog(V_LAKE, F_LAKE), sky: prog(FULL, F_SKY), obj: prog(V_OBJ, F_OBJ), trail: prog(V_TRAIL, F_TRAIL), rope: prog(V_ROPE, F_ROPE), drop: prog(V_DROP, F_DROP)} } catch (e) { console.error(e); return null }
+try { P = {noise: prog(FULL, F_NOISE), water: prog(FULL, F_WATER), lake: prog(V_LAKE, F_LAKE), sky: prog(FULL, F_SKY), obj: prog(V_OBJ, F_OBJ), trail: prog(V_TRAIL, F_TRAIL), body: prog(V_BODY, F_BODY), rope: prog(V_ROPE, F_ROPE), drop: prog(V_DROP, F_DROP)} } catch (e) { console.error(e); return null }
 const none = gl.createVertexArray();
 /* uniforms by name; numbers, vectors and matrices */
 const set = (pr, o) => { for (const k in o) { const l = pr.u[k], v = o[k]; if (l == null) continue; if (typeof v === 'number') gl.uniform1f(l, v); else if (v.length === 16 && k[1] !== 'E' && k[1] !== 'D' && k[1] !== 'G') gl.uniformMatrix4fv(l, false, v); else if (v.length >= 32) gl.uniform4fv(l, v); else gl['uniform' + v.length + 'fv'](l, v) } };
@@ -140,8 +157,9 @@ function setWord(t, again) { if (t === word && !again) return; word = t; cx.fill
 const buf = (d, t = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b };
 const attr = (b, o) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); for (const [l, n, f] of [[o, 3, 0], [o + 1, 3, 12], [o + 2, 4, 24]]) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 40, f) } };
 const vaoOf = (a, b, ib) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); attr(a, 0); attr(b, 3); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bindVertexArray(null); return v };
-/* riders are heavy to build, so they are made one at a time, just before they are needed */
+/* shapes are made one at a time, just before they are needed */
 const rigs = {}, make = k => { if (rigs[k]) return; const g = K.RIGS[k](); gl.bindVertexArray(null); const b = buf(g.v), i = buf(g.i, gl.ELEMENT_ARRAY_BUFFER); rigs[k] = {vao: vaoOf(b, b, i), n: g.i.length} }
+let rider = null; const makeRider = () => { if (rider) return; const g = window.WAKE_BODY.model(), v = gl.createVertexArray(); gl.bindVertexArray(v); buf(g.v); for (const [l, n, o] of [[0, 3, 0], [1, 3, 12], [2, 4, 24], [3, 4, 40]]) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 56, o) } buf(g.i, gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null); rider = {vao: v, n: g.i.length} };
 const lake = (() => { const ax = (a, b, n, far) => { const o = far.map(f => a - f).reverse(); for (let i = 0; i <= n; i++) o.push(a + (b - a) * i / n); return o.concat(far.map(f => b + f)) }; const far = [6, 20, 60, 160, 420, 1200], xs = ax(X0, X1, small ? 300 : 520, far), zs = ax(-Z1, Z1, small ? 150 : 260, far), v = new Float32Array(xs.length * zs.length * 2), I = new Uint32Array((xs.length - 1) * (zs.length - 1) * 6); let n = 0, k = 0;
   for (const x of xs) for (const z of zs) { v[n++] = x; v[n++] = z } const W = zs.length; for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < W; j++) { const a = i * W + j; I.set([a, a + 1, a + W, a + 1, a + W + 1, a + W], k); k += 6 }
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao); buf(v); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); buf(I, gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null); return {vao, n: I.length} })();
@@ -164,6 +182,8 @@ function draw(S) {
     gl.useProgram(P.obj.p); bind(2, tT); sam(P.obj, {uTxt: 2}); set(P.obj, {...common, uNum: flip < 0 ? [0, 1, 1, 0] : common.uNum, uFlip: flip, uRaw: raw});
     const go = (o, M, mix = 0) => { set(P.obj, {uM: M, uMix: mix}); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0) };
     for (const r of S.rigs) make(r.key); gl.useProgram(P.obj.p); for (const r of S.rigs) go(rigs[r.key], mm(T(...r.pos), mm(RY(r.yaw || 0), mm(RZ(r.pitch || 0), RX(r.roll || 0)))));
+    if (S.people.length) { makeRider(); gl.useProgram(P.body.p); bind(2, tT); sam(P.body, {uTxt: 2}); set(P.body, {...common, uFlip: flip, uRaw: raw}); gl.bindVertexArray(rider.vao);
+      for (const r of S.people) { const k = r.size || 1, z = new Float32Array([k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, 0, 0, 0, 1]); gl.uniformMatrix4fv(P.body.u.uB, false, r.bones); set(P.body, {uM: mm(mm(T(...r.pos), mm(RY(r.yaw || 0), mm(RZ(r.pitch || 0), RX(r.roll || 0)))), z), uSkin: r.skin, uHelm: r.helm || 0}); gl.drawElements(gl.TRIANGLES, rider.n, gl.UNSIGNED_INT, 0) } }
     gl.useProgram(P.rope.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(none); set(P.rope, {uVP: VP, uRes: [W, H], uFlip: flip, uPx: Math.max(1.2, H / 620), uRaw: raw});
     for (const r of S.ropes) { set(P.rope, {uA: r.a, uB2: r.b, uC: r.c || r.a, uE2: r.d || r.a, uCurve: r.c ? 1 : 0, uSag: r.sag, uK: r.k}); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 50) } gl.disable(gl.BLEND) };
   /* 2. the reflection */
@@ -179,5 +199,5 @@ function draw(S) {
   set(P.drop, {uVP: VP, uE: E, uD: Dd, uG: G, uTime: S.water.uTime, uFlow: S.flow, uPx: H / 2 / half, uRes: [W, H], uMist: 0}); gl.drawArrays(gl.POINTS, 0, small ? 9000 : 20000); set(P.drop, {uMist: 1}); gl.drawArrays(gl.POINTS, 0, small ? 500 : 1000);
   gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
 }
-return {draw, prepare: () => { const k = Object.keys(K.RIGS).find(k => !rigs[k]); if (k) make(k); return !!k }, refresh: () => { const w = word; if (w != null) setWord(w, true) }, get wide() { return wide }};
+return {draw, prepare: () => { if (!rider) { makeRider(); return true } const k = Object.keys(K.RIGS).find(k => !rigs[k]); if (k) make(k); return !!k }, refresh: () => { const w = word; if (w != null) setWord(w, true) }, get wide() { return wide }};
 };
