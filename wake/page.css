@@ -13,7 +13,7 @@
 h1,h2,h3{text-wrap:balance}
 
 /* ---------- the run ---------- */
-.run{height:1000vh;position:relative;background:#000}
+.run{height:1150vh;position:relative;background:#000}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .stage>*{grid-area:1/1}
 .stage canvas{width:100%;height:100%;display:block}
@@ -29,14 +29,13 @@ header::after{background:linear-gradient(180deg,#000b,#0000);bottom:-40px}
 .solid:hover{background:#cfcfcb}
 .plain{font-size:15px;font-weight:500;color:#fff;text-underline-offset:6px;text-decoration-thickness:1px;padding:14px 0}
 
-/* the throttle */
+/* the list of sports */
 .lever{z-index:4;justify-self:end;align-self:start;position:relative;width:200px;height:min(46svh,420px);margin:clamp(104px,15svh,150px) max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2 + 56px)) 0 0}
 .slot{position:absolute;right:0;top:0;bottom:0;width:44px;cursor:ns-resize;touch-action:none}
 .slot::before{content:"";position:absolute;right:9px;top:0;bottom:0;width:2px;background:#ffffff38}
-.slot i{position:absolute;right:9px;bottom:0;width:2px;background:#fff}
-.slot b{position:absolute;right:0;width:20px;height:8px;margin-bottom:-4px;background:#fff;box-shadow:0 2px 14px #000}
-.stops button{position:absolute;right:34px;transform:translateY(50%);display:flex;align-items:baseline;gap:12px;border:0;background:none;color:#ffffff96;padding:0;min-height:34px;font-size:13.5px;white-space:nowrap;text-shadow:0 0 12px #000,0 0 4px #000;transition:color .2s}
-.stops button b{font:500 15px/34px var(--disp);font-stretch:115%;min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.slot i{position:absolute;right:9px;top:0;width:2px;background:#fff}
+.slot b{position:absolute;right:0;width:20px;height:4px;margin-top:-2px;background:#fff;box-shadow:0 2px 14px #000}
+.stops button{position:absolute;right:34px;transform:translateY(-50%);display:flex;align-items:baseline;gap:12px;border:0;background:none;color:#ffffff96;padding:0;min-height:34px;font-size:14.5px;white-space:nowrap;text-shadow:0 0 12px #000,0 0 4px #000;transition:color .2s}
 .stops button span{line-height:34px}
 .stops button:hover,.stops button[aria-current=true]{color:#fff}
 .stops button[aria-current=true] span{font-weight:600}
@@ -100,7 +99,7 @@ main.wrap{padding-top:clamp(36px,4vw,60px);padding-bottom:96px}
 
 @media(max-width:1000px){.dash-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.nexts{grid-column:1/-1;min-height:104px}.trick{padding-bottom:320px}}
 @media(max-width:760px){
- .run{height:860vh}
+ .run{height:980vh}
  .top{padding-top:12px;padding-bottom:0}
  .top nav{margin:0 -20px;padding:0 6px}
  .top nav a{padding:10px 9px;font-size:12px;letter-spacing:.02em}
@@ -108,7 +107,7 @@ main.wrap{padding-top:clamp(36px,4vw,60px);padding-bottom:96px}
  .lever{height:min(36svh,300px);margin:118px 14px 0 0;width:120px}
  .stops button{right:28px;gap:0;min-height:32px;min-width:44px;justify-content:flex-end}
  .stops button span{display:none}
- .stops button b{font-size:13px}
+ .stops button::after{content:"";width:9px;height:1.5px;background:#ffffff70;align-self:center}.stops button[aria-current=true]::after{width:16px;background:#fff}
  .trick{padding-bottom:300px}
  .dash{padding-top:44px}
  .dash-in{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px;min-height:0}

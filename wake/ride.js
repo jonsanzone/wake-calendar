@@ -1,63 +1,63 @@
-/* Runs the top of the Wake page: scrolling pushes the throttle, and the season section draws how busy each weekend is as a wake. */
+/* Runs the top of the Wake page: scrolling moves from sport to sport, and the season section draws how busy each weekend is as a wake. */
 (() => {
-const $ = id => document.getElementById(id), {S, scene, SLOW} = window.WAKE_SPEEDS, STOPS = window.WAKE_STOPS, EV = window.LINEUP_EVENTS || [], API = window.LINEUP_API, esc = API.esc;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth < 760, LEAD = .55, LAST = S.length - 1, FULL = LAST + LEAD + .35;
+const $ = id => document.getElementById(id), {S, scene, SLOW, START, STILL} = window.WAKE_SPORTS, STOPS = window.WAKE_STOPS, EV = window.LINEUP_EVENTS || [], API = window.LINEUP_API, esc = API.esc;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth < 760, LEAD = .85, LAST = S.length - 1, FULL = LAST + LEAD + .35;
 const now = new Date(), iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), TODAY = iso(now);
 const run = $('run'), canvas = $('lake'), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-/* ---------- the words under the boat ---------- */
+/* ---------- the words under the water ---------- */
 const upcoming = tag => EV.filter(e => e.sports.includes(tag) && !e.recurring && e.start && e.end >= TODAY).sort((a, b) => a.start < b.start ? -1 : 1);
 let stop = '';
 function setStop(k) {
   if (k === stop) return; stop = k; const t = STOPS.find(x => x.key === k), up = upcoming(t.tag);
   $('stop-name').textContent = t.name; $('stop-text').textContent = t.text; $('spec').innerHTML = t.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-  $('nexts').innerHTML = up.length ? `<span class="nx-h">Next up</span>${up.slice(0, 2).map(e => `<button data-open="${esc(e.id)}"><span>${esc(API.range(e))}</span>${esc(e.name)}</button>`).join('')}<button class="all" data-tag="${esc(t.tag)}">${up.length === 1 ? 'Show it on the calendar' : `Show all ${up.length} on the calendar`}</button>`
+  $('nexts').innerHTML = up.length ? `<span class="nx-h">${t.next || 'Next up'}</span>${up.slice(0, 2).map(e => `<button data-open="${esc(e.id)}"><span>${esc(API.range(e))}</span>${esc(e.name)}</button>`).join('')}<button class="all" data-tag="${esc(t.tag)}">${up.length === 1 ? 'Show it on the calendar' : `Show all ${up.length} on the calendar`}</button>`
     : `<span class="nx-h">No ${esc(t.name.toLowerCase())} dates found for 2027 yet</span><button class="all" data-add>Add the first one</button>`;
   document.querySelectorAll('#stops button').forEach(b => b.setAttribute('aria-current', b.dataset.go === k ? 'true' : 'false'));
 }
-/* the throttle: pushed forward is up */
-$('stops').innerHTML = S.map((s, i) => `<button type="button" data-go="${s.key}" style="bottom:${(i / LAST * 100).toFixed(2)}%"><span>${esc(STOPS[i].name)}</span><b>${s.mph}</b></button>`).reverse().join('');
+$('stops').innerHTML = S.map((x, i) => `<button type="button" data-go="${x.key}" style="top:${(i / LAST * 100).toFixed(2)}%"><span>${esc(STOPS[i].name)}</span></button>`).join('');
 
 /* ---------- drawing ---------- */
 const R = window.WakeScene && window.WakeScene(canvas, {small: phone()});
-let scale = Math.min(devicePixelRatio || 1, phone() ? 1.6 : 1.75), cur = -LEAD, vis = true, playing = 0, raf = 0, slow = 0, lastT = 0, time = 3, dist = 0, drag = false;
+let scale = Math.min(devicePixelRatio || 1, phone() ? 1.6 : 1.75), cur = -LEAD, vis = true, playing = 0, raf = 0, slow = 0, lastT = 0, time = 3, dist = 0, local = 0, who = '', drag = false;
 if (!R) document.documentElement.classList.add('still');
 const size = () => { let k = scale; const cw = canvas.clientWidth, ch = canvas.clientHeight, max = phone() ? 1.1e6 : 2.6e6; if (cw * ch * k * k > max) k = Math.sqrt(max / cw / ch); const w = Math.max(2, Math.round(cw * k)), h = Math.max(2, Math.round(ch * k)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h } };
 const span = () => run.offsetHeight - innerHeight, target = () => clamp(-run.getBoundingClientRect().top / Math.max(1, span())) * FULL - LEAD, topOf = p => run.offsetTop + (p + LEAD) / FULL * span();
 function paint() {
-  const p = clamp(cur, 0, LAST), lead = clamp((cur + LEAD) / LEAD), s = scene(p, time, dist, canvas.width < canvas.height, canvas.width / canvas.height, lead); R.draw(s); setStop(s.key);
-  const o = clamp(1 - (lead - .10) / .35), d = clamp((lead - .55) / .4); $('open').style.opacity = o; $('lever').style.opacity = d; $('lever').style.visibility = d < .02 ? 'hidden' : 'visible'; $('open').style.visibility = o < .02 ? 'hidden' : 'visible'; $('dash').style.opacity = d; $('dash').style.visibility = d < .02 ? 'hidden' : 'visible';
-  const k = s.h / LAST * 100; $('fill').style.height = k + '%'; $('knob').style.bottom = k + '%';
+  const p = clamp(cur, 0, LAST), lead = clamp((cur + LEAD) / LEAD), s = scene(p, time, dist, canvas.width < canvas.height, canvas.width / canvas.height, lead, calm ? STILL[who] ?? 0 : local); if (s.key !== who) { who = s.key; local = START[who] || 0 } R.draw(s); setStop(s.key);
+  const o = clamp(1 - (lead - .06) / .28), d = clamp((lead - .62) / .34); $('open').style.opacity = o; $('lever').style.opacity = d; $('lever').style.visibility = d < .02 ? 'hidden' : 'visible'; $('open').style.visibility = o < .02 ? 'hidden' : 'visible'; $('dash').style.opacity = d; $('dash').style.visibility = d < .02 ? 'hidden' : 'visible';
+  const k = s.h / LAST * 100; $('fill').style.height = k + '%'; $('knob').style.top = k + '%';
   const tk = $('trick'); if (tk.textContent !== s.trick && s.trick) tk.textContent = s.trick; tk.classList.toggle('on', !!s.trick && d > .9); return s;
 }
 function tick(t) {
   raf = 0; const real = t - lastT, dt = Math.min(50, real || 16); lastT = t;
-  if (playing) { const m = span(); playing += dt / 1000 * m / 46; scrollTo({top: run.offsetTop + Math.min(m, playing), behavior: 'instant'}); if (playing >= m) stopPlay() }
+  if (playing) { const m = span(); playing += dt / 1000 * m / 64; scrollTo({top: run.offsetTop + Math.min(m, playing), behavior: 'instant'}); if (playing >= m) stopPlay() }
   const g = target(), d = g - cur; cur = calm ? g : Math.abs(d) < .0006 ? g : cur + d * (1 - Math.exp(-dt / 140));
-  size(); if (!calm) time += dt / 1000; const s = paint(); if (!calm) dist += s.U * SLOW * dt / 1000;
+  size(); if (!calm) time += dt / 1000; const s = paint(); if (!calm) { dist += s.U * SLOW * dt / 1000; local += s.speed * SLOW * dt / 1000 }
   if (real > 30 && real < 400) { if (++slow > 20 && scale > .6) { scale = Math.max(.6, scale * .82); slow = 0 } } else slow = Math.max(0, slow - 1);
   if (vis && !document.hidden && (!calm || playing || cur !== g)) ask();
 }
 const ask = () => { if (!raf && R) raf = requestAnimationFrame(tick) };
-const stopPlay = () => { if (playing) { playing = 0; $('play').textContent = 'Push the throttle'; ask() } };
+const stopPlay = () => { if (playing) { playing = 0; $('play').textContent = 'Take the handle'; ask() } };
 const goTo = (p, smooth) => { stopPlay(); scrollTo({top: topOf(p), behavior: smooth && !calm ? 'smooth' : 'instant'}) };
 if (R) {
   new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) ask(); else stopPlay() }).observe(run);
-  addEventListener('scroll', () => { if (vis) ask() }, {passive: true}); addEventListener('resize', ask); document.addEventListener('visibilitychange', ask); document.fonts?.ready.then(() => { R.refresh(); ask() }); document.fonts?.load('600 expanded 100px Archivo', 'WAKE0123456789').then(() => { R.refresh(); ask() }).catch(() => { });
+  addEventListener('scroll', () => { if (vis) ask() }, {passive: true}); addEventListener('resize', ask); document.addEventListener('visibilitychange', ask); document.fonts?.ready.then(() => { R.refresh(); ask() }); document.fonts?.load('600 expanded 100px Archivo', 'WAKESURFOILTRICKSBOARDJUMPHW').then(() => { R.refresh(); ask() }).catch(() => { });
   for (const k of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(k, e => { if (playing && e.target.id !== 'play') stopPlay() }, {passive: true});
   $('play').addEventListener('click', () => { if (playing) return stopPlay(); playing = Math.max(1, scrollY - run.offsetTop); ask() });
-  const slot = $('slot'), pull = e => { const r = slot.getBoundingClientRect(); goTo(clamp((r.bottom - e.clientY) / r.height) * LAST) };
+  const slot = $('slot'), pull = e => { const r = slot.getBoundingClientRect(); goTo(clamp((e.clientY - r.top) / r.height) * LAST) };
   slot.addEventListener('pointerdown', e => { drag = true; slot.setPointerCapture(e.pointerId); pull(e); e.preventDefault() }); slot.addEventListener('pointermove', e => { if (drag) pull(e) }); for (const k of ['pointerup', 'pointercancel']) slot.addEventListener(k, () => { drag = false });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.add('still') });
   size(); cur = target(); ask();
-} else setStop('boats');
+  const ready = () => { if (R.prepare()) setTimeout(ready, 60) }; setTimeout(ready, 500);
+} else setStop('surf');
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'), tag = e.target.closest('[data-tag]');
   if (go) { const i = S.findIndex(x => x.key === go.dataset.go); if (R) goTo(i, Math.abs(i - cur) < 1.6); else setStop(go.dataset.go) }
   if (tag) { const s = $('sport'); s.value = tag.dataset.tag; s.dispatchEvent(new Event('change', {bubbles: true})); $('v-list').click(); $('calendar').scrollIntoView() }
   if (e.target.closest('[data-add]')) $('addev-btn')?.click();
 });
-window.WAKE_AT = (p, t) => { cur = p; time = t; dist = scene(clamp(p, 0, LAST), t, 0, false, 1).U * SLOW * t; size(); paint() }; /* for checking one moment */
+window.WAKE_AT = (p, d) => { cur = p; time = 3 + d * .37; dist = d; size(); paint(); local = d; STILL[who] = d; paint() }; /* for checking one moment */
 
 /* open the calendar on the first month that has events */
 { const f = EV.filter(e => e.start && e.end >= TODAY).map(e => e.start).sort()[0]; if (f && f.slice(0, 7) > TODAY.slice(0, 7)) API.showMonth(f.slice(0, 7)) }
