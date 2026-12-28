@@ -124,25 +124,28 @@ float st(float a,float b){float w=fwidth(b)*.8+1e-5;return smoothstep(a-w,a+w,b)
 float box(float a,float b){float R=.028;return min(min(a,b),R-length(max(R-vec2(a,b),0.)));}
 vec4 pad(vec4 c,vec2 p,float inn,float dir){float m=st(0.,inn);if(m<.002)return c;float g=dir<.5?abs(fract(p.x*58.)-.5):dir<1.5?abs(fract((p.x+abs(p.y)*.75)*50.)-.5):max(abs(fract((p.x+p.y)*36.)-.5),abs(fract((p.x-p.y)*36.)-.5));
  float fine=smoothstep(.9,.25,fwidth(p.x*58.)*2.),gr=mix(.72,smoothstep(.10,.34,g),fine);vec3 k=vec3(.030,.031,.034)*(.45+.55*gr);k=mix(k,vec3(.060),smoothstep(.009,.0,inn));return mix(c,vec4(k,.82),m);}
-vec4 paint(int k,float t,float e,float top,vec3 p){vec3 W=vec3(.80,.80,.79),B=vec3(.0085,.0090,.0105),R=vec3(.68,.020,.014),G=vec3(.17,.18,.195);float hw=(abs(p.z)+2e-6)/(abs(e)+1e-5),ed=hw-abs(p.z),z=abs(p.z);vec4 o=vec4(W,.04);vec3 c=W;
- float rail=1.-st(.010,ed);
- if(k==3){ /* wake surf: gloss white, a red blade that fades out toward the nose, a two-piece grip */
-  if(top>.5){float d=p.x+p.z*1.15;float fade=smoothstep(.44,-.20,p.x-p.z*.35);
-   float blade=st(-.02,p.z+.055-p.x*.16);c=mix(c,R,blade*fade);
-   c=mix(c,B,ln(p.z+.075-p.x*.16,.0055)*(1.-st(.80,t)));c=mix(c,B,ln(p.z+.092-p.x*.16,.0016)*(1.-st(.80,t)));c=mix(c,B,rail);o=vec4(c,.04);
-   o=pad(o,p.xz,box(min(t-.028-z*z*.5,.255-t+z*z*.9)*1.47,ed-.028),0.);o=pad(o,p.xz,box(min(t-.390+z*z*.9,.700-t-z*z*1.2)*1.47,min(ed-.040,z-.0035)),2.);}
-  else{c=mix(B,R,st(.0,p.z-.10+p.x*.3));c=mix(c,W,ln(p.z-.10+p.x*.3,.0035));c=mix(c,W,rail);o=vec4(c,.04);}}
- else if(k==4){ /* wakeboard: black and white cut on the diagonal, red base */
-  float d=p.x*.80+p.z*1.5;if(top>.5){c=mix(W,B,st(-.10,d));c=mix(c,G,st(-.10,d)*(1.-st(.06,d)));c=mix(c,W,ln(d-.075,.0045));c=mix(c,R,st(.36,d)*(1.-st(.40,d)));c=mix(c,B,ln(d+.13,.010));c=mix(c,B,ln(d+.17,.004));c=mix(c,R,rail);float q=length(vec2(abs(p.x)-.27,p.z));o=vec4(c,.05);o=pad(o,p.xz,box(.105-abs(abs(p.x)-.27),.100-z),0.);}
-  else{c=R;float a=abs(p.x);c=mix(c,B,st(.0,.10-abs(z-.0)-a*.13));c=mix(c,W,ln(.10-z-a*.13,.0035));c=mix(c,W,st(.625,a+z*.35));c=mix(c,B,rail);o=vec4(c,.04);}}
- else if(k==5){ /* slalom: satin graphite, white tip, one red stripe down the edge */
-  if(top>.5){c=mix(vec3(.026,.028,.032),vec3(.060,.064,.072),smoothstep(.0,1.,t));c=mix(c,W,st(.0,t-.735-p.z*.9));c=mix(c,R,st(.0,t-.700-p.z*.9)*(1.-st(.0,t-.722-p.z*.9)));c=mix(c,R,(1.-st(.018,ed))*step(0.,p.z));c=mix(c,W,(1.-st(.004,ed)));o=vec4(c,.13);o=pad(o,p.xz,box(min(t-.300,.455-t)*1.7,ed-.016),1.);o=pad(o,p.xz,box(min(t-.470,.640-t)*1.7,ed-.016),1.);}
-  else{c=W;c=mix(c,R,st(.0,t-.60-z));c=mix(c,B,ln(z-hw*.62,.0020));o=vec4(c,.04);}}
- else if(k==7){ /* jump: red, white and black, long and clean */
-  if(top>.5){c=mix(B,R,st(.0,t-.42-p.z*1.3));c=mix(c,W,st(.0,t-.405-p.z*1.3)*(1.-st(.0,t-.425-p.z*1.3)));c=mix(c,W,st(.0,t-.86-p.z*1.3));c=mix(c,W,1.-st(.006,ed));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.30,.40-t)*2.2,ed-.020),1.);}else{c=W;c=mix(c,R,st(.72,t));o=vec4(c,.04);}}
- else if(k==8){if(top>.5){c=mix(W,R,st(.0,t-.60-z));c=mix(c,B,st(.0,t-.86-z));c=mix(c,B,1.-st(.005,ed));o=vec4(c,.04);o=pad(o,p.xz,box(min(t-.40,.56-t)*1.7,ed-.012),0.);}else o=vec4(R,.04);}
- else{ /* foil: satin black, white shoulder, full grip */
-  if(top>.5){c=mix(B,W,1.-st(.030,ed+p.x*.05));c=mix(c,R,ln(ed+p.x*.05-.036,.0030));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.09,.485-t)*1.24,ed-.055),2.);o=pad(o,p.xz,box(min(t-.505,.86-t)*1.24,ed-.055),2.);}else{c=B;c=mix(c,W,st(.0,t-.70-z*.5));c=mix(c,R,st(.0,t-.68-z*.5)*(1.-st(.0,t-.70-z*.5)));o=vec4(c,.04);}}
+float bars(float x,float n,float w){float a=min(fwidth(x*n)*.8+1e-4,.25);return smoothstep(w+a,w-a,abs(fract(x*n)-.5));}
+vec4 paint(int k,float t,float e,float top,vec3 p){vec3 W=vec3(.80,.80,.79),B=vec3(.0085,.0090,.0105),G=vec3(.17,.18,.195),T=vec3(.012,.40,.37),R=vec3(.72,.030,.012),C=vec3(.008,.050,.52),I=vec3(.10,.46,.90);float hw=(abs(p.z)+2e-6)/(abs(e)+1e-5),ed=hw-abs(p.z),z=abs(p.z);vec4 o=vec4(W,.04);vec3 c=W;
+ float near=smoothstep(.0035,.0012,fwidth(p.x));
+ if(k==3){ /* wake surf: white deck, two big grip pads with a white arch between them, teal wings beside the front one */
+  if(top>.5){float f=min(t-.395-.05*cos(min(1.,z/.20)*1.57)+.03,.755-t-z*z*3.4),r=min(t-.035,.330-t-z*z*2.3);
+   float wing=st(.0,min(min(t-.455,.725-t-z*.10),ed-.014));c=mix(c,T,wing*st(.0,z-.10));c=mix(c,W,ln(ed-.014,.002));c=mix(c,G,st(.0,min(.20-t,ed-.012)));c=mix(c,B,1.-st(.0065,ed));o=vec4(c,.04);
+   float a=box(f*1.47,ed-.030-.05*smoothstep(.52,.80,t)),b=box(r*1.47,ed-.030);o=pad(o,p.xz,a,0.);o=pad(o,p.xz,b,0.);float in2=st(.012,max(a,b));
+   o=mix(o,vec4(T,.6),in2*bars(p.x,34.,.20)*(1.-st(.020,z))*near);vec2 g=fract(vec2(p.x*34.,p.z*34.))-.5;o=mix(o,vec4(W*.8,.6),in2*(1.-st(.13,length(g)))*st(.044,z)*(1.-st(.132,z))*near);}
+  else{float q=p.z*7.+sin(p.x*4.2)*1.2+sin(p.x*9.+p.z*8.)*.35;c=mix(c,T,bars(q,.62,.17));c=mix(c,vec3(.10,.62,.58),bars(q+.12,.62,.05));c=mix(c,B,1.-st(.030,z));c=mix(c,B,1.-st(.006,ed));o=vec4(c,.04);}}
+ else if(k==4){ /* wakeboard: black, with cobalt blocks running to ice blue along the length; squared tips */
+  float l=(p.z/.215+1.)*2.5;float id=floor(l);float n=fract(sin(id*12.9)*43.7);vec3 em=mix(C,I,smoothstep(-.55,.60,p.x+n*.2-.1));float cut=st(.0,.46-n*.26-abs(p.x+(n-.5)*.34));float gap=st(.045,.5-abs(fract(l)-.5));
+  if(top>.5){c=mix(B,em*mix(1.,.10,smoothstep(.10,.62,abs(p.x-.05))),cut*gap);c=mix(c,W,ln(abs(p.x)-.595,.0018)*st(.02,ed));c=mix(c,G,1.-st(.007,ed));o=vec4(c,.05);o=pad(o,p.xz,box(.100-abs(abs(p.x)-.27),.082-z),0.);}
+  else{c=mix(B,em,st(.0,.42-abs(p.x)-z*.4));c=mix(c,B,st(.0,.30-abs(p.x)-z*.5));c=mix(c,W,ln(.36-abs(p.x)-z*.45,.0045));c=mix(c,W,st(.63,abs(p.x)));c=mix(c,B,1.-st(.008,ed));o=vec4(c,.04);}}
+ else if(k==5){ /* slalom: white, with one black contour that pinches in behind the feet; charcoal base */
+  if(top>.5){float w=hw*mix(.70,.30,smoothstep(.40,.30,t)*smoothstep(.16,.26,t))*smoothstep(.02,.05,t);float a=ln(z-w,.0017)*st(.0,.76-t)*st(.05,t);c=mix(c,vec3(.52,.54,.57),st(.0,w-z)*st(.0,.76-t));c=mix(c,B,a);c=mix(c,B,ln(t-.76,.0011)*(1.-st(hw*.70,z)));c=mix(c,R,st(.0,t-.925-z*.3));c=mix(c,B,1.-st(.0035,ed));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.385,.520-t)*1.7,hw*.66-z),1.);o=pad(o,p.xz,box(min(t-.535,.670-t)*1.7,hw*.66-z),1.);}
+  else{c=mix(vec3(.020,.022,.026),vec3(.050,.053,.060),t);c=mix(c,mix(C,I,smoothstep(.50,.95,t)),st(.0,min(t-.46,.90-t))*bars(p.x,30.,.10+.38*smoothstep(.46,.86,t)));c=mix(c,W,ln(z-hw*.66,.0016));o=vec4(c,.05);}}
+ else if(k==7){ /* jump: black, with a cobalt fade broken into fine lines */
+  vec3 em=mix(C,I,smoothstep(.42,.85,t));if(top>.5){c=mix(B,em,st(.0,min(t-.44,.80-t))*bars(p.x,26.,.06+.44*smoothstep(.44,.72,t)));c=mix(c,W,ln(t-.815,.003));c=mix(c,G,1.-st(.005,ed));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.35,.50-t)*2.2,hw*.80-z),1.);}else{c=mix(B,em,bars(p.x,26.,.05+.46*smoothstep(.30,.78,t))*st(.24,t));c=mix(c,W,st(.86,t));o=vec4(c,.04);}}
+ else if(k==8){if(top>.5){c=mix(c,B,ln(z-hw*.62,.0017)*st(.0,.80-t));c=mix(c,T,st(.80,t));c=mix(c,B,ln(t-.80,.003));c=mix(c,B,1.-st(.0035,ed));o=vec4(c,.04);o=pad(o,p.xz,box(min(t-.40,.58-t)*1.7,hw*.80-z),0.);}else{c=mix(T,B,1.-st(.55,t));o=vec4(c,.04);}}
+ else{ /* foil: black grip from end to end, two white arches, white rail */
+  if(top>.5){c=mix(B,W,1.-st(.022,ed));c=mix(c,T,ln(ed-.024,.0022));o=vec4(c,.05);o=pad(o,p.xz,box(min(t-.045,.86-t-z*z*1.3)*1.24,ed-.034),2.);float a=abs(t-.47-z*.42),b=abs(t-.36-z*.42);float in2=st(.010,min(min(t-.045,.86-t-z*z*1.3)*1.24,ed-.034));o=mix(o,vec4(W,.35),in2*max(1.-st(.017,a),1.-st(.007,b)));}
+  else{c=mix(W,B,1.-st(.085,z));c=mix(c,T,ln(z-.105,.0028));c=mix(c,B,1.-st(.010,ed));o=vec4(c,.04);}}
  return o;}
 /* the light a polished surface sees: the lake at dawn, one long lamp above and one low behind the camera */
 vec3 studio(vec3 r,float g){vec3 c=r.y>=0.?sky(r,0.):sky(vec3(r.x,-r.y,r.z),0.)*(.10+.5*pow(1.-min(1.,-r.y),5.));float s=.03+g*.5;
@@ -152,9 +155,9 @@ vec3 studio(vec3 r,float g){vec3 c=r.y>=0.?sky(r,0.):sky(vec3(r.x,-r.y,r.z),0.)*
  return c;}
 void main(){if(uFlip<0.&&vP.y<-.02)discard;vec3 e=vec3(uEye.x,uEye.y*uFlip,uEye.z);vec3 n=normalize(vN),v=normalize(e-vP);if(dot(n,v)<0.)n=-n;vec4 m=vM;if(m.a>2.)m=paint(int(m.a+.5),m.x,m.y,m.z,vR);vec3 a=m.rgb;float g=m.a;
  float nv=max(dot(n,v),0.);vec3 r=reflect(-v,n);float f=pow(1.-nv,5.);bool metal=g<.03||(g>.2&&g<.24);
- vec3 en=studio(r,g);float key=max(dot(n,normalize(vec3(-.25,.78,.18))),0.),fill=max(dot(n,normalize(vec3(.62,.34,.70))),0.);
+ vec3 en=studio(r,g);en=mix(en,dot(en,vec3(.3,.59,.11))*vec3(.92,.98,1.07),.78);float key=max(dot(n,normalize(vec3(-.25,.78,.18))),0.),fill=max(dot(n,normalize(vec3(.62,.34,.70))),0.);
  vec3 d=a*(key*.92+fill*.42+.10+.12*(.5+.5*n.y));float F=.045+.955*f;
- vec3 c=metal?a*en*1.1+f*en*.25:d+en*F*(1.-g*.9);c*=.80;c+=vec3(1.,.80,.55)*(pow(max(dot(r,uSun),0.),mix(420.,30.,min(1.,g*1.2)))*mix(5.,.12,min(1.,g*1.2))+f*pow(max(dot(-v,uSun),0.),3.)*1.0*(1.-min(1.,g*1.15)));if(uFlip<0.)c*=.72;
+ vec3 c=metal?a*en*1.1+f*en*.25:d+en*F*(1.-g*.9);c*=.80;c+=vec3(1.,.93,.84)*(pow(max(dot(r,uSun),0.),mix(420.,30.,min(1.,g*1.2)))*mix(5.,.12,min(1.,g*1.2))+f*pow(max(dot(-v,uSun),0.),3.)*1.0*(1.-min(1.,g*1.15)));if(uFlip<0.)c*=.72;
  /* water beads and a wet line near the surface */
  o=vec4(uRaw>.5?c:tone(c),1.);}`;
 /* the wall of water off an edge: every drop leaves the ski at the same moment and flies its own arc, so the wall is one thin sheet of threads */
