@@ -1,0 +1,48 @@
+/* The boards. Every one is an original, unbranded design built from outline, rocker and thickness, in meters. x runs tail to nose, y is up, z is across.
+   `skin` picks the finish in tube.js. */
+window.SURF_BOARDS = (() => {
+'use strict';
+const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.max(0, Math.min(1, v)), IN = .0254, FT = .3048;
+/* half width along the board from a few measured points: smooth between them, square root at the ends so nose and tail close like a real outline */
+const spline = (P, t) => { let i = 0; while (i < P.length - 2 && t > P[i + 1][0]) i++; const p = k => P[Math.max(0, Math.min(P.length - 1, k))], a = p(i), b = p(i + 1), h = b[0] - a[0] || 1, m = (q, r) => (r[1] - q[1]) / ((r[0] - q[0]) || 1), ma = i ? m(p(i - 1), b) : m(a, b), mb = i + 2 < P.length ? m(a, p(i + 2)) : m(a, b), s = (t - a[0]) / h, s2 = s * s, s3 = s2 * s; return (2 * s3 - 3 * s2 + 1) * a[1] + (s3 - 2 * s2 + s) * h * ma + (-2 * s3 + 3 * s2) * b[1] + (s3 - s2) * h * mb };
+const D = {
+  short: {skin: 1, len: 6 * FT + 0 * IN, w: 18.75 * IN, th: 2.35 * IN, tr: .055, nr: .125, out: [[0, .30], [.02, .37], [.10, .60], [.25, .84], [.42, .985], [.52, 1], [.68, .92], [.82, .68], [.92, .38], [.975, .175], [1, .07]], nose: .02, tail: 'squash', fins: 'three', vee: .35},
+  log: {skin: 2, len: 9 * FT + 6 * IN, w: 23 * IN, th: 3 * IN, tr: .10, nr: .105, out: [[0, .40], [.03, .46], [.12, .64], [.30, .88], [.50, 1], [.66, .985], [.82, .87], [.90, .76], [1, .58]], nose: .075, tail: 'square', fins: 'single', vee: .1},
+  gun: {skin: 3, len: 10 * FT + 2 * IN, w: 20.75 * IN, th: 3.5 * IN, tr: .15, nr: .29, out: [[0, 0], [.02, .10], [.10, .40], [.25, .76], [.42, .96], [.55, 1], [.70, .90], [.84, .60], [.94, .27], [1, .06]], nose: .015, tail: 'pin', fins: 'four', vee: .3},
+  body: {skin: 4, len: 42 * IN, w: 22 * IN, th: 2.1 * IN, tr: .005, nr: .055, out: [[0, .80], [.15, .88], [.35, .97], [.55, 1], [.75, .95], [.90, .74], [1, .56]], nose: 0, tail: 'crescent', fins: '', vee: .1, box: 1},
+  sup: {skin: 5, len: 7 * FT + 10 * IN, w: 28 * IN, th: 3.9 * IN, tr: .07, nr: .15, out: [[0, .34], [.02, .42], [.10, .66], [.28, .93], [.45, 1], [.62, .95], [.80, .74], [.92, .45], [1, .20]], nose: .035, tail: 'squash', fins: 'three', vee: .3},
+  foil: {skin: 6, len: 4 * FT + 8 * IN, w: 19.5 * IN, th: 3.1 * IN, tr: .045, nr: .07, out: [[0, .56], [.03, .64], [.15, .86], [.40, 1], [.62, .98], [.82, .82], [.93, .58], [1, .36]], nose: .05, tail: 'square', fins: 'foil', vee: .1, box: .6},
+  para: {skin: 7, len: 7 * FT + 4 * IN, w: 22.5 * IN, th: 3.1 * IN, tr: .06, nr: .13, out: [[0, .26], [.02, .36], [.12, .64], [.30, .92], [.48, 1], [.64, .96], [.80, .80], [.92, .54], [1, .30]], nose: .05, tail: 'round', fins: 'three', vee: .3, straps: 1}
+};
+function build(k) {
+  const d = D[k], P = [], I = [], NS = 84, NR = 40, L = d.len, hw = d.w / 2; /* position 3, normal 3, paint 4: skin, t, side, top */
+  const width = t => { let v = Math.max(0, spline(d.out, t)); if (d.nose !== 0) { const e = clamp((1 - t) / (d.nose || .03)); v *= Math.sqrt(e * (2 - e)) } if (d.tail === 'pin' || d.tail === 'round') { const e = clamp(t / .03); v *= Math.sqrt(e * (2 - e)) } return Math.max(v, .004) * hw };
+  const rock = t => t < .42 ? d.tr * Math.pow((.42 - t) / .42, 2.1) : d.nr * Math.pow((t - .42) / .58, 2.6), foil = t => d.th * (d.box ? .86 + .14 * Math.sin(Math.PI * clamp(t)) : Math.pow(Math.max(.0, Math.sin(Math.PI * Math.pow(clamp(t * .985 + .012), .93))), .42) * (.62 + .38 * Math.sin(Math.PI * t)));
+  const pt = (i, j) => { const t0 = i / NS, t = .5 - .5 * Math.cos(Math.PI * t0), w = width(t), h = Math.max(.007, foil(t) * (1 - .55 * clamp((t - .96) / .04))), a = j / NR * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), sh = d.box === 1 ? .28 : sa > 0 ? .78 : .50;
+    const z = Math.sign(ca) * Math.pow(Math.abs(ca), sa > 0 ? .62 : .46) * w, q = clamp(Math.abs(z) / w), top = sa >= 0; let y = top ? h * (.38 + .62 * Math.pow(Math.abs(sa), sh)) : h * .38 * (1 - Math.pow(Math.abs(sa), .55)); if (!top) y += d.vee * .012 * (1 - Math.pow(q, 2)) * Math.sin(Math.PI * t) * 1.2;
+    let x = t * L; if (d.tail === 'crescent') x += .035 * (1 - q * q) * clamp(1 - t / .10); if (d.tail === 'squash') x += -.022 * (1 - q * q * q) * clamp(1 - t / .06) + .01; return [x - L * .42, y + rock(t), z, t, q * Math.sign(z), top ? 1 : 0] };
+  const add = (ring, cols, rows, skin, aux) => { const o = P.length / 10, G = []; for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) G.push(ring(i, j)); const g = (i, j) => G[Math.max(0, Math.min(rows - 1, i)) * cols + (j + cols) % cols];
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const p = g(i, j), a = g(i + 1, j), b = g(i - 1, j), c = g(i, j + 1), e = g(i, j - 1), u = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], v = [c[0] - e[0], c[1] - e[1], c[2] - e[2]]; let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; P.push(p[0], p[1], p[2], n[0] / l, n[1] / l, n[2] / l, skin, ...(aux || [p[3], p[4], p[5]])); if (i + 1 < rows) { const A = o + i * cols + j, B = o + i * cols + (j + 1) % cols, C = A + cols, E = B + cols; I.push(A, C, B, B, C, E) } } };
+  add(pt, NR, NS + 1, d.skin);
+  /* close the tail */
+  { const o = P.length / 10, c = pt(0, 0), m = [0, 0, 0]; for (let j = 0; j < NR; j++) { const p = pt(0, j); P.push(p[0], p[1], p[2], -1, 0, 0, d.skin, 0, p[4], p[5]); m[0] += p[0] / NR; m[1] += p[1] / NR } P.push(m[0], m[1], 0, -1, 0, 0, d.skin, 0, 0, 1); for (let j = 0; j < NR; j++) I.push(o + j, o + (j + 1) % NR, o + NR) }
+  /* a thin blade: root line, tip line, swept, with a rounded front edge. Used for fins and wings */
+  const blade = (f, rows, skin, tone) => add((i, j) => { const s = i / (rows - 1), [o, chord, thick, X, Y] = f(s), a = j / 20 * Math.PI * 2, x = .5 - .5 * Math.cos(a), y = Math.sin(a) * Math.pow(Math.max(0, x < .5 ? 1 : 1), 1) * (1 - Math.abs(x - .35) * .5); return [o[0] + X[0] * (x - .5) * chord + Y[0] * y * thick, o[1] + X[1] * (x - .5) * chord + Y[1] * y * thick, o[2] + X[2] * (x - .5) * chord + Y[2] * y * thick, s, 0, 0] }, 20, rows, skin, [tone, 0, 0]);
+  const fin = (x, z, h, base, rake, cant, toe, tone) => { const y0 = rock((x + L * .42) / L) + .004, sg = Math.sign(z); blade(s => [[x - rake * Math.pow(s, 1.5) * h, y0 - h * s, z + sg * cant * h * s], base * (1 - .80 * Math.pow(s, 1.9)) + .004, .0042 * (1 - s * .7), [Math.cos(toe * sg), 0, -Math.sin(toe * sg)], [Math.sin(toe * sg), 0, Math.cos(toe * sg)]], 14, 10, tone) };
+  const T = t => t * L - L * .42;
+  if (d.fins === 'three') { const s = d.w / 19 / IN; fin(T(.158), hw * .60, .115, .112, .72, .12, .06, 0); fin(T(.158), -hw * .60, .115, .112, .72, .12, .06, 0); fin(T(.048), 0.0001, .113, .108, .72, 0, 0, 0) }
+  if (d.fins === 'four') for (const z of [1, -1]) { fin(T(.125), z * hw * .46, .125, .118, .7, .12, .05, 0); fin(T(.062), z * hw * .27, .105, .10, .7, .10, .03, 0) }
+  if (d.fins === 'single') fin(T(.075), .0001, .235, .18, .78, 0, 0, 1);
+  if (d.fins === 'foil') { const mx = T(.30), H = .78, y0 = .012; blade(s => [[mx, y0 - H * s, 0], .115 - .012 * s, .0075, [1, 0, 0], [0, 0, 1]], 12, 10, 0);
+    add((i, j) => { const s = i / 20, a = j / 14 * Math.PI * 2, r = .0135 * Math.sqrt(Math.max(.02, Math.sin(Math.PI * clamp(s * .94 + .03)))); return [mx + .13 - .66 * s, y0 - H + Math.sin(a) * r, Math.cos(a) * r, s, 0, 0] }, 14, 21, 10, [0, 0, 0]);
+    blade(s => { const z = s * 2 - 1, e = Math.sqrt(Math.max(.012, 1 - Math.pow(Math.abs(z), 2.4))); return [[mx + .085 - .075 * z * z, y0 - H - .008 - .045 * z * z, z * .47], .135 * e, .0085 * e, [1, .03, 0], [0, 1, 0]] }, 40, 10, 2);
+    blade(s => { const z = s * 2 - 1, e = Math.sqrt(Math.max(.012, 1 - Math.pow(Math.abs(z), 2.4))); return [[mx - .50 - .03 * z * z, y0 - H + .006 + .02 * z * z, z * .19], .062 * e, .0045 * e, [1, 0, 0], [0, 1, 0]] }, 24, 10, 2) }
+  const tube = (pts, r, tone) => add((i, j) => { const n = pts.length, p = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...t), T = t.map(v => v / l), up = Math.abs(T[1]) > .9 ? [1, 0, 0] : [0, 1, 0]; let s = [T[1] * up[2] - T[2] * up[1], T[2] * up[0] - T[0] * up[2], T[0] * up[1] - T[1] * up[0]]; const m = Math.hypot(...s); s = s.map(v => v / m); const u = [s[1] * T[2] - s[2] * T[1], s[2] * T[0] - s[0] * T[2], s[0] * T[1] - s[1] * T[0]], q = j / 12 * Math.PI * 2, R = typeof r === 'function' ? r(i / (n - 1)) : r; return [p[0] + (s[0] * Math.cos(q) + u[0] * Math.sin(q)) * R, p[1] + (s[1] * Math.cos(q) + u[1] * Math.sin(q)) * R, p[2] + (s[2] * Math.cos(q) + u[2] * Math.sin(q)) * R, 0, 0, 0] }, 12, pts.length, 10, [tone, 0, 0]);
+  const deck = t => rock(t) + foil(t);
+  if (d.straps) for (const z of [1, -1]) { const pts = []; for (let i = 0; i <= 18; i++) { const a = i / 18 * Math.PI; pts.push([T(.70) - .075 * Math.cos(a), deck(.70) - .006 + .052 * Math.sin(a), z * hw * .58]) } tube(pts, .0115, 0) }
+  if (k === 'sup') { /* the paddle rests along the deck */ const pts = [], y = deck(.5) + .022; for (let i = 0; i <= 24; i++) { const s = i / 24; pts.push([T(.10) + s * 1.62, y + .012, .06 + s * .10]) } tube(pts, .0135, 0); tube([[T(.10) - .02, y + .012, .0], [T(.10) - .012, y + .012, .06], [T(.10) - .02, y + .012, .115]], .015, 0);
+    blade(s => { const e = Math.sqrt(Math.max(.03, 1 - Math.pow(Math.abs(s * 2 - 1.05), 2.6))); return [[T(.10) + 1.60 + s * .40, y + .014 + s * .03, .16 + s * .025], .185 * e * (.72 + .28 * s), .0055, [0, 0, 1], [0, 1, 0]] }, 24, 10, 2) }
+  return {v: new Float32Array(P), i: new Uint16Array(I), len: L, hw};
+}
+return {D, build};
+})();
