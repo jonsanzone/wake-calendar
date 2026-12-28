@@ -12,7 +12,6 @@ window.LINEUP_PAGE = {
 window.WAKE_STOPS = [
   { key: 'surf', name: 'Wake surf', tag: 'Wake surf', text: 'No rope. White wash on one side, a clean hollow wall on the other, and a wave that never reaches the shore.' },
   { key: 'foil', name: 'Foil', tag: 'Foil', text: 'The board flies above the water. A wing below it turns the smallest wave into lift.' },
-  { key: 'trick', name: 'Tricks', tag: 'Water ski', next: 'Next water ski events', text: 'One short, finless ski and two passes of twenty seconds. Turns, flips and spins off the wake.' },
   { key: 'wakeboard', name: 'Wakeboard', tag: 'Wakeboard', text: 'Two ramps of water, peeling white along the top. Leave from one, land past the other.' },
   { key: 'slalom', name: 'Slalom', tag: 'Water ski', next: 'Next water ski events', text: 'Six buoys, one ski, and a wall of water thrown up at every turn. Then the rope gets shorter.' },
   { key: 'jump', name: 'Jump', tag: 'Water ski', next: 'Next water ski events', text: 'Swing wide, cut across both wakes, hit the ramp. The best fly more than 200 feet.' },

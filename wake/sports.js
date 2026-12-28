@@ -8,13 +8,12 @@ const {mixn, clamp, sm} = window.WAKE_KIT, TAU = Math.PI * 2, G = 9.81, SLOW = .
    lip how far the top throws over the face · brk where it starts to break · win back, front and half width of the water that is worked out in detail
    cam [turn, tilt, distance, x, y, z, lens], from the board, and the same for phones · follow: how much the camera moves sideways with the board */
 const S = [
-  {key: 'surf', word: 'WAKE SURF', rx: -4.7, mph: 11, tr: .06, va: 1.18, tan: 0.2, w0: 1.15, vl: 8.5, sI: 1.0, sO: 1.7, surf: 1, crest: 0, wash: 0, ww: .85, lip: 0.42, brk: 7.0, rip: .30, back: 34, half: 9, cam: [58, 12, 5.0, -1.3, .40, .5, 42], ph: [66, 15, 7.6, -1.0, .5, .5, 44], follow: .25, pf: .6, off: -3.6, side: 1.0, size: .60},
-  {key: 'foil', word: 'FOIL', rx: -12, mph: 12, tr: .34, va: 0.34, tan: .19, w0: 1.15, vl: 16, sI: .7, sO: 1.3, surf: 0, crest: 0.35, wash: 0.8, ww: 0.35, lip: 0, brk: 3.6, rip: .30, back: 44, half: 10, cam: [44, 6, 4.0, -.5, .30, 0, 38], ph: [48, 9, 7.0, 0, .4, 0, 38], follow: .8, off: 4.5, side: -1.6, size: .66},
-  {key: 'trick', word: 'TRICKS', rx: -13, mph: 18, tr: .03, va: 0.34, tan: 0.095, w0: 0.75, vl: 34, sI: .42, sO: 1.0, surf: 0, crest: 0.8, wash: 1, ww: 0.62, lip: 0, brk: 4.6, rip: .40, back: 46, half: 10, cam: [52, 14, 4.2, -.8, .25, 0, 38], ph: [64, 21, 7.8, -.8, .3, 0, 40], follow: .7, off: 4.2, side: -1.3, size: .7},
-  {key: 'wakeboard', word: 'WAKEBOARD', rx: -21, mph: 23, tr: .03, va: 0.66, tan: 0.095, w0: 0.85, vl: 42, sI: .46, sO: 1.35, surf: 0, crest: 1, wash: 1, ww: 0.95, lip: 0, brk: 6.2, rip: .45, back: 58, half: 13, cam: [62, 9, 6.2, -1.0, .60, 0, 42], ph: [78, 15, 12.5, -2.0, .8, 0, 46], follow: .66, pf: .8, off: 6, side: -1.7, size: .7},
-  {key: 'slalom', word: 'SLALOM', rx: -22, mph: 36, tr: 0, va: .13, tan: .06, w0: .95, vl: 50, sI: .34, sO: .8, surf: 0, crest: 0.55, wash: 0.8, ww: 0.22, lip: 0, brk: 5, rip: .55, back: 62, half: 17, cam: [52, 8, 9.0, -3.2, .75, 0, 42], ph: [72, 15, 15, -3.2, .5, -.6, 46], follow: .82, pf: 0.96, off: 9, side: -2.2, size: .62},
+  {key: 'surf', word: 'WAKE SURF', rx: -4.7, mph: 11, tr: .06, va: 1.18, tan: 0.2, w0: 1.15, vl: 8.5, sI: 1.0, sO: 1.7, surf: 1, crest: 0, wash: 0, ww: .85, lip: 0.42, brk: 7.0, rip: .30, back: 34, half: 9, cam: [60, 10, 3.9, -1.0, .52, .35, 44], ph: [66, 13, 6.2, -.8, .55, .4, 44], follow: .25, pf: .6, off: -3.6, side: 1.0, size: .60},
+  {key: 'foil', word: 'FOIL', rx: -12, mph: 12, tr: .34, va: 0.34, tan: .19, w0: 1.15, vl: 16, sI: .7, sO: 1.3, surf: 0, crest: 0.35, wash: 0.8, ww: 0.35, lip: 0, brk: 3.6, rip: .30, back: 44, half: 10, cam: [46, 7, 3.2, -.35, .32, 0, 40], ph: [52, 9, 5.2, 0, .4, 0, 40], follow: .8, off: 4.5, side: -1.6, size: .66},
+  {key: 'wakeboard', word: 'WAKEBOARD', rx: -21, mph: 23, tr: .03, va: 0.66, tan: 0.095, w0: 0.85, vl: 42, sI: .46, sO: 1.35, surf: 0, crest: 1, wash: 1, ww: 0.95, lip: 0, brk: 6.2, rip: .45, back: 58, half: 13, cam: [62, 8, 4.8, -.8, .55, 0, 44], ph: [76, 13, 9.0, -1.2, .7, 0, 46], follow: 0.82, pf: .97, off: 6, side: -1.7, size: .7},
+  {key: 'slalom', word: 'SLALOM', rx: -22, mph: 36, tr: 0, va: .13, tan: .06, w0: .95, vl: 50, sI: .34, sO: .8, surf: 0, crest: 0.55, wash: 0.8, ww: 0.22, lip: 0, brk: 5, rip: .55, back: 62, half: 17, cam: [52, 7, 7.0, -2.6, .85, 0, 46], ph: [72, 15, 15, -3.2, .5, -.6, 46], follow: .82, pf: 0.96, off: 9, side: -2.2, size: .62},
   {key: 'jump', word: 'JUMP', rx: -32, mph: 35, tr: 0, va: .13, tan: .06, w0: .95, vl: 50, sI: .34, sO: .8, surf: 0, crest: 0.55, wash: 0.8, ww: 0.22, lip: 0, brk: 5, rip: .55, back: 74, half: 17, cam: [62, 5, 6.0, -.4, .75, 0, 42], ph: [78, 8, 11, .2, .8, 0, 46], follow: .92, off: 7, side: 3.0, size: .56},
-  {key: 'show', word: 'SHOW SKI', rx: -20, mph: 24, tr: .03, va: .26, tan: .10, w0: 1.6, vl: 40, sI: .44, sO: 1.0, surf: 0, crest: 0.8, wash: 1, ww: 0.5, lip: 0, brk: 6, rip: .45, back: 56, half: 13, cam: [52, 11, 7.4, -.9, .35, 0, 36], ph: [72, 16, 12.5, -.9, .3, .3, 42], follow: 0, off: 6, side: 2.0, size: .56},
+  {key: 'show', word: 'SHOW SKI', rx: -20, mph: 24, tr: .03, va: .26, tan: .10, w0: 1.6, vl: 40, sI: .44, sO: 1.0, surf: 0, crest: 0.8, wash: 1, ww: 0.5, lip: 0, brk: 6, rip: .45, back: 56, half: 13, cam: [52, 9, 5.6, -.7, .30, 0, 40], ph: [72, 16, 12.5, -.9, .3, .3, 42], follow: 0, off: 6, side: 2.0, size: .56},
   {key: 'dock', word: 'BOAT SHOWS', rx: -20, mph: 0, tr: 0, va: 0, tan: .1, w0: 1, vl: 40, sI: .5, sO: 1, surf: 0, crest: 0, wash: 0, ww: .6, lip: 0, brk: 9, rip: .05, back: 40, half: 9, cam: [-24, 7, 3.2, .3, .1, 0, 34], ph: [-24, 9, 4.4, .2, .1, 0, 38], follow: 0, off: 0, side: 0, size: .7}
 ];
 /* the first picture: the handle floating on still water */
@@ -37,20 +36,18 @@ const JUMP = {per: 168, lip: 74, fly: 42, top: 5.2, z: -7.5};
 const bump = (t, a, b) => sm((t - a) / (b - a)), hump = (t, a, b, c, d) => bump(t, a, b) * (1 - bump(t, c, d));
 const LINE = {
   /* pump along the face, climb to the lip, snap, drop back into the pocket */
-  surf: s => { const t = wrap(s, 24), up = hump(t, 9, 12.5, 13, 17); return {z: 1.02 + Math.sin(s * TAU / 8) * .10 * (1 - up) - up * .52 + hump(t, 6.5, 8.6, 9.2, 11.4) * .25, y: 0, t, up, l: .05, r: .05 + hump(t, 12, 13, 13.2, 15) * .4, k: .34} },
+  surf: s => { const t = wrap(s, 24), up = hump(t, 9, 12.5, 13, 17); return {z: 1.02 + Math.sin(s * TAU / 8) * .10 * (1 - up) - up * .52 + hump(t, 6.5, 8.6, 9.2, 11.4) * .25, y: 0, t, up, l: .05, r: .05 + hump(t, 12, 13, 13.2, 15) * .4, k: .22} },
   foil: s => ({z: Math.sin(s * .115) * 1.9, y: 0, l: .03, r: .03, k: .45, bend: -Math.sin(s * .115)}),
-  /* a full turn on the water, then a flip */
-  trick: s => { const n = 15, i = wrap(Math.floor(s / n), 2), t = wrap(s, n) / n, yaw = i ? 0 : bump(t, .18, .84) * TAU, air = i ? clamp((t - .22) / .54) : 0, y = Math.sin(air * Math.PI) * 1.05, w = .12 + .30 * Math.abs(Math.sin(yaw)) + (i ? hump(t, .74, .76, .78, .95) * .7 : 0); return {z: Math.sin(s * .105) * 1.0, y, i, t, yaw, air, l: w, r: w, k: y > .06 ? 0 : .8} },
   /* cut out, load the edge, leave the lip, clear both wakes */
   wakeboard: (s, q) => { const A = 7.6, per = 72, ph = s / per * TAU, z = A * Math.cos(ph), v = -Math.sin(ph), w = q.w0 - q.tan * q.rx + .25, out = Math.abs(z) > w, dir = Math.sign(v) || 1, u = clamp((w + z * dir) / 2 / w), up = out ? 0 : Math.sin(u * Math.PI), away = z * v > 0, land = out && away ? Math.exp(-(Math.abs(z) - w) / 1.0) : 0, dig = out && !away ? sm(1 - (Math.abs(z) - w) / 3.5) : 0, turn = Math.pow(Math.abs(Math.cos(ph)), 6), o = .18 + land * 1.5 + dig * .9 + turn * .7;
-    return {z, fan: up ? 0 : Math.sign(z) * Math.max(dig, turn * .75) * .42, y: up * 2.3, u: out ? -1 : u, dir, kind: dir > 0 ? 1 : 0, ph, land, dig, l: z < 0 ? o : .16 + land * .8, r: z > 0 ? o : .16 + land * .8, k: up > .10 ? 0 : 1} },
+    return {z, y: up * 2.3, u: out ? -1 : u, dir, kind: dir > 0 ? 1 : 0, ph, land, dig, l: z < 0 ? o : .16 + land * .8, r: z > 0 ? o : .16 + land * .8, k: up > .10 ? 0 : .72} },
   slalom: s => { const A = 11.4, ph = s / 60 * TAU, z = A * (Math.cos(ph) * 1.06 - Math.cos(3 * ph) * .06), late = Math.cos(ph - .42), o = .13 + .42 * Math.pow(Math.abs(late), 5), i = .12, wall = Math.cos(ph + .10); return {z, y: 0, ph, fan: Math.sign(wall) * Math.pow(clamp((Math.abs(wall) - .22) / .78), .8), l: late < 0 ? o : i, r: late > 0 ? o : i, k: 1} },
   jump: s => { const t = wrap(s, JUMP.per), J = JUMP, z = keys([[0, 1.5], [36, 11.5], [J.lip, J.z], [J.lip + J.fly, J.z - 2.5], [150, 1.5], [J.per, 1.5]], t), f = (t - J.lip) / J.fly, on = clamp((t - J.lip + 6.2) / 6.2), y = f >= 0 && f < 1 ? 1.68 * (1 - f) + J.top * 4 * f * (1 - f) : t < J.lip && t > J.lip - 6.2 ? on * 1.68 : 0, land = f >= 1 ? Math.exp(-(t - J.lip - J.fly) / 5) : 0, cut = t < J.lip - 6 ? sm((t - 30) / 12) * sm((J.lip - t) / 20) : 0; return {z, fan: y > .02 ? 0 : cut * .55, y, t, f, on, l: .32 + land * 2.4 + cut * .3, r: .32 + land * 2.4 + cut * 1.2, k: y > .02 ? 0 : 1} },
   show: s => ({z: 0, y: 0, l: .17, r: .17, k: .9})
 };
 const COPIES = {show: [-1.65, -.55, .55, 1.65]};
 
-/* p runs from 0 (wake surf) to 7 (boat shows). lead runs 0 to 1 from the first picture to the first sport. s is how far this board has gone. */
+/* p runs from 0 (wake surf) to 6 (boat shows). lead runs 0 to 1 from the first picture to the first sport. s is how far this board has gone. */
 function scene(p, time, dist, narrow, aspect, lead = 1, s = dist) {
   const h = hold(p), i = Math.min(LAST - 1, Math.floor(h)), f = h - i, L = sm((lead - .25) / .75), near = S[Math.round(h)], q = {};
   for (const k of NUM) q[k] = mixn(OPEN[k], mixn(S[i][k], S[i + 1][k], f), L);
@@ -72,7 +69,6 @@ function scene(p, time, dist, narrow, aspect, lead = 1, s = dist) {
         /* the lip throwing, and the mist off it */
         const lz = top(q.brk + 1.5); drops([-(q.brk + 1.0), 1.05, lz + .3], [-.6, 1.5, .9], .5, .9, .75, .35, 1.3); drops([-(q.brk + 3), .8, top(q.brk + 3) + .3], [-.6, 1.9, .7], .45, 1.3, .8, .6, 2.0); break }
       case 'foil': { const lift = .5 + .5 * Math.sin(s * 1.1); put('foil', ground + .50 + lift * .16, yaw, P.bend * .46 + .10, .05 + Math.cos(s * 1.1) * .07); drops([x - .16, ground + .01, P.z], [-.3, .8, 0], .20, .3, .4, .02, .05); break }
-      case 'trick': { const r = Math.abs(Math.sin(P.yaw)), a = sm(P.air); put('trick', ground + P.y + .03, yaw + P.yaw, 0, .07 + a * TAU * (P.i ? 1 : 0)); if (P.y < .06) { drops([x - .1, .05, P.z], [1.0 * r - .5, 1.0 + r * 1.3, 0], .5 + .5 * r, .8, .6, .2, .5 + r * .4) } break }
       case 'wakeboard': { const lean = -Math.cos(P.ph - .30) * .70, u = P.u;
         if (u < 0) { put('wakeboard', ground + .04, yaw * .9, lean, .06); const n = Math.sign(P.z), e = Math.abs(lean); drops([x - .5, .06, P.z], [-.6, 1.7, n * 3.2 * e], .5 + P.dig * .5, .9, .8, .25, .5); drops([x - .6, .06, P.z], [-1.0, 2.6, n * 2.4 * e], .4 + P.dig * .6, 1.0, .9, .2, .8); drops([x - .2, .06, P.z], [-.4, 3.0, n], P.land, 1.6, .9, .5, .9) }
         else { const t = sm((u - .06) / .86); if (P.kind) put('wakeboard', ground + P.y + .10, yaw * .9 + t * TAU, mixn(lean, .5, hump(u, .1, .4, .6, .9)), .08); else put('wakeboard', ground + P.y + .10, yaw * .9, lean * (1 - hump(u, .05, .2, .8, .95)), .06 + t * TAU); drops([x - .3, ground + P.y, P.z], [-.4, .3, 0], .6 * (1 - u), .7, .6, .5, .8) } break }
@@ -103,6 +99,6 @@ function scene(p, time, dist, narrow, aspect, lead = 1, s = dist) {
     water: {uDist: dist % 4000, uTime: time * SLOW, uTr: [q.tr, q.k, 26, q.d1], uV: [q.w0, q.tan, q.va, q.vl], uS: [q.sI, q.sO, q.surf, q.surf], uF: [q.wash, q.ww, q.crest, q.brk]}};
 }
 /* where each board starts, and the moment to show when motion is turned off */
-const START = {trick: 0, wakeboard: 6, slalom: 24, jump: 34, surf: 3, foil: 12}, STILL = {trick: 9, wakeboard: 18, slalom: 59, jump: 92, surf: 5, foil: 40, show: 40};
+const START = {wakeboard: 6, slalom: 24, jump: 34, surf: 3, foil: 12}, STILL = {wakeboard: 18, slalom: 59, jump: 92, surf: 5, foil: 40, show: 40};
 window.WAKE_SPORTS = {START, STILL, S, scene, SLOW, hold, RX: -20};
 })();
