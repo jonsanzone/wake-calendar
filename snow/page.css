@@ -19,7 +19,12 @@ body{font-weight:400}
 :focus-visible{outline-color:var(--ink)}
 
 /* hero */
-header{background:var(--bg) url(hero.jpg) 50% 40%/cover no-repeat}
+header{background:var(--bg) url(hero.jpg) 62% 42%/cover no-repeat}
+@media (max-aspect-ratio:4/5){header{background-image:url(hero-tall.jpg)}}
+#snow{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#snow.on{opacity:1}
+header{touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
 header::after{background:linear-gradient(180deg,#f4f7fa8c 0%,#f4f7fa00 24%,#f4f7fa00 50%,#f4f7fa99 78%,#f4f7fa 100%)}
 .top{border-bottom-color:#0b1c2e24}
 .top nav a:hover,.top nav a[aria-current=page],.hlinks a:hover{color:var(--ink)}
