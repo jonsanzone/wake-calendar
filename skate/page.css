@@ -37,6 +37,15 @@ header h1{font-size:clamp(40px,6.6vw,90px)}
  header::after{background:linear-gradient(180deg,#c9c7c2 104px,#c9c7c200 190px,#c9c7c200 270px,#c9c7c2 380px)}
 }
 
+/* the same picture with a moving sun: sun.js draws it here. If it can't run, the still picture behind it shows */
+#sun{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;--focus:.5}
+#sun.on{opacity:1}
+header>.wrap{z-index:2}
+header::after{z-index:1}
+/* the shadow can pass behind the words, so they sit a little lower than before and the small label is a solid yellow tag */
+@media(min-width:761px){.hero{padding-bottom:clamp(20px,3.4vh,40px)}.hero .lbl{background:var(--red);color:var(--ink);padding:5px 11px 6px;width:max-content}.hero .lbl::before{display:none}}
+@media(max-width:760px){#sun{top:104px;height:280px;--focus:.72}}
+
 /* black buttons that turn yellow */
 .btnw,.btn,.ytlive{background:var(--ink);color:var(--btnT)}
 .cta:hover,.btnw:hover,.btn:hover,.ytlive:hover{background:var(--red);color:var(--ink)}
