@@ -1,3 +1,8 @@
 /* Styles for the Bike page only. Anything here overrides ../shared/base.css on this page and no other.
-   Example: give this page its own hero picture:
-   header{background-image:url(hero.jpg)}  (put hero.jpg in this bike/ folder) */
+   The wheel at the top is drawn live by wheel.js. hero.jpg is a still of it, for event pages and for browsers that can't draw it. */
+header{background:#000}
+header.still{background:#000 url(hero.jpg) 70% 50%/cover no-repeat}
+#wheel{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.dh{background-image:linear-gradient(180deg,#0000 30%,#000 100%),linear-gradient(90deg,#000 25%,#0006 70%,#0000),url(hero.jpg);background-position:center,center,70% 40%}
+.offair{background-image:linear-gradient(180deg,#000a,#0006),url(hero.jpg)}
+@media(max-width:760px){header::after{background:linear-gradient(180deg,#000b 0%,#0000 18%,#0000 26%,#000c 50%,#000 78%)}}

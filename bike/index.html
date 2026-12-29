@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lineup Bike 2027</title>
-<meta name="claude:search" content="Lineup Bike: the 2027 bike industry events calendar for BMX, freestyle, dirt jumping and mountain biking. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
+<meta name="claude:search" content="Lineup Bike: the 2027 bike industry events calendar for street, park, vert, slopestyle, mountain and downhill. A bike wheel turns in the dark at the top and spins when you move the pointer around it. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
@@ -13,9 +13,10 @@
 <!-- Bike page. Wording and layout for this page live in this file. Look: page.css. Settings: page.js. Events: events.js. -->
 <body id="top">
 <header>
+ <canvas id="wheel" aria-hidden="true"></canvas><script src="wheel.js"></script>
  <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
  <div class="wrap hero">
-  <div><div class="lbl">Bike</div><h1>The 2027 season</h1><p class="lead">BMX, freestyle, dirt jumping and every kind of mountain biking. Races, contests, festivals, trade shows and demo days on one calendar, with clashes flagged. Competitions streamed live with scoring.</p><div class="hlinks"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></div></div>
+  <div><div class="lbl">Bike</div><h1>The 2027 season</h1><p class="lead">Street, park, vert, slopestyle, mountain and downhill. Races, contests, festivals, trade shows and demo days on one calendar, with clashes flagged. Competitions streamed live with scoring.</p><div class="hlinks"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></div></div>
   <a class="cta" href="#calendar">View the calendar <span></span></a>
  </div>
 </header>
