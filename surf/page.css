@@ -25,6 +25,13 @@ header h1,header .brand{color:#fff}
 @media(max-aspect-ratio:4/3){header{background-size:auto 118%;background-position:56% calc(100% - 12svh)}
  header::after{background:linear-gradient(180deg,#02231bd9 0%,#02231b00 24%,#02231b00 34%,#02231b99 58%,#02231be6 76%,#02231b 87%)}}
 
+/* the same picture, moving: roll.js draws it here, over the still one */
+#water{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;transition:opacity .6s}
+#water.on{opacity:1}
+
+/* event type colors, tuned to read on deep green */
+:root{--t-comp:#e3bb62;--t-trade:#8fbdf0;--t-demo:#a5dba0;--t-fest:#dda6dc;--t-other:#b9c9c1}
+
 /* solid buttons and selected states */
 .cta,.btnw,.btn,.yt-card,.ytlive{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cta:hover,.btnw:hover,.btn:hover,.ytlive:hover{background:var(--steel);color:var(--bg);border-color:var(--steel)}
