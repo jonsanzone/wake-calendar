@@ -1,5 +1,5 @@
 /* Styles for the Surf page only. Anything here overrides ../shared/base.css on this page and no other.
-   Theme: "Green room", the view from inside a breaking wave. The picture is hero.jpg in this folder.
+   Theme: "Green room" colors, with a green wave breaking at the top of the page. The still picture is hero.jpg in this folder.
    To change a color, edit the list below. */
 :root{
   --bg:#02231b;       /* page background */
@@ -16,18 +16,17 @@
 }
 :focus-visible{outline-color:var(--ink)}
 
-/* top of page */
-header{--steel:#e0f3ea;--line:#ffffff33;--line2:#ffffff66;background:var(--bg) url(hero.jpg) 50% 45%/cover no-repeat}
-header::after{background:linear-gradient(180deg,#02231bd9 0%,#02231b00 24%,#02231b00 38%,#02231b99 68%,#02231bd9 86%,#02231b 100%)}
+/* top of page: the breaking wave (wave.mp4, with hero.jpg as its first frame) */
+header{--steel:#e0f3ea;--line:#ffffff40;--line2:#ffffff73;background:var(--bg)}
+header>.sea{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sea video,.sea canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:70% 38%}
+.sea canvas{opacity:0}
+.sea canvas.on{opacity:1}
+header::after{background:linear-gradient(180deg,#02231be0 0%,#02231b73 13%,#02231b00 30%,#02231b00 62%,#02231b80 84%,#02231b 100%),radial-gradient(82% 80% at 4% 92%,#02231bcc 0%,#02231b7a 46%,#02231b00 82%)}
 header h1,header .brand{color:#fff}
-/* keep the bright opening of the wave clear of the words: to the right on wide screens, above them on phones */
-@media(min-aspect-ratio:4/3){header{background-size:max(116vw,206vh,1280px) auto;background-position:35% 45%}}
-@media(max-aspect-ratio:4/3){header{background-size:auto 118%;background-position:56% calc(100% - 12svh)}
- header::after{background:linear-gradient(180deg,#02231bd9 0%,#02231b00 24%,#02231b00 34%,#02231b99 58%,#02231be6 76%,#02231b 87%)}}
-
-/* the same picture, moving: roll.js draws it here, over the still one */
-#water{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;transition:opacity .6s}
-#water.on{opacity:1}
+/* on phones the wave fills the upper part and the words sit under it */
+@media(max-aspect-ratio:4/3){.sea video,.sea canvas{height:60%;object-position:69% 50%}
+ header::after{background:linear-gradient(180deg,#02231bd9 0%,#02231b80 14%,#02231b00 27%,#02231b00 32%,#02231b8c 42%,#02231bd9 50%,#02231b 59.5%)}}
 
 /* event type colors, tuned to read on deep green */
 :root{--t-comp:#e3bb62;--t-trade:#8fbdf0;--t-demo:#a5dba0;--t-fest:#dda6dc;--t-other:#b9c9c1}
