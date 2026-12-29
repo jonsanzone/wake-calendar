@@ -16,9 +16,11 @@
   --live:#fff
 }
 
-/* Hero */
+/* Hero. The canvas is the same picture with wind in the fabric (wind.js); hero.jpg shows until it is ready, and when it can't run */
 header{background:var(--bg) url(hero.jpg) 50% 45%/cover no-repeat}
 header::after{background:linear-gradient(180deg,#7d04098c 0%,#7d040900 24%,#7d040900 45%,#7d040999 76%,var(--bg) 100%)}
+#kite{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none}
+#kite.on{opacity:1}
 .top{border-bottom-color:#ffffff40}
 .top nav a[aria-current=page]{border-bottom-width:2px}
 .hlinks a{border-bottom-color:#ffffff66}
