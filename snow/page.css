@@ -29,6 +29,11 @@ header::after{background:linear-gradient(180deg,#f4f7fa8c 0%,#f4f7fa00 24%,#f4f7
 .cta{border-color:var(--ink);background:var(--ink);color:#fff}
 .cta:hover{border-color:var(--red);background:var(--red);color:#fff}
 
+/* the same picture, moving: powder.js draws it here. If it can't run, the still picture behind it shows */
+.hero{touch-action:pan-y}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none}
+#snow.on{opacity:1}
+
 /* solid buttons and selected controls */
 .btnw,.btn,.yt-card,.ytlive{background:var(--ink);color:#fff}
 .btnw:hover,.btn:hover,.yt-card:hover,.ytlive:hover{background:var(--red);color:#fff}
