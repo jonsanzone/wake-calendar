@@ -16,7 +16,7 @@ window.LINEUP_INDUSTRIES = [
  {
   "key": "bike",
   "label": "Bike",
-  "sports": ["BMX", "Freestyle", "Dirt jumping", "Mountain bike"]
+  "sports": ["Street", "Park", "Vert", "Slopestyle and dirt", "Mountain", "Downhill", "BMX racing"]
  },
  {
   "key": "snow",
@@ -29,16 +29,12 @@ window.LINEUP_INDUSTRIES = [
  {
   "key": "surf",
   "label": "Surf",
-  "sports": [
-   "Surf"
-  ]
+  "sports": ["Shortboard", "Bodyboard", "Big wave", "Longboard", "Stand up paddle", "Para surf", "Foil", "Juniors", "Trade"]
  },
  {
   "key": "skate",
   "label": "Skate",
-  "sports": [
-   "Skateboard"
-  ]
+  "sports": ["Bowl", "Street", "Park", "Vert", "Freestyle", "Downhill"]
  },
  {
   "key": "kite",
