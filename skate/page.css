@@ -8,7 +8,8 @@
  --line:#a5a39d;--line2:#7d7b75;
  --red:#f2c200;            /* the shared accent slot: yellow here */
  --redT:#3f3e3b;--live:#b3121c;
- --warn:#8f1020;--btnT:#fff
+ --warn:#8f1020;--btnT:#fff;
+ --t-comp:#121212;--t-trade:#1c5a96;--t-demo:#23703c;--t-fest:#7b3d8c;--t-boat:#12716c;--t-other:#66645f
 }
 :focus-visible{outline:2px solid var(--ink)}
 ::selection{background:var(--red);color:var(--ink)}
@@ -20,7 +21,7 @@
 
 /* hero */
 header{background:var(--bg) url(hero.jpg) 50% 50%/cover no-repeat}
-header::after{background:linear-gradient(180deg,#c9c7c28c 0%,#c9c7c200 24%,#c9c7c200 45%,#c9c7c2b3 74%,#c9c7c2 100%)}
+header::after{background:linear-gradient(180deg,#c9c7c28c 0%,#c9c7c200 24%,#c9c7c200 64%,#c9c7c280 88%,#c9c7c2 100%)}
 .top{border-bottom-color:#1212122e}
 .top nav a{color:#2f2e2c}
 .top nav a:hover{color:var(--ink)}
@@ -30,21 +31,16 @@ header p.lead,.hlinks a{color:#2f2e2c}
 .cta{border-color:var(--ink);background:var(--ink);color:var(--btnT)}
 .acct-btn{border-color:var(--ink);color:var(--ink)}
 .acct-btn:hover{border-color:var(--ink);background:var(--ink);color:var(--btnT)}
-header h1{font-size:clamp(40px,6.6vw,90px)}
-/* phones: the whole bowl sits above the headline, so no text runs over its edge */
-@media(max-width:760px){
- header{background-size:auto 280px;background-position:72% 104px}
- header::after{background:linear-gradient(180deg,#c9c7c2 104px,#c9c7c200 190px,#c9c7c200 270px,#c9c7c2 380px)}
-}
 
-/* the same picture with a moving sun: sun.js draws it here. If it can't run, the still picture behind it shows */
-#sun{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;--focus:.5}
-#sun.on{opacity:1}
-header>.wrap{z-index:2}
-header::after{z-index:1}
-/* the shadow can pass behind the words, so they sit a little lower than before and the small label is a solid yellow tag */
-@media(min-width:761px){.hero{padding-bottom:clamp(20px,3.4vh,40px)}.hero .lbl{background:var(--red);color:var(--ink);padding:5px 11px 6px;width:max-content}.hero .lbl::before{display:none}}
-@media(max-width:760px){#sun{top:104px;height:280px;--focus:.72}}
+/* the picture in motion: bowl.js draws it here. If it can't run, the still picture behind it (hero.jpg) shows */
+#bowl{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;--focus:.5}
+#bowl.on{opacity:1}
+/* phones: the picture is framed higher, so the bowl sits above the headline and fades into the concrete under the words */
+@media(max-width:760px){
+ header{background-size:auto 60%;background-position:53% 0}
+ #bowl{height:60%;--focus:.53}
+ header::after{background:linear-gradient(180deg,#c9c7c28c 0%,#c9c7c200 18%,#c9c7c200 32%,#c9c7c2bf 45%,#c9c7c2 58%)}
+}
 
 /* black buttons that turn yellow */
 .btnw,.btn,.ytlive{background:var(--ink);color:var(--btnT)}
@@ -86,6 +82,8 @@ header::after{z-index:1}
 .ch:hover{color:var(--ink);border-left-color:var(--ink)}
 .ch.co{background:var(--ink);color:var(--btnT);border-left-color:var(--ink)}
 .ch.co:hover{background:var(--red);color:var(--ink)}
+.ch.co::before{display:none}
+@media(max-width:640px){.ch.cl,.ch.co.cl{box-shadow:inset 0 -3px 0 #e0202f}}
 .legend i[style*="background:#fff"]{background:var(--ink)!important;border-color:var(--ink)!important}
 .legend i[style*="border-color:var(--red)"]{border-color:var(--warn)!important}
 .gig:hover{background:#ffffff2e}
