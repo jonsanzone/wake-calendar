@@ -1,4 +1,5 @@
-/* The wheel at the top of the Bike page. A real 32 spoke, 3 cross wheel turns in the dark and its spokes flash as they pass the lights.
+/* The wheel at the top of the Bike page. A real 32 spoke, 3 cross wheel turns in front of a yellow studio wall. Its spokes flash as they pass
+   the lamps, and its shadow turns with it on the wall.
    Moving the pointer around it pushes it; let go and it coasts back down. Every bike discipline has wheels, so none is left out. */
 (() => {
 const cv = document.getElementById('wheel'), head = cv.parentNode;
@@ -7,18 +8,18 @@ const still = () => { cv.style.display = 'none'; head.classList.add('still') }; 
 if (!gl) return still();
 gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
 
-/* ---------- light: four studio softboxes in the dark, seen only through what they reflect in ---------- */
+/* ---------- light: a yellow wall behind, a dark studio in front, and white softboxes. The wheel shows them in what it reflects ---------- */
 const LIGHT = `
 uniform vec3 uEye;
+const vec3 WALL=vec3(.87,.42,.006);
 vec3 unit(vec3 a){return a/max(length(a),1e-6);}
 float box(vec3 d,vec3 c,vec3 up,vec2 h,float s){c=unit(c);float z=dot(d,c);if(z<=.02)return 0.;vec3 u=unit(cross(up,c)),v=cross(c,u);vec2 p=vec2(dot(d,u),dot(d,v))/z;
  vec2 e=smoothstep(vec2(0.),vec2(1.),(h-abs(p))/s+.5);vec2 k=h/(h+s*.6);return e.x*e.y*k.x*k.y*smoothstep(.02,.2,z);}
 vec3 env(vec3 d,float r){float s=.03+r*1.3;
- return vec3(1.,.985,.96)*5.2*box(d,vec3(-.95,.50,.62),vec3(.25,1.,0.),vec2(.13,1.1),s)
-  +vec3(.90,.95,1.)*3.4*box(d,vec3(.95,.22,.30),vec3(0.,1.,0.),vec2(.10,1.3),s)
-  +vec3(1.)*2.6*box(d,vec3(.10,1.,.28),vec3(0.,0.,1.),vec2(1.1,.16),s)
-  +vec3(.92,.96,1.)*.8*box(d,vec3(.25,-.75,.75),vec3(0.,1.,0.),vec2(.9,.10),s)
-  +vec3(.012,.013,.015);}`;
+ return vec3(1.,.985,.95)*4.6*box(d,vec3(.80,.62,.72),vec3(.2,1.,0.),vec2(.16,1.0),s)
+  +vec3(1.,.98,.94)*2.6*box(d,vec3(-.95,.25,.45),vec3(0.,1.,0.),vec2(.10,1.3),s)
+  +vec3(1.)*2.4*box(d,vec3(.0,1.,.28),vec3(0.,0.,1.),vec2(1.1,.18),s)
+  +WALL*mix(.05,.95,smoothstep(.30+r*.5,-.35-r*.5,d.z))+vec3(.016,.014,.012);}`;
 
 /* ---------- round parts: tire, rim, hub ---------- */
 const TREAD = 84;
@@ -28,17 +29,18 @@ uniform mat4 uVP;uniform mat3 uTilt;uniform float uSpin,uKnob;out vec3 vP,vN,vL;
 void main(){float c=cos(uSpin),s=sin(uSpin);mat3 r=mat3(c,s,0.,-s,c,0.,0.,0.,1.);
  vec3 p=aP+aN*aM.y*uKnob;vL=vec3(aM.w,aM.z,length(p.xy));p=uTilt*r*p;vP=p;vN=uTilt*r*aN;vM=vec3(aM.x,aM.y,aM.z);gl_Position=uVP*vec4(p,1.);}`;
 const SOLID_F = `#version 300 es
-precision highp float;in vec3 vP,vN,vL;in vec3 vM;out vec4 o;uniform float uKnob;${LIGHT}
-void main(){vec3 V=unit(uEye-vP),N=unit(vN);
+precision highp float;in vec3 vP,vN,vL;in vec3 vM;out vec4 o;uniform float uKnob,uShade;${LIGHT}
+void main(){if(uShade>.5){o=vec4(1.);return;}
+ vec3 V=unit(uEye-vP),N=unit(vN);
  if(vM.x<.5&&vM.y>.02&&uKnob>.0){vec3 g=unit(cross(dFdx(vP),dFdy(vP)));if(dot(g,N)<0.)g=-g;N=unit(mix(N,g,.85*min(1.,uKnob/.02)));}
  if(dot(N,V)<0.)N=unit(N-V*dot(N,V)*1.02);
  vec3 R=reflect(-V,N);float f=pow(1.-clamp(dot(N,V),0.,1.),5.);vec3 c;
  if(vM.x<.5){ /* rubber */
   float groove=mix(1.,.38+.62*smoothstep(.0,.8,vM.y),step(.001,vM.z)*min(1.,uKnob/.02));
-  c=env(N,1.)*.050*groove+env(R,.34)*(.075+.48*f)*groove;
+  c=env(N,1.)*.034*groove+env(R,.34)*(.045+.13*f)*groove;
  }else if(vM.x<1.5){ /* black anodized rim */
   float in_=smoothstep(.80,.765,vL.z);
-  c=env(N,1.)*.012+env(R,.035)*(.085+.75*f)*(1.-.35*in_)+env(R,.30)*(.05+.09*in_)+env(N,1.)*.03*in_;
+  c=env(N,1.)*.012+env(R,.035)*(.085+.45*f)*(1.-.35*in_)+env(R,.30)*(.05+.09*in_)+env(N,1.)*.03*in_;
  }else{ /* polished hub */
   c=env(R,.10)*(vec3(.30,.305,.32)+.55*f)+env(R,.45)*.16+env(N,1.)*.02;
  }
@@ -56,16 +58,29 @@ void main(){int sub=gl_InstanceID%uSubs;float a=uSpin-uOpen*(float(sub)+.5)/floa
  float e=k+1.;gl_Position=q+vec4(n*vec2(1./ASPECT,1.)*side*e*2./uH*q.w,0.,0.);
  vP=p;vT=T;vS=vec3(side*e,k,w/k);vM=aR.y;}`;
 const ROD_F = `#version 300 es
-precision highp float;precision highp int;in vec3 vP,vT,vS;flat in float vM;out vec4 o;uniform int uSubs;${LIGHT}
+precision highp float;precision highp int;in vec3 vP,vT,vS;flat in float vM;out vec4 o;uniform int uSubs;uniform float uShade;${LIGHT}
 void main(){float cov=clamp(vS.y-abs(vS.x)+.5,0.,1.)*vS.z;if(cov<=0.)discard;
  vec3 V=unit(uEye-vP),T=unit(vT),B=unit(cross(T,V)),N0=cross(B,T);vec3 c=vec3(0.);float w=0.;
  float x=clamp(vS.x/vS.y,-1.,1.); /* all the light the rod's round face gathers, then shaded across its width */
  for(int j=0;j<9;j++){float f=(float(j)/8.-.5)*2.6,k=cos(f);c+=env(reflect(-V,N0*k+B*sin(f)),.09)*k;w+=k;}
  c*=1.12-.72*x*x*smoothstep(.8,2.2,vS.y);
- c/=w;vec3 tint=vM<.5?vec3(1.25,1.27,1.3):vM<1.5?vec3(.75,.76,.78):vec3(1.,.035,.075);
- if(vM>1.5)c=c*tint*.8+vec3(.30,.003,.014)*(1.-.75*x*x);else c=c*tint+.004;
- c*=.30+1.0*smoothstep(-1.0,.75,dot(vP,vec3(-.62,.66,.3))); /* the lamps stand up and to the left, so far spokes sink into the dark */
- o=vec4(min(c,vec3(8.))*cov/float(uSubs),0.);}`;
+ c/=w;vec3 tint=vM<.5?vec3(1.55,1.52,1.42):vM<1.5?vec3(.75,.76,.78):vec3(.10);
+ c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.30)*tint+.004; /* steel stays silver in a yellow room */
+ if(uShade>.5)c=vec3(1.);o=vec4(min(c,vec3(8.)),1.)*cov/float(uSubs);}`;
+
+/* ---------- the wall, and the wheel's shadow on it ---------- */
+const GAP = .92, SUN = [.50, .62, .90], SPAN = 2.1, SHIFT = [-SUN[0] / SUN[2] * GAP, -SUN[1] / SUN[2] * GAP], DARK = 1024; /* how far behind the wheel the wall is, where the lamp stands */
+const WALL_F = `#version 300 es
+precision highp float;in vec2 uv;out vec4 o;uniform sampler2D uT;uniform vec4 uView;uniform vec2 uShift;uniform float uSpan;
+void main(){vec2 p=(uv*2.-1.-uView.xy)*uView.zw,q=(p-uShift)/uSpan*.5+.5;float sh=0.,w=0.;
+ float far=clamp(.5-.5*(p.x-uShift.x)*1.1,0.,1.),soft=mix(.007,.024,far); /* the side of the wheel turned away from the wall throws a softer shadow */
+ for(int i=0;i<24;i++){float a=float(i)*2.39996,d=sqrt((float(i)+.5)/24.);sh+=textureLod(uT,q+vec2(cos(a),sin(a))*d*soft,mix(1.,2.3,far)).r;}
+ sh/=24.;
+ float pool=exp(-dot(p-vec2(.35,.35),p-vec2(.35,.35))*.075); /* the lamp's light falls off across the wall */
+ float lit=(.22+.78*(1.-sh))*mix(.70,1.06,pool);
+ vec3 c=mix(vec3(.33,.105,.0),vec3(.90,.445,.004),smoothstep(.0,1.,lit))+vec3(.10,.085,.004)*smoothstep(.90,1.06,lit);
+ c=mix(vec3(.887,.440,.0037),c,smoothstep(.0,.14,uv.y)); /* meets the page below without a seam */
+ o=vec4(c,1.);}`;
 
 /* ---------- lens: glow around the flashes, then film ---------- */
 const FULL_V = `#version 300 es
@@ -73,13 +88,14 @@ out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Po
 const FILM_F = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D uT;uniform vec2 uRes;
 vec3 soft(float l){vec2 s=exp2(l)/uRes*.75;vec3 c=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)c+=textureLod(uT,uv+vec2(i,j)*s,l).rgb*float((2-abs(i))*(2-abs(j)));return c/16.;}
-void main(){vec3 c=texelFetch(uT,ivec2(gl_FragCoord.xy),0).rgb;c+=soft(2.)*.05+soft(4.)*.07+soft(6.)*.07;
- c=1.-exp(-c*1.25);c=pow(c,vec3(1./2.1));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(c,1.);}`;
+void main(){vec3 c=texelFetch(uT,ivec2(gl_FragCoord.xy),0).rgb;vec3 g=soft(3.);c+=max(g-1.,0.)*.5+max(soft(5.)-1.,0.)*.4;
+ float m=max(c.r,max(c.g,c.b));c*=m>.8?(.8+.2*(1.-exp(-(m-.8)*2.)))/m:1.;c=mix(12.92*c,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031,c)); /* bright spots roll off, the yellow stays the yellow */
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(c,1.);}`;
 
 const program = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) console.warn(gl.getShaderInfoLog(x)) }
   gl.linkProgram(p); const u = {}; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(p)); return null } for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n) } return {p, u} };
-const solid = program(SOLID_V, SOLID_F), rod = program(ROD_V.replace('uniform int uSubs;', 'uniform int uSubs;uniform float uAsp,uH;').replaceAll('ASPECT', 'uAsp'), ROD_F), film = program(FULL_V, FILM_F);
-if (!solid || !rod || !film) return still();
+const solid = program(SOLID_V, SOLID_F), rod = program(ROD_V.replace('uniform int uSubs;', 'uniform int uSubs;uniform float uAsp,uH;').replaceAll('ASPECT', 'uAsp'), ROD_F), film = program(FULL_V, FILM_F), wall = program(FULL_V, WALL_F);
+if (!solid || !rod || !film || !wall) return still();
 
 /* ---------- build the wheel. The tire's outside radius is 1 ---------- */
 const TAU = Math.PI * 2, V = [], I = [];
@@ -91,9 +107,9 @@ function lathe(pts, mat, around, closed, tread) {
     for (let k = 0; k <= around; k++) { const t = k / around * TAU, c = Math.cos(t), s = Math.sin(t); for (const [p, m, f] of q) V.push(p[0] * c, p[0] * s, p[1], m[0] * c, m[0] * s, m[1], mat, tread ? tread(f, k) : 0, tread ? 1 : 0, t) }
     for (let k = 0; k < around; k++) { const a = base + k * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) } }
 }
-{ /* tire: round section, low blocks on the crown in staggered rows */
-  const M = 72, P = [], c = .906, w = .094; for (let i = 0; i < M; i++) { const f = i / M * TAU; P.push([c + w * Math.cos(f), w * 1.02 * Math.sin(f)]) }
-  const PER = 10, row = [[0, .30, 0], [.42, .74, .5], [.86, 1.14, 0]];
+{ /* tire: round section, low blocks on the crown in staggered rows, moulded ribs on the sides */
+  const M = 128, P = [], c = .906, w = .094; for (let i = 0; i < M; i++) { const f = i / M * TAU; const a = f > Math.PI ? TAU - f : f, rib = q => Math.exp(-(((a - q) / .035) ** 2)), k = w + .0030 * (rib(1.52) + rib(1.98)) + .0016 * rib(1.76); P.push([c + k * Math.cos(f), k * 1.02 * Math.sin(f)]) }
+  const PER = 8, row = [[0, .30, 0], [.42, .74, .5], [.86, 1.14, 0]];
   lathe(P, 0, TREAD * PER, true, (f, k) => { let a = f * TAU; if (a > Math.PI) a -= TAU; const s = a < 0 ? .5 : 0; a = Math.abs(a); for (const [lo, hi, st] of row) if (a >= lo - .02 && a <= hi + .02) { const g = (k / PER + st + (lo ? s : 0)) % 1; return g > .08 && g < .72 ? 1 : 0 } return 0 });
   /* rim: a box section with soft corners */
   const R = []; for (let i = 0; i < 64; i++) { const f = i / 64 * TAU, e = 2 / 3.6, x = Math.cos(f), y = Math.sin(f); R.push([.803 + .041 * Math.sign(x) * Math.abs(x) ** e, .050 * Math.sign(y) * Math.abs(y) ** e]) }
@@ -106,7 +122,7 @@ const RODS = [], add = (a, b, r, m) => RODS.push(...a, ...b, r, m), N = 32;
 for (let i = 0; i < N; i++) { const side = i % 2 ? -1 : 1, lead = (i >> 1) % 2 ? 1 : -1, t = i / N * TAU, h = t + lead * 3 * TAU / 16;
   const A = [.077 * Math.cos(h), .077 * Math.sin(h), side * (.088 + lead * .008)], B = [.766 * Math.cos(t), .766 * Math.sin(t), side * .010], d = B.map((x, k) => x - A[k]), at = f => A.map((x, k) => x + d[k] * f);
   add(A, at(.965), .0031, 0); add(at(.945), B, .0068, 1); add(A, [A[0], A[1], A[2] - lead * side * .012], .0062, 1) }
-{ const t = TAU / 64, p = r => [r * Math.cos(t), r * Math.sin(t), 0]; add(p(.766), p(.700), .0080, 1); add(p(.703), p(.655), .0098, 2) } /* valve with a red cap */
+{ const t = TAU / 64, p = r => [r * Math.cos(t), r * Math.sin(t), 0]; add(p(.766), p(.700), .0080, 1); add(p(.703), p(.655), .0098, 2) } /* valve and its cap */
 const rods = RODS.length / 8;
 
 const buf = (t, d) => { gl.bindBuffer(t, gl.createBuffer()); gl.bufferData(t, d, gl.STATIC_DRAW) };
@@ -127,20 +143,36 @@ function size() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, fbB); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); ok = ok && gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; return ok;
 }
 
+const fbS = gl.createFramebuffer(), shade = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shade); gl.texStorage2D(gl.TEXTURE_2D, 6, gl.RGBA16F, DARK, DARK);
+for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+gl.bindFramebuffer(gl.FRAMEBUFFER, fbS); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, shade, 0);
+/* flattens the wheel onto the wall along the light */
+const FLAT = (() => { const k = 1 / SPAN, a = -SUN[0] / SUN[2], b = -SUN[1] / SUN[2]; return new Float32Array([k, 0, 0, 0, 0, k, 0, 0, a * k, b * k, 0, 0, (a * GAP - SHIFT[0]) * k, (b * GAP - SHIFT[1]) * k, 0, 1]) })();
+
 /* ---------- camera: where the wheel sits on the screen ---------- */
 const FOV = 26 * Math.PI / 180, YAW = -.66, LEAN = .10, TILT = (() => { const a = Math.cos(YAW), b = Math.sin(YAW), c = Math.cos(LEAN), d = Math.sin(LEAN); return new Float32Array([a, d * b, -c * b, 0, c, d, b, -d * a, c * a]) })();
-const place = () => { const asp = W / H; return asp < .9 ? {x: .52, y: .40, r: 1.32 * asp} : {x: .43, y: .06, r: Math.min(1.16, .66 * asp)} }; /* centre in screen halves, wheel radius in half heights */
+/* the wheel hangs clear of the words: beside them on a wide screen, between the menu and the headline on a phone */
+const mid = {x: .5, y: -.1, r: .8};
+function place() {
+  const c = head.getBoundingClientRect(), at = q => head.querySelector(q)?.getBoundingClientRect(), nav = at('.top'), h1 = at('h1'); if (!nav || !h1 || !c.height) return;
+  const tall = c.width < 1000, top = nav.bottom - c.top + (tall ? 14 : 26), low = tall ? h1.top - c.top + (c.width < 760 ? 4 : -20) : c.height - 34, R = Math.max(70, Math.min((low - top) / 2, c.width * (tall ? .46 : .27))), cy = tall ? low - R : (top + low) / 2;
+  const cx = tall ? c.width - R * (c.width < 760 ? .72 : 1.05) : Math.min(c.width - R * .78, Math.max(c.width * .75, 0)); mid.x = cx / c.width * 2 - 1; mid.y = 1 - cy / c.height * 2; mid.r = R / c.height * 2 / 1.045;
+}
 let centre = [0, 0];
 function draw(angle, open) {
-  if (!size()) return false; const at = place(), t = 1 / Math.tan(FOV / 2), D = t / at.r, n = .5, f = 30, asp = W / H; centre = [(at.x + 1) / 2, (1 - at.y) / 2];
+  if (!size()) return false; const at = mid, t = 1 / Math.tan(FOV / 2), D = t / at.r, n = .5, f = 30, asp = W / H; centre = [(at.x + 1) / 2, (1 - at.y) / 2];
   /* the lens is shifted, not turned, so the wheel keeps its shape wherever it sits */
   const vp = new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, -at.x, -at.y, (f + n) / (n - f), -1, at.x * D, at.y * D, 2 * f * n / (n - f) - (f + n) / (n - f) * D, D]);
   const knob = .016 * Math.max(0, 1 - Math.abs(open) / (TAU / TREAD * .9)), subs = Math.max(1, Math.min(40, Math.ceil(Math.abs(open) * .8 / .0034)));
-  gl.bindFramebuffer(gl.FRAMEBUFFER, fbA); gl.viewport(0, 0, W, H); gl.depthMask(true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-  for (const g of [solid, rod]) { gl.useProgram(g.p); gl.uniformMatrix4fv(g.u.uVP, false, vp); gl.uniformMatrix3fv(g.u.uTilt, false, TILT); gl.uniform1f(g.u.uSpin, angle); gl.uniform3f(g.u.uEye, 0, 0, D);
+  const parts = (m, a, px, h, sh) => { for (const g of [solid, rod]) { gl.useProgram(g.p); gl.uniformMatrix4fv(g.u.uVP, false, m); gl.uniformMatrix3fv(g.u.uTilt, false, TILT); gl.uniform1f(g.u.uSpin, angle); gl.uniform3f(g.u.uEye, 0, 0, D); gl.uniform1f(g.u.uShade, sh);
     if (g === solid) { gl.uniform1f(g.u.uKnob, knob); gl.bindVertexArray(vaoS); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_INT, 0) }
-    else { gl.uniform1f(g.u.uOpen, open); gl.uniform1i(g.u.uSubs, subs); gl.uniform1f(g.u.uPx, t * H / 2); gl.uniform1f(g.u.uAsp, asp); gl.uniform1f(g.u.uH, H); gl.bindVertexArray(vaoR); for (let i = 0; i < 3; i++) gl.vertexAttribDivisor(i, subs);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, rods * subs) } }
+    else { gl.uniform1f(g.u.uOpen, open); gl.uniform1i(g.u.uSubs, subs); gl.uniform1f(g.u.uPx, px); gl.uniform1f(g.u.uAsp, a); gl.uniform1f(g.u.uH, h); gl.bindVertexArray(vaoR); for (let i = 0; i < 3; i++) gl.vertexAttribDivisor(i, subs);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, rods * subs); gl.disable(gl.BLEND); gl.depthMask(true) } } };
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbS); gl.viewport(0, 0, DARK, DARK); gl.clear(gl.COLOR_BUFFER_BIT); parts(FLAT, 1, DARK / 2 / SPAN, DARK, 1); gl.bindTexture(gl.TEXTURE_2D, shade); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbA); gl.viewport(0, 0, W, H); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(wall.p); gl.uniform4f(wall.u.uView, at.x, at.y, (D + GAP) * asp / t, (D + GAP) / t); gl.uniform2f(wall.u.uShift, ...SHIFT); gl.uniform1f(wall.u.uSpan, SPAN); gl.bindVertexArray(vaoF); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindTexture(gl.TEXTURE_2D, null); gl.enable(gl.DEPTH_TEST); parts(vp, asp, t * H / 2, H, 0);
   gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fbA); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fbB); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.useProgram(film.p); gl.uniform2f(film.u.uRes, W, H); gl.bindVertexArray(vaoF); gl.drawArrays(gl.TRIANGLES, 0, 3); return true;
 }
@@ -166,9 +198,10 @@ head.addEventListener('touchmove', e => push(e.touches[0].clientX, e.touches[0].
 new IntersectionObserver(e => { vis = e[0].isIntersecting; last = performance.now(); go() }).observe(cv);
 document.addEventListener('visibilitychange', () => { last = performance.now(); go() });
 calm.addEventListener('change', () => { last = performance.now(); go() });
-new ResizeObserver(() => { if (!dead && !raf) draw(angle, 0) }).observe(cv);
+const lay = () => { place(); if (!dead && !raf) draw(angle, 0) };
+new ResizeObserver(lay).observe(cv); document.fonts?.ready.then(lay); addEventListener('load', lay); document.addEventListener('DOMContentLoaded', lay);
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; cancelAnimationFrame(raf); still() });
 if (!draw(angle, 0)) { dead = true; return still() }
-window.WHEEL = {at(a, o) { cancelAnimationFrame(raf); raf = 1; draw(a, o || 0) }, get speed() { return speed }}; /* for checking one moment */
+window.WHEEL = {at(a, o) { cancelAnimationFrame(raf); raf = 1; draw(a, o || 0) }, get speed() { return speed }, get centre() { return centre }}; /* for checking one moment */
 go();
 })();

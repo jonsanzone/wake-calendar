@@ -1,8 +1,82 @@
 /* Styles for the Bike page only. Anything here overrides ../shared/base.css on this page and no other.
-   The wheel at the top is drawn live by wheel.js. hero.jpg is a still of it, for event pages and for browsers that can't draw it. */
-header{background:#000}
-header.still{background:#000 url(hero.jpg) 70% 50%/cover no-repeat}
+   Theme: factory yellow with black type. The wheel at the top is drawn live by wheel.js. hero.jpg and hero-tall.jpg are stills of it,
+   for event pages and for browsers that can't draw it. To recolor the page, change the values in this first block. */
+:root{
+ --bg:#f2b10c;      /* page */
+ --panel:#f7bd2a;   /* menus and drop-downs */
+ --ink:#150e00;     /* main text, solid buttons */
+ --steel:#2e2000;   /* secondary text */
+ --mute:#4a3500;    /* quiet text */
+ --line:#0000002b;  /* hairlines */
+ --line2:#00000061; /* stronger hairlines, field underlines */
+ --red:#150e00;     /* small details that are red on the other pages */
+ --redT:#150e00;
+ --clash:#a3000f;   /* clash flags and errors only */
+ --live:#a3000f;
+ /* event type colors, deep enough to read on yellow */
+ --t-comp:#150e00;--t-trade:#164f9c;--t-demo:#0c6236;--t-fest:#7b2590;--t-other:#5d4a1c;
+}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+body{font-weight:400}
+:focus-visible{outline-color:var(--ink)}
+
+/* hero */
+header{background:var(--bg)}
+header.still{background:var(--bg) url(hero.jpg) 70% 50%/cover no-repeat}
+@media(max-aspect-ratio:4/5){header.still{background-image:url(hero-tall.jpg)}}
 #wheel{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.dh{background-image:linear-gradient(180deg,#0000 30%,#000 100%),linear-gradient(90deg,#000 25%,#0006 70%,#0000),url(hero.jpg);background-position:center,center,70% 40%}
-.offair{background-image:linear-gradient(180deg,#000a,#0006),url(hero.jpg)}
-@media(max-width:760px){header::after{background:linear-gradient(180deg,#000b 0%,#0000 18%,#0000 26%,#000c 50%,#000 78%)}}
+header::after{display:none}
+.top{border-bottom-color:#00000033}
+.top nav a:hover,.top nav a[aria-current=page],.hlinks a:hover{color:var(--ink)}
+.top nav a[aria-current=page]{font-weight:500;border-bottom-width:2px}
+.hlinks a:hover{border-bottom-color:var(--ink)}
+@media(max-width:760px){header{min-height:max(700px,calc(100svh + 72px))}}
+.cta{border-color:#fff;background:#fff;color:var(--ink)}
+.cta:hover{background:var(--ink);border-color:#fff;color:#fff}
+
+/* solid buttons and selected controls */
+.btnw,.btn,.yt-card,.ytlive{background:var(--ink);color:var(--bg)}
+.btnw:hover,.btn:hover,.yt-card:hover,.ytlive:hover{background:#fff;color:var(--ink)}
+.yt-card small{color:inherit}
+.seg button[aria-pressed=true],.toggle[aria-pressed=true],.toggle:hover,.nav:hover,.x:hover,.acct-btn:hover{background:var(--ink);color:var(--bg)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* outlined buttons */
+.nav{color:var(--ink)}
+.acct-btn{color:var(--ink);border-color:var(--ink)}
+.acct-btn:hover{border-color:var(--ink)}
+.x{background:#f2b10ccc;color:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:none;color:var(--steel)}
+.btn.ghost:hover,.links a:hover{background:none;border-color:var(--ink);color:var(--ink)}
+.reset:hover{color:var(--ink)}
+
+/* text the shared look sets to white */
+.spot .meta b,.cd .num,.alert b,.alert a,.lb tr.first td,.div,.m .who,.gig .st.bk,.tag.now,.tag.yt,.tag.ind,.day.today .n{color:var(--ink)}
+.tag.lv::before,.tag.ind::before,.lbl.w::before{background:var(--ink)}
+
+/* clashes stay red so they never read as decoration */
+.tag.cl,.row.isc .dt,.cw,.msg.err{color:var(--clash);font-weight:500}
+.tag.cl::before{background:var(--clash)}
+.alert{border-top-color:var(--clash)}
+
+/* filter bar, calendar and fields */
+.bar{background:#f2b10cf2}
+.bar select option,.pform select option{background:var(--panel);color:var(--ink)}
+.bar input:focus,.bar select:focus,.paste input:focus,.addr input:focus,.pform input:focus,.pform select:focus,.pform textarea:focus,.compose textarea:focus{border-bottom-color:var(--ink)}
+.chk input{accent-color:var(--ink)}
+::placeholder{color:var(--mute);opacity:1}
+.day.out{opacity:.45}
+.ch,.ch.co{background:var(--tc,var(--ink));color:#fff;border-left:0}
+.ch::before{display:none}
+.ch:hover,.ch.co:hover{background:#fff;color:var(--ink)}
+.ch.cl,.ch.co.cl{border-left:5px solid #ff3a2b;box-shadow:none}
+.legend i[style*="var(--red)"]{border-color:#ff3a2b!important;border-width:0 0 0 5px!important}
+.gig:hover{background:#ffffff33}
+@media(max-width:640px){.ch.cl,.ch.co.cl{border-left:0;box-shadow:inset 0 -2px 0 #ff3a2b}}
+
+/* event page and sign-in */
+dialog{background:var(--bg);box-shadow:0 40px 120px #2a1c0080}
+dialog::backdrop{background:#2a1c00b3}
+.dh{background:linear-gradient(180deg,#f2b10c33 0%,#f2b10c8c 55%,var(--bg) 100%),var(--bg) url(hero.jpg) 60% 45%/cover}
+.offair{background:linear-gradient(180deg,#f2b10ca6,#f2b10ca6),var(--bg) url(hero.jpg) 60% 45%/cover}
+.offair b{color:var(--ink)}
