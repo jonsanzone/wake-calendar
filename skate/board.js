@@ -1,15 +1,10 @@
-/* The skateboards, built from real sizes (meters): a street board, a shaped bowl board, a small freestyle board and a downhill board.
-   Every board uses the same points in the same order, so one can turn into another in the air. No brands, no wood. */
-window.SKATE_GEAR = (() => {
+/* The skateboard, built from real sizes (meters). No brands, no wood. */
+window.SKATE_BOARD = (() => {
 'use strict';
 const mix = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t) }, PI = Math.PI;
 /* L length, W width, wb truck to truck, nk / tk nose and tail angle, wr wheel radius, ww wheel width, ax half axle, cc concave, pn / pt how pointed the nose and square the tail */
 const SPEC = {
-  street: {L: .812, W: .2096, wb: .362, nk: 21, tk: 20, kr: .055, wr: .0268, ww: .031, ax: .0835, cc: .0115, pn: 2.3, pt: 2.3, flare: 0},
-  park: {L: .818, W: .2170, wb: .368, nk: 21, tk: 20, kr: .055, wr: .0280, ww: .033, ax: .0865, cc: .0115, pn: 2.3, pt: 2.3, flare: 0},
-  bowl: {L: .805, W: .2430, wb: .381, nk: 13, tk: 18, kr: .06, wr: .0295, ww: .035, ax: .0985, cc: .009, pn: 1.75, pt: 4.2, flare: .006},
-  freestyle: {L: .735, W: .1900, wb: .318, nk: 20, tk: 20, kr: .05, wr: .0260, ww: .030, ax: .0750, cc: .005, pn: 2.7, pt: 2.7, flare: 0},
-  downhill: {L: .914, W: .2400, wb: .600, nk: 5, tk: 13, kr: .08, wr: .0360, ww: .051, ax: .0900, cc: .014, pn: 2.1, pt: 2.6, flare: .012}
+  bowl: {L: .805, W: .2430, wb: .381, nk: 13, tk: 18, kr: .06, wr: .0295, ww: .035, ax: .0985, cc: .009, pn: 1.75, pt: 4.2, flare: .006}
 };
 /* materials: 0 grip, 1 underside, 2 edge, 3 polished metal, 4 wheel, 5 wheel face, 6 bearing, 7 bushing, 8 dark steel */
 function build(s) {
@@ -55,5 +50,5 @@ function build(s) {
   return {V: new Float32Array(V), I: new Uint32Array(I), base, TH, s};
 }
 const G = {}; for (const k in SPEC) G[k] = build(SPEC[k]);
-return G;
+return G.bowl;
 })();

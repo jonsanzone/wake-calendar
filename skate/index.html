@@ -4,34 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lineup Skate 2027</title>
-<meta name="claude:search" content="Lineup Skate: the 2027 skate industry events calendar for bowl, street, park, vert, freestyle and downhill. A 3D skateboard flips through the air while the concrete under it pours into six different places to skate. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
+<meta name="claude:search" content="Lineup Skate: the 2027 skate industry events calendar. Competitions, trade shows, demo days and brand events, with clash flags, YouTube livestreams, live scoring and an appearances board for athletes, brands and dealers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="page.css">
 </head>
-<!-- Skate page. Wording and layout for this page live in this file. Look: page.css. Settings: page.js. Events: events.js. -->
+<!-- Skate page. Wording and layout for this page live in this file. Look: page.css. Settings: page.js. Events: events.js. The living picture: bowl.js, with the skateboard in board.js. -->
 <body id="top">
-<section class="ride" id="ride" aria-label="Six kinds of skating">
- <div class="stage">
-  <canvas id="skate3d" role="img" aria-label="A yellow skateboard in the air above poured concrete. Each time it leaves the ground, the concrete flows into a new shape: a bowl, a stair set, a park, a vert ramp, flat ground and a downhill road."></canvas>
-  <header>
-   <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
-  </header>
-  <div class="wrap open" id="open">
-   <h1>Skate 2027</h1>
-   <div class="acts"><button type="button" class="solid" id="play">Drop in</button><a class="plain" href="#calendar">View the calendar</a></div>
-  </div>
-  <div class="wrap air"><p class="trick" id="trick" aria-live="off"></p><button type="button" class="flick" id="flick">Flick the board</button></div>
-  <div class="strip"><div class="wrap six" id="six"></div></div>
+<header>
+ <canvas id="bowl" aria-hidden="true"></canvas>
+ <div class="wrap top"><a class="brand" href="../index.html" aria-label="Lineup"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5l17.5 6.8V22c0 9.6-7.6 16.4-17.5 19.5C12.1 38.4 4.5 31.6 4.5 22V9.3z" fill="none" stroke="#121212" stroke-width="1.2"/><path d="M10.5 27.5l7.5-11 4.5 6 3-4 8 9" fill="none" stroke="#121212" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.5 33.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0" fill="none" stroke="#f2c200" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">Lineup</span></a><nav id="itabs" aria-label="Industries"></nav></div>
+ <div class="wrap hero">
+  <div><div class="lbl">Skate</div><h1>The 2027 season</h1><p class="lead">Every skateboarding contest, trade show and brand event. On one calendar, with clashes flagged. Competitions streamed live with scoring.</p><div class="hlinks"><a href="#competitions">Competitions</a><a href="#next">Coming up</a><a href="#calendar">Calendar</a><a href="#appearances">Appearances</a></div></div>
+  <a class="cta" href="#calendar">View the calendar <span></span></a>
  </div>
+</header>
+<section class="wrap feat" id="competitions">
+ <div class="spot" id="spot"></div>
+ <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
+ <div class="ups" id="ups"></div>
 </section>
-<section class="season" id="season">
- <div class="wrap">
-  <h2>What the season does to a board</h2>
-  <div class="read" aria-live="polite"><div class="when"><b id="wk-date"></b><span id="wk-count"></span></div><div class="what" id="wk-list"></div></div>
- </div>
- <div class="deckw"><div class="mons" id="mons"></div><div class="deck"><canvas id="deck" aria-hidden="true"></canvas><i id="wk-bar"></i><input type="range" id="wk" min="0" max="51" step="1" aria-label="Weekend of 2027"></div><p class="key">Every scrape is a weekend with an event. Clean paint is an open one.</p></div>
+<section class="wrap soonw" id="next">
+ <div class="sec-h"><div><div class="lbl">Skate events</div><h2>Coming up next</h2></div><span id="up-note"></span></div>
+ <ul class="soon" id="soon"></ul>
 </section>
 <div id="calendar"></div>
 <div class="bar">
@@ -47,15 +43,6 @@
  </div>
 </div>
 <main class="wrap" id="main"></main>
-<section class="wrap feat" id="competitions">
- <div class="spot" id="spot"></div>
- <div class="sec-h" style="margin:56px 0 0"><div><div class="lbl" id="comp-h">Upcoming competitions</div></div><span>Live stream and scoring on every competition page</span></div>
- <div class="ups" id="ups"></div>
-</section>
-<section class="wrap soonw" id="next">
- <div class="sec-h"><div><h2>Coming up next</h2></div><span id="up-note"></span></div>
- <ul class="soon" id="soon"></ul>
-</section>
 <section class="wrap appsec" id="appearances">
  <div class="sec-h" style="margin-bottom:14px"><div><div class="lbl">Appearances</div><h2>Book athletes for your events</h2></div></div>
  <p class="intro">Brands and dealers post what they need at an event. Athletes post where they can appear. Reply on any post to agree dates, times and terms.</p>
@@ -64,16 +51,13 @@
 </section>
 <footer><div class="wrap"><span>Lineup Skate · 2027 season prototype</span><span style="max-width:70ch">Prototype. Events come from our 2027 research lists. Dates come from organizer and boat show calendars and can change, so check the event's own link before you book. Livestreams and scores appear on competition pages once an organizer adds them.</span></div></footer>
 <dialog id="dlg" aria-labelledby="d-title"></dialog>
+<script src="board.js"></script>
+<script src="bowl.js"></script>
 <script src="../shared/industries.js"></script>
 <script src="page.js"></script>
 <script src="events.js"></script>
-<script src="terrain.js"></script>
-<script src="gear.js"></script>
-<script src="moves.js"></script>
-<script src="pour.js"></script>
 <script src="../shared/core.js"></script>
 <script src="../shared/supabase-config.js"></script>
 <script src="../shared/accounts.js"></script>
-<script src="stage.js"></script>
 </body>
 </html>
